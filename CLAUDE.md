@@ -1,0 +1,99 @@
+# CLAUDE.md — Standing Orders for the CDPI Project
+
+This repository implements the MSc thesis *Automated Network Policy
+Verification and Synthesis for Hybrid-Cloud Environments: A Cross-Domain
+Integration Tool* (Ceasar Njuguna Ngunu, 674429, USIU-Africa, ISR 6892).
+It is an academic research artefact. Every design decision must trace to
+the approved research proposal (Chapter 3 methodology and the Appendix A
+work plan). When a decision is not covered by the proposal, STOP and ask
+rather than assume. Do not invent statistics, citations, or requirements.
+
+## Fixed research constraints — never "improve" these
+
+1. **Canonical Policy Model (CPM)** has exactly seven fields: source
+   identity, destination identity, protocol, port range, action,
+   direction, domain origin. The field set is fixed by the proposal.
+   Do not add, remove, or rename fields.
+2. **Abstraction semantics**: translations into the CPM must
+   over-approximate the source policy (soundness via Abstract
+   Interpretation). Widening (e.g. unresolvable SG references ->
+   0.0.0.0/0) is correct behaviour and must always stamp "(widened)"
+   into the rule's provenance. Never silently narrow.
+3. **Implicit denies are materialised**: every parsed policy ends with
+   explicit CPM deny rules (Cisco implicit deny; AWS default deny,
+   ingress and egress). Do not remove this; the engines depend on it.
+4. **Domain evaluation semantics differ and must stay distinct**:
+   Cisco ACLs are first-match-wins and ordered (rule `order` is
+   load-bearing); AWS Security Groups are an unordered,
+   most-permissive union and allow-only. Never apply one domain's
+   semantics to the other.
+5. **Z3 is pinned at 4.16.0** with a 60-second per-query timeout.
+   Do not upgrade the solver or change the timeout.
+6. **Synthesis mechanism (O3)**: Z3 Optimize / MaxSMT with hard
+   constraints for safety (no kept rule may intersect a deny-intent
+   region; narrowing only, never widening) and weighted soft
+   constraints for minimal change. Follow the pattern already proven
+   in `spike/maxsmt_spike.py`.
+7. **Corpus design is fixed**: 100 configuration pairs, 25 per
+   category (A conflict-free, B permit/deny boundary, C shadow rule,
+   D policy drift), partitioned 90 development / 10 sealed held-out
+   (dev: A23 B23 C22 D22; held-out: A2 B2 C3 D3). The held-out set is
+   SEALED: never read, evaluate, or tune against it before the
+   code-freeze milestone (M5). Cloud halves of corpus pairs must be
+   genuine `describe-security-groups` exports from the AWS sandbox
+   VPC, never hand-written JSON.
+8. **Metrics and thresholds (do not redefine)**: RQ1 conflict-detection
+   F1 >= 0.90 with Clopper-Pearson confidence intervals; RQ2
+   verification < 5 s per 100-rule pair, five-run median via
+   time.perf_counter, scaling 10-200 rules disaggregated by graph pass
+   and SMT pass; RQ3 synthesis resolution >= 80% with the four-type
+   failure taxonomy (parser, semantic, regression, timeout); RQ4 time
+   reduction >= 50% against the documented single-operator manual
+   baseline.
+
+## Engineering conventions
+
+- Python 3.13; libraries: z3-solver==4.16.0, ciscoconfparse2,
+  networkx, pytest (and later FastAPI/React for the demo UI only).
+- Layout: source in `src/cdpi/`, tests in `tests/`, experiments in
+  `spike/`. Run tests with `PYTHONPATH=src python -m pytest tests/ -q`
+  (PowerShell: `$env:PYTHONPATH="src"; python -m pytest tests/ -q`).
+- A task is complete only when the full test suite passes. New
+  behaviour requires new tests. Never delete or weaken a test to make
+  it pass; if a test seems wrong, stop and explain why.
+- Keep rules immutable (frozen dataclasses). Validation failures must
+  raise, not warn.
+- Every module gets a docstring stating which work-plan activity it
+  implements and which proposal concept it realises, in the style of
+  the existing modules. Provenance strings (`source_ref`) are
+  mandatory on every CPMRule.
+- Logged experiment outputs are written as CSV; results destined for
+  Chapter 4/5 must be reproducible from a single command.
+- British spelling in all prose, comments, and documentation
+  (canonicalisation, behaviour, artefact). No em dashes in prose.
+- Commit messages: imperative mood, prefixed with the work-plan item,
+  e.g. "O1.4: add category-B pair generator".
+
+## Safety rails
+
+- Never commit AWS credentials, access keys, or account IDs in code or
+  config; credentials live only in the user's `aws configure` profile.
+- AWS work targets ONLY the sandbox VPC (`cdpi-sandbox`, region
+  eu-north-1). Never create billable resources (instances, NAT
+  gateways, EIPs). Security groups created for corpus export are
+  deleted the same day (teardown discipline).
+- Do not push to remotes, force-push, or rewrite git history without
+  being asked. Do not touch `.venv/`.
+- The held-out corpus directory (`corpus/heldout/` once it exists) is
+  read-only until milestone M5; do not open or process it in any task
+  before then.
+
+## Current status (update as milestones complete)
+
+- O1.1 CPM dataclass: DONE (`src/cdpi/cpm.py`)
+- O1.2 Cisco + AWS parsers with 12 passing unit tests: DONE
+- O1.3 GitHub repo + push: DONE; SSD/Drive backup: pending
+- O3 de-risk spike (MaxSMT minimal corrective set): DONE, sat in ~6 ms
+- NEXT: O1.4 corpus generator (Cisco halves + AWS SG create/export/
+  teardown via the sandbox), then O1.5 two-step labelling, O1.6 90/10
+  split, then O2 two-pass verification engine.
