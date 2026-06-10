@@ -106,6 +106,14 @@ rather than assume. Do not invent statistics, citations, or requirements.
   `corpus/heldout/` = A2 B2 C3 D3 (10). Split recorded in
   `corpus/partition.json`. `corpus/heldout/` is now SEALED until M5: a
   test asserts no module outside `src/cdpi/corpus/` references it.
-- NEXT: the AWS SG create/export/teardown script that turns each
-  aws_spec.json into a genuine sandbox-VPC export, then O1.5 two-step
-  labelling, then O2 two-pass verification engine.
+- O1.4 realisation script: SCAFFOLDED (`scripts/realise_corpus.py`, 12
+  passing tests). Reads every dev + heldout aws_spec.json, creates the
+  SG in cdpi-sandbox (eu-north-1) in teardown-bounded waves of 20, saves
+  the verbatim describe-security-groups export as aws_export.json, tears
+  down, and verifies zero Project=cdpi strays remain. Idempotent;
+  --dry-run and --cleanup flags; default boto3 profile. NOT YET RUN
+  against AWS (no sandbox run on this machine); aws_export.json files do
+  not exist yet.
+- NEXT: run the realisation script against the sandbox VPC to produce
+  the genuine cloud halves, then O1.5 two-step labelling, then O2
+  two-pass verification engine.

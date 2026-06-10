@@ -3,3 +3,6 @@ z3-solver==4.16.0
 ciscoconfparse2
 networkx
 pytest
+# AWS SDK: used only by scripts/realise_corpus.py to build the corpus
+# cloud halves in the sandbox VPC (O1.4); not used by the engines.
+boto3
