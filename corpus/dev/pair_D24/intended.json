@@ -1,0 +1,36 @@
+{
+  "pair_id": "D24",
+  "category": "D",
+  "category_name": "policy drift",
+  "seed": 6892,
+  "pair_seed": 689203024,
+  "acl_name": "HYBRID-D24",
+  "protected_cidr": "172.16.94.0/24",
+  "partner_cidr": "10.2.5.0/24",
+  "cisco_rule_count": 6,
+  "aws_ingress_count": 6,
+  "conflict_present": true,
+  "conflict_domain": "cross-domain",
+  "conflict_type": "drift_cidr",
+  "rationale": "CIDR drift: on-prem permit for udp/53 was narrowed to 10.2.5.0/25; the cloud SG still allows the full 10.2.5.0/24, so 10.2.5.128/25 is permitted in cloud but denied by the on-prem default deny.",
+  "involved_rules": {
+    "cisco": [
+      {
+        "order": 1,
+        "line": "permit udp 10.2.5.0 0.0.0.127 172.16.94.0 0.0.0.255 eq 53",
+        "role": "narrowed-permit"
+      }
+    ],
+    "aws": [
+      {
+        "direction": "ingress",
+        "protocol": "udp",
+        "from_port": 53,
+        "to_port": 53,
+        "cidr": "10.2.5.0/24",
+        "description": "DRIFT allow dns on full /24",
+        "role": "stale-broad-allow"
+      }
+    ]
+  }
+}

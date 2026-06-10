@@ -1,0 +1,27 @@
+{
+  "pair_id": "A22",
+  "category": "A",
+  "category_name": "conflict-free",
+  "seed": 6892,
+  "pair_seed": 689200022,
+  "acl_name": "HYBRID-A22",
+  "protected_cidr": "172.16.133.0/24",
+  "partner_cidr": "10.0.44.0/24",
+  "cisco_rule_count": 10,
+  "aws_ingress_count": 9,
+  "conflict_present": false,
+  "conflict_domain": "none",
+  "conflict_type": "none",
+  "rationale": "On-prem permits and denies are mirrored by the cloud SG; no cloud rule reaches a denied region.",
+  "involved_rules": {
+    "cisco": [
+      {
+        "order": 9,
+        "line": "deny tcp any 172.16.133.0 0.0.0.255 eq 23",
+        "role": "honoured-deny",
+        "note": "deny tcp/23; cloud does not permit it, so the deny is respected"
+      }
+    ],
+    "aws": []
+  }
+}

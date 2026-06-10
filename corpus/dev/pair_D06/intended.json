@@ -1,0 +1,36 @@
+{
+  "pair_id": "D06",
+  "category": "D",
+  "category_name": "policy drift",
+  "seed": 6892,
+  "pair_seed": 689203006,
+  "acl_name": "HYBRID-D06",
+  "protected_cidr": "172.16.4.0/24",
+  "partner_cidr": "10.2.107.0/24",
+  "cisco_rule_count": 5,
+  "aws_ingress_count": 5,
+  "conflict_present": true,
+  "conflict_domain": "cross-domain",
+  "conflict_type": "drift_cidr",
+  "rationale": "CIDR drift: on-prem permit for tcp/636 was narrowed to 10.2.107.0/25; the cloud SG still allows the full 10.2.107.0/24, so 10.2.107.128/25 is permitted in cloud but denied by the on-prem default deny.",
+  "involved_rules": {
+    "cisco": [
+      {
+        "order": 2,
+        "line": "permit tcp 10.2.107.0 0.0.0.127 172.16.4.0 0.0.0.255 eq 636",
+        "role": "narrowed-permit"
+      }
+    ],
+    "aws": [
+      {
+        "direction": "ingress",
+        "protocol": "tcp",
+        "from_port": 636,
+        "to_port": 636,
+        "cidr": "10.2.107.0/24",
+        "description": "DRIFT allow ldaps on full /24",
+        "role": "stale-broad-allow"
+      }
+    ]
+  }
+}

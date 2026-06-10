@@ -2,7 +2,7 @@
 
 Build-phase repository for the MSc thesis *Automated Network Policy
 Verification and Synthesis for Hybrid-Cloud Environments* (Ceasar
-Njuguna Ngunu, 674429, USIU-Africa, ISR 6892). All design decisions
+Njuguna Ngunu, 674429, USIU-Africa). All design decisions
 trace to the proposal's Chapter 3 and the Appendix A work plan.
 
 ## Status against the work plan

@@ -1,0 +1,67 @@
+{
+  "group_name": "cdpi-C10",
+  "description": "CDPI corpus pair C10 (shadow rule); sandbox ingress filter for 172.16.39.0/24",
+  "vpc_name": "cdpi-sandbox",
+  "region": "eu-north-1",
+  "protected_cidr": "172.16.39.0/24",
+  "ingress": [
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 3306,
+      "to_port": 3306,
+      "cidr": "10.2.117.0/24",
+      "description": "base permit mysql"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 443,
+      "to_port": 443,
+      "cidr": "10.2.117.0/24",
+      "description": "base permit https"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 5432,
+      "to_port": 5432,
+      "cidr": "10.2.117.0/24",
+      "description": "base permit postgresql"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 22,
+      "to_port": 22,
+      "cidr": "10.2.117.0/24",
+      "description": "base permit ssh"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 636,
+      "to_port": 636,
+      "cidr": "10.2.117.0/24",
+      "description": "base permit ldaps"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 1,
+      "to_port": 1024,
+      "cidr": "10.3.57.0/24",
+      "description": "mirror of broad permit (shadow context)"
+    }
+  ],
+  "egress": [
+    {
+      "direction": "egress",
+      "protocol": "-1",
+      "from_port": null,
+      "to_port": null,
+      "cidr": "0.0.0.0/0",
+      "description": "default egress allow-all"
+    }
+  ]
+}

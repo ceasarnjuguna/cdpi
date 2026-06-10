@@ -1,0 +1,27 @@
+{
+  "pair_id": "A18",
+  "category": "A",
+  "category_name": "conflict-free",
+  "seed": 6892,
+  "pair_seed": 689200018,
+  "acl_name": "HYBRID-A18",
+  "protected_cidr": "172.16.30.0/24",
+  "partner_cidr": "10.1.122.0/24",
+  "cisco_rule_count": 8,
+  "aws_ingress_count": 7,
+  "conflict_present": false,
+  "conflict_domain": "none",
+  "conflict_type": "none",
+  "rationale": "On-prem permits and denies are mirrored by the cloud SG; no cloud rule reaches a denied region.",
+  "involved_rules": {
+    "cisco": [
+      {
+        "order": 7,
+        "line": "deny tcp any 172.16.30.0 0.0.0.255 eq 23",
+        "role": "honoured-deny",
+        "note": "deny tcp/23; cloud does not permit it, so the deny is respected"
+      }
+    ],
+    "aws": []
+  }
+}

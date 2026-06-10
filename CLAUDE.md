@@ -94,6 +94,18 @@ rather than assume. Do not invent statistics, citations, or requirements.
 - O1.2 Cisco + AWS parsers with 12 passing unit tests: DONE
 - O1.3 GitHub repo + push: DONE; SSD/Drive backup: pending
 - O3 de-risk spike (MaxSMT minimal corrective set): DONE, sat in ~6 ms
-- NEXT: O1.4 corpus generator (Cisco halves + AWS SG create/export/
-  teardown via the sandbox), then O1.5 two-step labelling, O1.6 90/10
-  split, then O2 two-pass verification engine.
+- O1.4 corpus generator: DONE (`src/cdpi/corpus/generator.py`, 14
+  passing tests). Deterministic from seed 6892; writes 100 pairs to
+  `corpus/dev/` as pair_<cat><nn>/{cisco.cfg,aws_spec.json,
+  intended.json}, 25 per category. AWS half is a declarative spec dict
+  (the recipe a later sandbox script authorises + exports), NOT
+  hand-written describe-security-groups JSON.
+- O1.6 90/10 partition: DONE (`src/cdpi/corpus/partition.py`, 8 passing
+  tests). Deterministic from seed 6892 (per-category seeded shuffle,
+  hold out last N). `corpus/dev/` = A23 B23 C22 D22 (90);
+  `corpus/heldout/` = A2 B2 C3 D3 (10). Split recorded in
+  `corpus/partition.json`. `corpus/heldout/` is now SEALED until M5: a
+  test asserts no module outside `src/cdpi/corpus/` references it.
+- NEXT: the AWS SG create/export/teardown script that turns each
+  aws_spec.json into a genuine sandbox-VPC export, then O1.5 two-step
+  labelling, then O2 two-pass verification engine.

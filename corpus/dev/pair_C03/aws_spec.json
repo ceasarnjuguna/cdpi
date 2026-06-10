@@ -1,0 +1,91 @@
+{
+  "group_name": "cdpi-C03",
+  "description": "CDPI corpus pair C03 (shadow rule); sandbox ingress filter for 172.16.148.0/24",
+  "vpc_name": "cdpi-sandbox",
+  "region": "eu-north-1",
+  "protected_cidr": "172.16.148.0/24",
+  "ingress": [
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 443,
+      "to_port": 443,
+      "cidr": "10.2.120.0/24",
+      "description": "base permit https"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 3306,
+      "to_port": 3306,
+      "cidr": "10.2.120.0/24",
+      "description": "base permit mysql"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 5432,
+      "to_port": 5432,
+      "cidr": "10.2.120.0/24",
+      "description": "base permit postgresql"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 3389,
+      "to_port": 3389,
+      "cidr": "10.2.120.0/24",
+      "description": "base permit rdp"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 25,
+      "to_port": 25,
+      "cidr": "10.2.120.0/24",
+      "description": "base permit smtp"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 8443,
+      "to_port": 8443,
+      "cidr": "10.2.120.0/24",
+      "description": "base permit https-alt"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "udp",
+      "from_port": 123,
+      "to_port": 123,
+      "cidr": "10.2.120.0/24",
+      "description": "base permit ntp"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "udp",
+      "from_port": 53,
+      "to_port": 53,
+      "cidr": "10.2.120.0/24",
+      "description": "base permit dns"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 1,
+      "to_port": 1024,
+      "cidr": "10.4.204.0/24",
+      "description": "mirror of broad permit (shadow context)"
+    }
+  ],
+  "egress": [
+    {
+      "direction": "egress",
+      "protocol": "-1",
+      "from_port": null,
+      "to_port": null,
+      "cidr": "0.0.0.0/0",
+      "description": "default egress allow-all"
+    }
+  ]
+}

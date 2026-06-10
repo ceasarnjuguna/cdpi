@@ -1,0 +1,9 @@
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Test / tooling caches
+.pytest_cache/
+
+# Virtual environment (also self-ignored, listed for clarity)
+.venv/

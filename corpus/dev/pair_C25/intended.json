@@ -1,0 +1,31 @@
+{
+  "pair_id": "C25",
+  "category": "C",
+  "category_name": "shadow rule",
+  "seed": 6892,
+  "pair_seed": 689202025,
+  "acl_name": "HYBRID-C25",
+  "protected_cidr": "172.16.94.0/24",
+  "partner_cidr": "10.2.107.0/24",
+  "cisco_rule_count": 9,
+  "aws_ingress_count": 8,
+  "conflict_present": true,
+  "conflict_domain": "onprem",
+  "conflict_type": "shadow",
+  "rationale": "On-prem ACL line 8 (deny tcp/110) is unreachable: line 0 (permit tcp 1-1024) already matches its entire packet space under first-match-wins.",
+  "involved_rules": {
+    "cisco": [
+      {
+        "order": 0,
+        "line": "permit tcp 10.3.151.0 0.0.0.255 172.16.94.0 0.0.0.255 range 1 1024",
+        "role": "shadowing"
+      },
+      {
+        "order": 8,
+        "line": "deny tcp 10.3.151.0 0.0.0.255 172.16.94.0 0.0.0.255 eq 110",
+        "role": "shadowed"
+      }
+    ],
+    "aws": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "pair_id": "D11",
+  "category": "D",
+  "category_name": "policy drift",
+  "seed": 6892,
+  "pair_seed": 689203011,
+  "acl_name": "HYBRID-D11",
+  "protected_cidr": "172.16.179.0/24",
+  "partner_cidr": "10.0.55.0/24",
+  "cisco_rule_count": 9,
+  "aws_ingress_count": 10,
+  "conflict_present": true,
+  "conflict_domain": "cross-domain",
+  "conflict_type": "drift_service",
+  "rationale": "Service drift: the on-prem ACL no longer permits udp/123 (rule removed); the cloud SG still allows it, so it is permitted in cloud but denied by the on-prem default deny.",
+  "involved_rules": {
+    "cisco": [],
+    "aws": [
+      {
+        "direction": "ingress",
+        "protocol": "udp",
+        "from_port": 123,
+        "to_port": 123,
+        "cidr": "10.0.55.0/24",
+        "description": "DRIFT allow ntp (removed on-prem)",
+        "role": "stale-allow"
+      }
+    ]
+  }
+}

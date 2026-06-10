@@ -1,0 +1,67 @@
+{
+  "group_name": "cdpi-D22",
+  "description": "CDPI corpus pair D22 (policy drift); sandbox ingress filter for 172.16.222.0/24",
+  "vpc_name": "cdpi-sandbox",
+  "region": "eu-north-1",
+  "protected_cidr": "172.16.222.0/24",
+  "ingress": [
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 5432,
+      "to_port": 5432,
+      "cidr": "10.0.16.0/24",
+      "description": "base permit postgresql"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 3306,
+      "to_port": 3306,
+      "cidr": "10.0.16.0/24",
+      "description": "base permit mysql"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "udp",
+      "from_port": 161,
+      "to_port": 161,
+      "cidr": "10.0.16.0/24",
+      "description": "base permit snmp"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 993,
+      "to_port": 993,
+      "cidr": "10.0.16.0/24",
+      "description": "base permit imaps"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 80,
+      "to_port": 80,
+      "cidr": "10.0.16.0/24",
+      "description": "DRIFT allow http on full /24"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 3389,
+      "to_port": 3389,
+      "cidr": "10.0.16.0/24",
+      "description": "base permit rdp"
+    }
+  ],
+  "egress": [
+    {
+      "direction": "egress",
+      "protocol": "-1",
+      "from_port": null,
+      "to_port": null,
+      "cidr": "0.0.0.0/0",
+      "description": "default egress allow-all"
+    }
+  ]
+}

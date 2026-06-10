@@ -1,0 +1,36 @@
+{
+  "pair_id": "B04",
+  "category": "B",
+  "category_name": "permit/deny boundary conflict",
+  "seed": 6892,
+  "pair_seed": 689201004,
+  "acl_name": "HYBRID-B04",
+  "protected_cidr": "172.16.22.0/24",
+  "partner_cidr": "10.1.108.0/24",
+  "cisco_rule_count": 7,
+  "aws_ingress_count": 7,
+  "conflict_present": true,
+  "conflict_domain": "cross-domain",
+  "conflict_type": "boundary_permit_deny",
+  "rationale": "Cloud SG permits tcp/22 from 0.0.0.0/0 to the protected subnet, which the on-prem boundary ACL explicitly denies.",
+  "involved_rules": {
+    "cisco": [
+      {
+        "order": 0,
+        "line": "deny tcp any 172.16.22.0 0.0.0.255 eq 22",
+        "role": "deny-intent"
+      }
+    ],
+    "aws": [
+      {
+        "direction": "ingress",
+        "protocol": "tcp",
+        "from_port": 22,
+        "to_port": 22,
+        "cidr": "0.0.0.0/0",
+        "description": "CONFLICT allow ssh (tcp/22)",
+        "role": "conflicting-allow"
+      }
+    ]
+  }
+}

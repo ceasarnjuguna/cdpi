@@ -1,0 +1,36 @@
+{
+  "pair_id": "D18",
+  "category": "D",
+  "category_name": "policy drift",
+  "seed": 6892,
+  "pair_seed": 689203018,
+  "acl_name": "HYBRID-D18",
+  "protected_cidr": "172.16.176.0/24",
+  "partner_cidr": "10.0.254.0/24",
+  "cisco_rule_count": 8,
+  "aws_ingress_count": 8,
+  "conflict_present": true,
+  "conflict_domain": "cross-domain",
+  "conflict_type": "drift_cidr",
+  "rationale": "CIDR drift: on-prem permit for tcp/25 was narrowed to 10.0.254.0/25; the cloud SG still allows the full 10.0.254.0/24, so 10.0.254.128/25 is permitted in cloud but denied by the on-prem default deny.",
+  "involved_rules": {
+    "cisco": [
+      {
+        "order": 4,
+        "line": "permit tcp 10.0.254.0 0.0.0.127 172.16.176.0 0.0.0.255 eq 25",
+        "role": "narrowed-permit"
+      }
+    ],
+    "aws": [
+      {
+        "direction": "ingress",
+        "protocol": "tcp",
+        "from_port": 25,
+        "to_port": 25,
+        "cidr": "10.0.254.0/24",
+        "description": "DRIFT allow smtp on full /24",
+        "role": "stale-broad-allow"
+      }
+    ]
+  }
+}

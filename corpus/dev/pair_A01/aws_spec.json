@@ -1,0 +1,59 @@
+{
+  "group_name": "cdpi-A01",
+  "description": "CDPI corpus pair A01 (conflict-free); sandbox ingress filter for 172.16.62.0/24",
+  "vpc_name": "cdpi-sandbox",
+  "region": "eu-north-1",
+  "protected_cidr": "172.16.62.0/24",
+  "ingress": [
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 25,
+      "to_port": 25,
+      "cidr": "10.2.211.0/24",
+      "description": "base permit smtp"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 8443,
+      "to_port": 8443,
+      "cidr": "10.2.211.0/24",
+      "description": "base permit https-alt"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "udp",
+      "from_port": 123,
+      "to_port": 123,
+      "cidr": "10.2.211.0/24",
+      "description": "base permit ntp"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 80,
+      "to_port": 80,
+      "cidr": "10.2.211.0/24",
+      "description": "base permit http"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 993,
+      "to_port": 993,
+      "cidr": "10.2.211.0/24",
+      "description": "base permit imaps"
+    }
+  ],
+  "egress": [
+    {
+      "direction": "egress",
+      "protocol": "-1",
+      "from_port": null,
+      "to_port": null,
+      "cidr": "0.0.0.0/0",
+      "description": "default egress allow-all"
+    }
+  ]
+}

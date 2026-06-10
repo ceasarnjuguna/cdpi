@@ -1,0 +1,83 @@
+{
+  "group_name": "cdpi-D13",
+  "description": "CDPI corpus pair D13 (policy drift); sandbox ingress filter for 172.16.241.0/24",
+  "vpc_name": "cdpi-sandbox",
+  "region": "eu-north-1",
+  "protected_cidr": "172.16.241.0/24",
+  "ingress": [
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 80,
+      "to_port": 80,
+      "cidr": "10.1.200.0/24",
+      "description": "base permit http"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 8443,
+      "to_port": 8443,
+      "cidr": "10.1.200.0/24",
+      "description": "base permit https-alt"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "udp",
+      "from_port": 53,
+      "to_port": 53,
+      "cidr": "10.1.200.0/24",
+      "description": "base permit dns"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 993,
+      "to_port": 993,
+      "cidr": "10.1.200.0/24",
+      "description": "base permit imaps"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "udp",
+      "from_port": 161,
+      "to_port": 161,
+      "cidr": "10.1.200.0/24",
+      "description": "base permit snmp"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 25,
+      "to_port": 25,
+      "cidr": "10.1.200.0/24",
+      "description": "base permit smtp"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 3389,
+      "to_port": 3389,
+      "cidr": "10.1.200.0/24",
+      "description": "base permit rdp"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 3306,
+      "to_port": 3306,
+      "cidr": "10.1.200.0/24",
+      "description": "DRIFT allow mysql (removed on-prem)"
+    }
+  ],
+  "egress": [
+    {
+      "direction": "egress",
+      "protocol": "-1",
+      "from_port": null,
+      "to_port": null,
+      "cidr": "0.0.0.0/0",
+      "description": "default egress allow-all"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "group_name": "cdpi-B19",
+  "description": "CDPI corpus pair B19 (permit/deny boundary conflict); sandbox ingress filter for 172.16.155.0/24",
+  "vpc_name": "cdpi-sandbox",
+  "region": "eu-north-1",
+  "protected_cidr": "172.16.155.0/24",
+  "ingress": [
+    {
+      "direction": "ingress",
+      "protocol": "udp",
+      "from_port": 123,
+      "to_port": 123,
+      "cidr": "10.1.134.0/24",
+      "description": "base permit ntp"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 8443,
+      "to_port": 8443,
+      "cidr": "10.1.134.0/24",
+      "description": "base permit https-alt"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 22,
+      "to_port": 22,
+      "cidr": "10.1.134.0/24",
+      "description": "base permit ssh"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "udp",
+      "from_port": 161,
+      "to_port": 161,
+      "cidr": "10.1.134.0/24",
+      "description": "base permit snmp"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 3306,
+      "to_port": 3306,
+      "cidr": "10.1.134.0/24",
+      "description": "base permit mysql"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 80,
+      "to_port": 80,
+      "cidr": "10.1.134.0/24",
+      "description": "base permit http"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 443,
+      "to_port": 443,
+      "cidr": "10.1.134.0/24",
+      "description": "base permit https"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 3389,
+      "to_port": 3389,
+      "cidr": "0.0.0.0/0",
+      "description": "CONFLICT allow rdp (tcp/3389)"
+    }
+  ],
+  "egress": [
+    {
+      "direction": "egress",
+      "protocol": "-1",
+      "from_port": null,
+      "to_port": null,
+      "cidr": "0.0.0.0/0",
+      "description": "default egress allow-all"
+    }
+  ]
+}

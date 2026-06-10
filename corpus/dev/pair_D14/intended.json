@@ -1,0 +1,36 @@
+{
+  "pair_id": "D14",
+  "category": "D",
+  "category_name": "policy drift",
+  "seed": 6892,
+  "pair_seed": 689203014,
+  "acl_name": "HYBRID-D14",
+  "protected_cidr": "172.16.211.0/24",
+  "partner_cidr": "10.2.203.0/24",
+  "cisco_rule_count": 7,
+  "aws_ingress_count": 7,
+  "conflict_present": true,
+  "conflict_domain": "cross-domain",
+  "conflict_type": "drift_cidr",
+  "rationale": "CIDR drift: on-prem permit for tcp/22 was narrowed to 10.2.203.0/25; the cloud SG still allows the full 10.2.203.0/24, so 10.2.203.128/25 is permitted in cloud but denied by the on-prem default deny.",
+  "involved_rules": {
+    "cisco": [
+      {
+        "order": 0,
+        "line": "permit tcp 10.2.203.0 0.0.0.127 172.16.211.0 0.0.0.255 eq 22",
+        "role": "narrowed-permit"
+      }
+    ],
+    "aws": [
+      {
+        "direction": "ingress",
+        "protocol": "tcp",
+        "from_port": 22,
+        "to_port": 22,
+        "cidr": "10.2.203.0/24",
+        "description": "DRIFT allow ssh on full /24",
+        "role": "stale-broad-allow"
+      }
+    ]
+  }
+}

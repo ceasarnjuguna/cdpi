@@ -1,0 +1,30 @@
+{
+  "pair_id": "D25",
+  "category": "D",
+  "category_name": "policy drift",
+  "seed": 6892,
+  "pair_seed": 689203025,
+  "acl_name": "HYBRID-D25",
+  "protected_cidr": "172.16.79.0/24",
+  "partner_cidr": "10.2.22.0/24",
+  "cisco_rule_count": 6,
+  "aws_ingress_count": 7,
+  "conflict_present": true,
+  "conflict_domain": "cross-domain",
+  "conflict_type": "drift_service",
+  "rationale": "Service drift: the on-prem ACL no longer permits tcp/80 (rule removed); the cloud SG still allows it, so it is permitted in cloud but denied by the on-prem default deny.",
+  "involved_rules": {
+    "cisco": [],
+    "aws": [
+      {
+        "direction": "ingress",
+        "protocol": "tcp",
+        "from_port": 80,
+        "to_port": 80,
+        "cidr": "10.2.22.0/24",
+        "description": "DRIFT allow http (removed on-prem)",
+        "role": "stale-allow"
+      }
+    ]
+  }
+}

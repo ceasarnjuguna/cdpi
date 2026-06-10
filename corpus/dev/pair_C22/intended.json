@@ -1,0 +1,31 @@
+{
+  "pair_id": "C22",
+  "category": "C",
+  "category_name": "shadow rule",
+  "seed": 6892,
+  "pair_seed": 689202022,
+  "acl_name": "HYBRID-C22",
+  "protected_cidr": "172.16.83.0/24",
+  "partner_cidr": "10.1.161.0/24",
+  "cisco_rule_count": 7,
+  "aws_ingress_count": 6,
+  "conflict_present": true,
+  "conflict_domain": "onprem",
+  "conflict_type": "shadow",
+  "rationale": "On-prem ACL line 6 (deny tcp/22) is unreachable: line 0 (permit tcp 1-1024) already matches its entire packet space under first-match-wins.",
+  "involved_rules": {
+    "cisco": [
+      {
+        "order": 0,
+        "line": "permit tcp 10.5.231.0 0.0.0.255 172.16.83.0 0.0.0.255 range 1 1024",
+        "role": "shadowing"
+      },
+      {
+        "order": 6,
+        "line": "deny tcp 10.5.231.0 0.0.0.255 172.16.83.0 0.0.0.255 eq 22",
+        "role": "shadowed"
+      }
+    ],
+    "aws": []
+  }
+}

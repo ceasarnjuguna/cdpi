@@ -1,0 +1,67 @@
+{
+  "group_name": "cdpi-C01",
+  "description": "CDPI corpus pair C01 (shadow rule); sandbox ingress filter for 172.16.253.0/24",
+  "vpc_name": "cdpi-sandbox",
+  "region": "eu-north-1",
+  "protected_cidr": "172.16.253.0/24",
+  "ingress": [
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 80,
+      "to_port": 80,
+      "cidr": "10.1.90.0/24",
+      "description": "base permit http"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "udp",
+      "from_port": 123,
+      "to_port": 123,
+      "cidr": "10.1.90.0/24",
+      "description": "base permit ntp"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 3306,
+      "to_port": 3306,
+      "cidr": "10.1.90.0/24",
+      "description": "base permit mysql"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "udp",
+      "from_port": 53,
+      "to_port": 53,
+      "cidr": "10.1.90.0/24",
+      "description": "base permit dns"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 993,
+      "to_port": 993,
+      "cidr": "10.1.90.0/24",
+      "description": "base permit imaps"
+    },
+    {
+      "direction": "ingress",
+      "protocol": "tcp",
+      "from_port": 1,
+      "to_port": 1024,
+      "cidr": "10.5.187.0/24",
+      "description": "mirror of broad permit (shadow context)"
+    }
+  ],
+  "egress": [
+    {
+      "direction": "egress",
+      "protocol": "-1",
+      "from_port": null,
+      "to_port": null,
+      "cidr": "0.0.0.0/0",
+      "description": "default egress allow-all"
+    }
+  ]
+}

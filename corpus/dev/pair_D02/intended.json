@@ -1,0 +1,36 @@
+{
+  "pair_id": "D02",
+  "category": "D",
+  "category_name": "policy drift",
+  "seed": 6892,
+  "pair_seed": 689203002,
+  "acl_name": "HYBRID-D02",
+  "protected_cidr": "172.16.125.0/24",
+  "partner_cidr": "10.2.156.0/24",
+  "cisco_rule_count": 8,
+  "aws_ingress_count": 8,
+  "conflict_present": true,
+  "conflict_domain": "cross-domain",
+  "conflict_type": "drift_cidr",
+  "rationale": "CIDR drift: on-prem permit for tcp/3306 was narrowed to 10.2.156.0/25; the cloud SG still allows the full 10.2.156.0/24, so 10.2.156.128/25 is permitted in cloud but denied by the on-prem default deny.",
+  "involved_rules": {
+    "cisco": [
+      {
+        "order": 7,
+        "line": "permit tcp 10.2.156.0 0.0.0.127 172.16.125.0 0.0.0.255 eq 3306",
+        "role": "narrowed-permit"
+      }
+    ],
+    "aws": [
+      {
+        "direction": "ingress",
+        "protocol": "tcp",
+        "from_port": 3306,
+        "to_port": 3306,
+        "cidr": "10.2.156.0/24",
+        "description": "DRIFT allow mysql on full /24",
+        "role": "stale-broad-allow"
+      }
+    ]
+  }
+}

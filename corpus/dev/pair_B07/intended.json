@@ -1,0 +1,36 @@
+{
+  "pair_id": "B07",
+  "category": "B",
+  "category_name": "permit/deny boundary conflict",
+  "seed": 6892,
+  "pair_seed": 689201007,
+  "acl_name": "HYBRID-B07",
+  "protected_cidr": "172.16.119.0/24",
+  "partner_cidr": "10.1.241.0/24",
+  "cisco_rule_count": 9,
+  "aws_ingress_count": 9,
+  "conflict_present": true,
+  "conflict_domain": "cross-domain",
+  "conflict_type": "boundary_permit_deny",
+  "rationale": "Cloud SG permits tcp/5432 from 0.0.0.0/0 to the protected subnet, which the on-prem boundary ACL explicitly denies.",
+  "involved_rules": {
+    "cisco": [
+      {
+        "order": 0,
+        "line": "deny tcp any 172.16.119.0 0.0.0.255 eq 5432",
+        "role": "deny-intent"
+      }
+    ],
+    "aws": [
+      {
+        "direction": "ingress",
+        "protocol": "tcp",
+        "from_port": 5432,
+        "to_port": 5432,
+        "cidr": "0.0.0.0/0",
+        "description": "CONFLICT allow postgresql (tcp/5432)",
+        "role": "conflicting-allow"
+      }
+    ]
+  }
+}
