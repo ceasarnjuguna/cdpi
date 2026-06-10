@@ -1,0 +1,5 @@
+# Versions per the proposal's technology stack (Chapter 3 / work plan)
+z3-solver==4.16.0
+ciscoconfparse2
+networkx
+pytest
