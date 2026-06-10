@@ -116,4 +116,16 @@ rather than assume. Do not invent statistics, citations, or requirements.
   the HTTP ResponseMetadata is dropped and the AWS account ID is masked
   to 000000000000 in OwnerId/SecurityGroupArn (safety rail; no
   policy-bearing field altered), applied automatically on every run.
-- NEXT: O1.5 two-step labelling, then O2 two-pass verification engine.
+- O1.5 labelling tool: BUILT (`scripts/label_corpus.py`, 12 passing
+  tests). Step one (blind): seeded random order over dev pairs, shows
+  cisco.cfg and aws_export.json side by side, prompts for conflict
+  (y/n), category, involved rules and rationale, writes label_step1.json
+  with a timestamp; never reads/displays intended.json; quit/resume
+  (skips already-labelled). Step two (--reconcile): compares each blind
+  label against intended.json, writes label_final.json (agreed, or a
+  disagreement record needing a resolution note before it counts as
+  done), prints agreement rate and disagreements by category. Dev only;
+  heldout never enumerated. The actual blind labelling pass is a manual
+  activity still to be run by the researcher.
+- NEXT: run the O1.5 blind + reconcile passes, then O2 two-pass
+  verification engine.
