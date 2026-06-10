@@ -1,0 +1,116 @@
+{
+  "SecurityGroups": [
+    {
+      "GroupId": "sg-0183119ed6c73629e",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "default egress allow-all",
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "CdpiPartition",
+          "Value": "dev"
+        },
+        {
+          "Key": "CdpiPair",
+          "Value": "pair_A04"
+        },
+        {
+          "Key": "Project",
+          "Value": "cdpi"
+        },
+        {
+          "Key": "Name",
+          "Value": "cdpi-A04"
+        }
+      ],
+      "VpcId": "vpc-051130dc17354436c",
+      "SecurityGroupArn": "arn:aws:ec2:eu-north-1:000000000000:security-group/sg-0183119ed6c73629e",
+      "OwnerId": "000000000000",
+      "GroupName": "cdpi-A04",
+      "Description": "CDPI corpus pair A04 (conflict-free); sandbox ingress filter for 172.16.236.0/24",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 993,
+          "ToPort": 993,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "base permit imaps",
+              "CidrIp": "10.0.246.0/24"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 25,
+          "ToPort": 25,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "base permit smtp",
+              "CidrIp": "10.0.246.0/24"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 8443,
+          "ToPort": 8443,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "base permit https-alt",
+              "CidrIp": "10.0.246.0/24"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "udp",
+          "FromPort": 53,
+          "ToPort": 53,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "base permit dns",
+              "CidrIp": "10.0.246.0/24"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 3306,
+          "ToPort": 3306,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "base permit mysql",
+              "CidrIp": "10.0.246.0/24"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    }
+  ]
+}

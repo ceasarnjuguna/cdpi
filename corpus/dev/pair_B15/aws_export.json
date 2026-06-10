@@ -1,0 +1,158 @@
+{
+  "SecurityGroups": [
+    {
+      "GroupId": "sg-0ff7303e598f5698b",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "default egress allow-all",
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "cdpi-B15"
+        },
+        {
+          "Key": "CdpiPair",
+          "Value": "pair_B15"
+        },
+        {
+          "Key": "Project",
+          "Value": "cdpi"
+        },
+        {
+          "Key": "CdpiPartition",
+          "Value": "dev"
+        }
+      ],
+      "VpcId": "vpc-051130dc17354436c",
+      "SecurityGroupArn": "arn:aws:ec2:eu-north-1:000000000000:security-group/sg-0ff7303e598f5698b",
+      "OwnerId": "000000000000",
+      "GroupName": "cdpi-B15",
+      "Description": "CDPI corpus pair B15 (permit/deny boundary conflict); sandbox ingress filter for 172.16.145.0/24",
+      "IpPermissions": [
+        {
+          "IpProtocol": "udp",
+          "FromPort": 161,
+          "ToPort": 161,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "base permit snmp",
+              "CidrIp": "10.2.65.0/24"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 5432,
+          "ToPort": 5432,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "base permit postgresql",
+              "CidrIp": "10.2.65.0/24"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 23,
+          "ToPort": 23,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "CONFLICT allow telnet (tcp/23)",
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 25,
+          "ToPort": 25,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "base permit smtp",
+              "CidrIp": "10.2.65.0/24"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 8443,
+          "ToPort": 8443,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "base permit https-alt",
+              "CidrIp": "10.2.65.0/24"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 636,
+          "ToPort": 636,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "base permit ldaps",
+              "CidrIp": "10.2.65.0/24"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 443,
+          "ToPort": 443,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "base permit https",
+              "CidrIp": "10.2.65.0/24"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "udp",
+          "FromPort": 123,
+          "ToPort": 123,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "base permit ntp",
+              "CidrIp": "10.2.65.0/24"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    }
+  ]
+}

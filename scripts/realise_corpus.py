@@ -10,6 +10,13 @@ export is the genuine cloud half required by CLAUDE.md constraint 7
 (cloud halves must be real describe-security-groups exports, never
 hand-written JSON).
 
+Saved exports are verbatim from describe-security-groups except for two
+adjustments that touch no policy-bearing field: the HTTP transport
+envelope (ResponseMetadata) is dropped, and the AWS account ID is masked
+to 000000000000 in OwnerId and SecurityGroupArn for repository hygiene
+(CLAUDE.md safety rail: never commit account IDs). The masking is applied
+automatically on every run so re-realisation stays byte-consistent.
+
 Held-out note (the seal is NOT broken)
 --------------------------------------
 This script processes held-out pair specs as well as development ones.
@@ -58,6 +65,11 @@ PROJECT_TAG_KEY = "Project"
 PROJECT_TAG_VALUE = "cdpi"
 DEFAULT_WAVE_SIZE = 20          # stay far below the per-VPC SG quota
 ALL_TRAFFIC = "-1"
+# The AWS account ID is masked in saved exports for repository hygiene
+# (CLAUDE.md safety rail: never commit account IDs). Only account-id
+# metadata (OwnerId, SecurityGroupArn) is masked; no policy-bearing field
+# (rules, CIDRs, ports, protocols, VpcId) is altered.
+MASKED_ACCOUNT_ID = "000000000000"
 
 
 # ===========================================================================
@@ -233,8 +245,26 @@ def configure_group(ec2, sg_id: str, spec: dict) -> None:
             GroupId=sg_id, IpPermissions=egress)
 
 
+def mask_account_id(groups: List[dict]) -> List[dict]:
+    """Mask the AWS account ID in account-metadata fields (OwnerId and the
+    account segment of SecurityGroupArn) for repository hygiene. Mutates
+    and returns the groups. No policy-bearing field (rules, CIDRs, ports,
+    protocols, VpcId) is touched (CLAUDE.md safety rail: no account IDs)."""
+    for g in groups:
+        if "OwnerId" in g:
+            g["OwnerId"] = MASKED_ACCOUNT_ID
+        arn = g.get("SecurityGroupArn")
+        if arn:
+            # arn:aws:ec2:<region>:<account-id>:security-group/<sg-id>
+            parts = arn.split(":")
+            if len(parts) >= 5:
+                parts[4] = MASKED_ACCOUNT_ID
+                g["SecurityGroupArn"] = ":".join(parts)
+    return groups
+
+
 def export_group(ec2, sg_id: str, pair_dir: Path, vpc_id: str) -> None:
-    """Describe the group and persist the verbatim SecurityGroups payload."""
+    """Describe the group and persist the SecurityGroups payload."""
     resp = ec2.describe_security_groups(GroupIds=[sg_id])
     groups = resp.get("SecurityGroups", [])
     if not groups:
@@ -244,10 +274,12 @@ def export_group(ec2, sg_id: str, pair_dir: Path, vpc_id: str) -> None:
             raise RuntimeError(
                 f"refusing to export {sg_id}: VpcId {g.get('VpcId')} is not "
                 f"the sandbox {vpc_id}")
-    # verbatim describe-security-groups data, minus the HTTP transport
-    # envelope (ResponseMetadata holds a per-call RequestId, which is not
-    # part of the export and would add non-reproducible noise to the corpus)
-    export = {"SecurityGroups": groups}
+    # Verbatim describe-security-groups data, with two adjustments:
+    #  * the HTTP transport envelope (ResponseMetadata, a per-call
+    #    RequestId) is dropped as non-reproducible noise;
+    #  * the AWS account ID is masked (see mask_account_id).
+    # No policy-bearing field is altered, so the export stays genuine.
+    export = {"SecurityGroups": mask_account_id(groups)}
     (pair_dir / "aws_export.json").write_text(
         json.dumps(export, indent=2, default=str) + "\n", encoding="utf-8")
 

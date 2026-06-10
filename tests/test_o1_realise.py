@@ -87,9 +87,13 @@ class FakeEc2:
         sg_id = f"sg-fake-{self._n:03d}"
         tags = {t["Key"]: t["Value"]
                 for t in TagSpecifications[0]["Tags"]}
-        self._live[sg_id] = {"GroupId": sg_id, "GroupName": GroupName,
-                             "VpcId": VpcId, "Tags": tags,
-                             "IpPermissions": [], "IpPermissionsEgress": []}
+        self._live[sg_id] = {
+            "GroupId": sg_id, "GroupName": GroupName, "VpcId": VpcId,
+            "Tags": tags, "IpPermissions": [], "IpPermissionsEgress": [],
+            "OwnerId": "123456789012",      # account id AWS would return
+            "SecurityGroupArn": (
+                f"arn:aws:ec2:eu-north-1:123456789012:security-group/{sg_id}"),
+        }
         return {"GroupId": sg_id}
 
     def revoke_security_group_egress(self, GroupId, IpPermissions):
@@ -179,6 +183,35 @@ def test_realise_writes_exports_and_tears_down(corpus):
     assert len(ec2.deleted) == 3
     assert ec2._live == {}            # nothing left running
     rc.verify_no_strays(ec2, "vpc-sandbox")    # must not raise
+
+
+def test_export_masks_account_id(corpus):
+    ec2 = FakeEc2()
+    rc.realise(ec2, "vpc-sandbox", rc.pending_pairs(corpus), wave_size=3)
+    for p in rc.find_pairs(corpus):
+        raw = (p / "aws_export.json").read_text("utf-8")
+        assert "123456789012" not in raw          # real account id masked
+        g = json.loads(raw)["SecurityGroups"][0]
+        assert g["OwnerId"] == "000000000000"
+        assert ":000000000000:security-group/" in g["SecurityGroupArn"]
+        # policy-bearing fields and VpcId are untouched
+        assert g["VpcId"] == "vpc-sandbox"
+
+
+def test_mask_account_id_leaves_rules_untouched():
+    groups = [{
+        "OwnerId": "123456789012",
+        "SecurityGroupArn":
+            "arn:aws:ec2:eu-north-1:123456789012:security-group/sg-1",
+        "VpcId": "vpc-sandbox",
+        "IpPermissions": [{"IpProtocol": "tcp", "FromPort": 22, "ToPort": 22}],
+    }]
+    out = rc.mask_account_id(groups)
+    assert out[0]["OwnerId"] == "000000000000"
+    assert out[0]["SecurityGroupArn"].endswith(
+        ":000000000000:security-group/sg-1")
+    assert out[0]["IpPermissions"][0]["FromPort"] == 22   # unchanged
+    assert out[0]["VpcId"] == "vpc-sandbox"
 
 
 def test_realise_fails_loudly_and_emergency_tears_down(corpus):
