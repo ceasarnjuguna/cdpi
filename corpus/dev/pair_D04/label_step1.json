@@ -1,0 +1,10 @@
+{
+  "pair_id": "D04",
+  "conflict_present": true,
+  "category": "D",
+  "involved_rules": "permit tcp 10.0.78.0 0.0.0.127 172.16.187.0 0.0.0.255 eq 443  ingress tcp   443         10.0.78.0/24",
+  "rationale": "the wildcard mask .127 for port 443 denies traffic from address 128-255",
+  "blind": true,
+  "labelled_at": "2026-06-11T11:09:07.687562+00:00",
+  "step": "step1-blind"
+}

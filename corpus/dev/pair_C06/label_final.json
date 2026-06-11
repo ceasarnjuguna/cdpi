@@ -1,0 +1,21 @@
+{
+  "pair_id": "C06",
+  "blind": true,
+  "human": {
+    "category": "C",
+    "conflict_present": true,
+    "involved_rules": "permit tcp 10.3.22.0 0.0.0.255 172.16.87.0 0.0.0.255 range 1 1024  deny tcp 10.3.22.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 23",
+    "rationale": "the permit rle for the range 1-1024 supercedes the deny on port 23"
+  },
+  "ground_truth": {
+    "category": "C",
+    "conflict_present": true,
+    "conflict_type": "shadow",
+    "rationale": "On-prem ACL line 10 (deny tcp/23) is unreachable: line 0 (permit tcp 1-1024) already matches its entire packet space under first-match-wins."
+  },
+  "reconciled_at": "2026-06-11T10:07:02.356232+00:00",
+  "status": "agreed",
+  "category": "C",
+  "conflict_present": true,
+  "resolution_note": null
+}

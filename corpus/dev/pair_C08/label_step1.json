@@ -1,0 +1,10 @@
+{
+  "pair_id": "C08",
+  "conflict_present": true,
+  "category": "C",
+  "involved_rules": "permit tcp 10.4.167.0 0.0.0.255 172.16.196.0 0.0.0.255 range 1 1024",
+  "rationale": "the permit rule for port rnage 1-1024 overshadows the deny rule for port 110",
+  "blind": true,
+  "labelled_at": "2026-06-11T10:42:56.856297+00:00",
+  "step": "step1-blind"
+}

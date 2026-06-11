@@ -1,0 +1,10 @@
+{
+  "pair_id": "D16",
+  "conflict_present": true,
+  "category": "D",
+  "involved_rules": "permit tcp 10.2.154.0 0.0.0.127 172.16.211.0 0.0.0.255 eq 993 ingress tcp   993         10.2.154.0/24",
+  "rationale": "the wildcard mask .127 in the cisco rules prevents addresses from 128-255 from sending data to port 993",
+  "blind": true,
+  "labelled_at": "2026-06-11T11:09:56.999667+00:00",
+  "step": "step1-blind"
+}

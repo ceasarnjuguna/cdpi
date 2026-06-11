@@ -1,0 +1,21 @@
+{
+  "pair_id": "D16",
+  "blind": true,
+  "human": {
+    "category": "D",
+    "conflict_present": true,
+    "involved_rules": "permit tcp 10.2.154.0 0.0.0.127 172.16.211.0 0.0.0.255 eq 993 ingress tcp   993         10.2.154.0/24",
+    "rationale": "the wildcard mask .127 in the cisco rules prevents addresses from 128-255 from sending data to port 993"
+  },
+  "ground_truth": {
+    "category": "D",
+    "conflict_present": true,
+    "conflict_type": "drift_cidr",
+    "rationale": "CIDR drift: on-prem permit for tcp/993 was narrowed to 10.2.154.0/25; the cloud SG still allows the full 10.2.154.0/24, so 10.2.154.128/25 is permitted in cloud but denied by the on-prem default deny."
+  },
+  "reconciled_at": "2026-06-11T11:19:44.019501+00:00",
+  "status": "agreed",
+  "category": "D",
+  "conflict_present": true,
+  "resolution_note": null
+}

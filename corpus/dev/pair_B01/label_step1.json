@@ -1,0 +1,10 @@
+{
+  "pair_id": "B01",
+  "conflict_present": true,
+  "category": "B",
+  "involved_rules": "deny tcp any 172.16.146.0 0.0.0.255 eq 5432  ingress tcp   5432        0.0.0.0/0",
+  "rationale": "the SG permits traffic from port 5432 while the cisco config has an explict deny for port 5432",
+  "blind": true,
+  "labelled_at": "2026-06-11T09:59:53.268547+00:00",
+  "step": "step1-blind"
+}

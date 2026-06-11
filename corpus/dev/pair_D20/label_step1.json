@@ -1,0 +1,10 @@
+{
+  "pair_id": "D20",
+  "conflict_present": true,
+  "category": "D",
+  "involved_rules": "permit tcp 10.2.109.0 0.0.0.127 172.16.48.0 0.0.0.255 eq 8443 ingress tcp   8443        10.2.109.0/24",
+  "rationale": "the wildcard mask .127 in the cisco rules prevents addresses from 128-255 from sending data to port 8443",
+  "blind": true,
+  "labelled_at": "2026-06-11T10:54:35.264744+00:00",
+  "step": "step1-blind"
+}

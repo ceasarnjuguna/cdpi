@@ -1,0 +1,21 @@
+{
+  "pair_id": "D20",
+  "blind": true,
+  "human": {
+    "category": "D",
+    "conflict_present": true,
+    "involved_rules": "permit tcp 10.2.109.0 0.0.0.127 172.16.48.0 0.0.0.255 eq 8443 ingress tcp   8443        10.2.109.0/24",
+    "rationale": "the wildcard mask .127 in the cisco rules prevents addresses from 128-255 from sending data to port 8443"
+  },
+  "ground_truth": {
+    "category": "D",
+    "conflict_present": true,
+    "conflict_type": "drift_cidr",
+    "rationale": "CIDR drift: on-prem permit for tcp/8443 was narrowed to 10.2.109.0/25; the cloud SG still allows the full 10.2.109.0/24, so 10.2.109.128/25 is permitted in cloud but denied by the on-prem default deny."
+  },
+  "reconciled_at": "2026-06-11T11:19:44.020340+00:00",
+  "status": "agreed",
+  "category": "D",
+  "conflict_present": true,
+  "resolution_note": null
+}

@@ -1,0 +1,10 @@
+{
+  "pair_id": "B16",
+  "conflict_present": true,
+  "category": "B",
+  "involved_rules": "deny tcp any 172.16.123.0 0.0.0.255 eq 5432 ingress tcp   5432        0.0.0.0/0",
+  "rationale": "the permitted traffic on port 5432 on the cloud has an explicit deny on the cisco 5432",
+  "blind": true,
+  "labelled_at": "2026-06-11T10:06:44.619785+00:00",
+  "step": "step1-blind"
+}

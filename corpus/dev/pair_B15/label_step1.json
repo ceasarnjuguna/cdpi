@@ -1,0 +1,10 @@
+{
+  "pair_id": "B15",
+  "conflict_present": true,
+  "category": "B",
+  "involved_rules": "deny tcp any 172.16.145.0 0.0.0.255 eq 23",
+  "rationale": "The deny rule for port 23 on the Cisco side will prevent data that is supposed to come in to port 23, even though we can see on the SG side that it permits data from or to port 23.",
+  "blind": true,
+  "labelled_at": "2026-06-11T11:11:27.609491+00:00",
+  "step": "step1-blind"
+}

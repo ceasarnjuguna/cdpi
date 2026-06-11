@@ -1,0 +1,10 @@
+{
+  "pair_id": "C06",
+  "conflict_present": true,
+  "category": "C",
+  "involved_rules": "permit tcp 10.3.22.0 0.0.0.255 172.16.87.0 0.0.0.255 range 1 1024  deny tcp 10.3.22.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 23",
+  "rationale": "the permit rle for the range 1-1024 supercedes the deny on port 23",
+  "blind": true,
+  "labelled_at": "2026-06-11T09:41:03.943577+00:00",
+  "step": "step1-blind"
+}

@@ -1,0 +1,10 @@
+{
+  "pair_id": "B12",
+  "conflict_present": true,
+  "category": "C",
+  "involved_rules": "deny tcp any 172.16.158.0 0.0.0.255 eq 22  permit tcp 10.2.67.0 0.0.0.255 172.16.158.0 0.0.0.255 eq 22",
+  "rationale": "the first deny rul over shadows the permit rule for port 22",
+  "blind": true,
+  "labelled_at": "2026-06-11T10:40:48.262733+00:00",
+  "step": "step1-blind"
+}
