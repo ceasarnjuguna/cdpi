@@ -127,5 +127,25 @@ rather than assume. Do not invent statistics, citations, or requirements.
   done), prints agreement rate and disagreements by category. Dev only;
   heldout never enumerated. The actual blind labelling pass is a manual
   activity still to be run by the researcher.
-- NEXT: run the O1.5 blind + reconcile passes, then O2 two-pass
-  verification engine.
+- O1.5 blind + reconcile passes: IN PROGRESS (20 of 90 dev pairs
+  committed as label_step1.json + label_final.json).
+- O2 part 1, two-pass verification engine: BUILT (`src/cdpi/engine/`,
+  15 passing tests). Pass 1 (`graph_pass.py`): NetworkX policy graph,
+  over-reporting candidate detection (boundary = cloud permit vs
+  on-prem deny overlap including the materialised implicit deny, which
+  guarantees no cross-domain conflict escapes; drift = cloud permit
+  with no overlapping on-prem permit; shadow = ACL rule overlapping an
+  earlier rule, materialised deny excluded as subject). Pass 2
+  (`smt_pass.py`): per-candidate Z3 queries (bitvector IPs, integer
+  protocol/port, 60 s timeout -> undecided, never a verdict);
+  first-match-wins on-prem vs most-permissive-union cloud; B/D split by
+  whether an explicit or the implicit deny decides the witness; C by
+  UNSAT unreachability. Cross-domain queries scope a widened SG local
+  side to the on-prem policy's explicitly named address space
+  (documented assumption; prevents vacuous drift on conflict-free
+  pairs). API: `verify_pair(pair_dir) -> PairVerdict`; reads ONLY
+  cisco.cfg + aws_export.json (blindness enforced by test). B-over-D
+  preference per cloud rule keeps the sharper diagnosis.
+- NEXT: finish the O1.5 passes (70 dev pairs remaining), then O2
+  part 2: run the engine over the dev corpus and score RQ1 against the
+  reconciled ground truth.
