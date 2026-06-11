@@ -1,0 +1,21 @@
+{
+  "pair_id": "C25",
+  "blind": false,
+  "human": {
+    "category": "C",
+    "conflict_present": true,
+    "involved_rules": "permit tcp 10.3.151.0 0.0.0.255 172.16.94.0 0.0.0.255 range 1 1024 deny tcp 10.3.151.0 0.0.0.255 172.16.94.0 0.0.0.255 eq 110",
+    "rationale": "The tcp protocols permitted in the range 1 -1024 in the cisco config side overshadow the deny in the tcp protocol for port 110 due to ordering"
+  },
+  "ground_truth": {
+    "category": "C",
+    "conflict_present": true,
+    "conflict_type": "shadow",
+    "rationale": "On-prem ACL line 8 (deny tcp/110) is unreachable: line 0 (permit tcp 1-1024) already matches its entire packet space under first-match-wins."
+  },
+  "reconciled_at": "2026-06-11T09:17:43.995171+00:00",
+  "status": "agreed",
+  "category": "C",
+  "conflict_present": true,
+  "resolution_note": null
+}

@@ -1,0 +1,10 @@
+{
+  "pair_id": "D22",
+  "conflict_present": true,
+  "category": "D",
+  "involved_rules": "permit tcp 10.0.16.0 0.0.0.127 172.16.222.0 0.0.0.255 eq 80",
+  "rationale": "the permitted traffic for port 80 in the  cisco config does not have correspoding ingress in the SG thus it is automatically denied and dies on the on-prem",
+  "blind": true,
+  "labelled_at": "2026-06-11T09:08:12.344580+00:00",
+  "step": "step1-blind"
+}

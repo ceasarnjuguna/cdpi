@@ -1,0 +1,10 @@
+{
+  "pair_id": "D06",
+  "conflict_present": false,
+  "category": "A",
+  "involved_rules": "no conflict found",
+  "rationale": "the two sides agree",
+  "blind": true,
+  "labelled_at": "2026-06-11T08:57:59.945562+00:00",
+  "step": "step1-blind"
+}

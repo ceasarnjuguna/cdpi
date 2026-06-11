@@ -1,0 +1,10 @@
+{
+  "pair_id": "B05",
+  "conflict_present": true,
+  "category": "B",
+  "involved_rules": "deny tcp any 172.16.120.0 0.0.0.255 eq 3306 ingress tcp   3306        0.0.0.0/0",
+  "rationale": "the tcp traffic permitted on port 3306 on the SG is denied in the cisco config",
+  "blind": true,
+  "labelled_at": "2026-06-11T09:15:00.715866+00:00",
+  "step": "step1-blind"
+}

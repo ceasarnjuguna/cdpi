@@ -1,0 +1,21 @@
+{
+  "pair_id": "D22",
+  "blind": true,
+  "human": {
+    "category": "D",
+    "conflict_present": true,
+    "involved_rules": "permit tcp 10.0.16.0 0.0.0.127 172.16.222.0 0.0.0.255 eq 80",
+    "rationale": "the permitted traffic for port 80 in the  cisco config does not have correspoding ingress in the SG thus it is automatically denied and dies on the on-prem"
+  },
+  "ground_truth": {
+    "category": "D",
+    "conflict_present": true,
+    "conflict_type": "drift_cidr",
+    "rationale": "CIDR drift: on-prem permit for tcp/80 was narrowed to 10.0.16.0/25; the cloud SG still allows the full 10.0.16.0/24, so 10.0.16.128/25 is permitted in cloud but denied by the on-prem default deny."
+  },
+  "reconciled_at": "2026-06-11T09:18:06.584170+00:00",
+  "status": "agreed",
+  "category": "D",
+  "conflict_present": true,
+  "resolution_note": null
+}
