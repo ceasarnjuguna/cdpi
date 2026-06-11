@@ -39,6 +39,9 @@ class FakeIO:
         if not self._answers:
             raise AssertionError("ran out of scripted answers")
         ans = self._answers.pop(0)
+        if ans is KeyboardInterrupt:           # simulate Ctrl+C at the prompt
+            self.log.append(("answer", "<KeyboardInterrupt>"))
+            raise KeyboardInterrupt
         self.log.append(("answer", str(ans)))
         return ans
 
@@ -264,3 +267,126 @@ def test_reconcile_mixed_summary(tmp_path):
     assert s["agreement_rate"] == 0.5
     assert s["disagreements_by_category"] == {"C": 1, "D": 1}
     assert "agreement rate         : 50.0%" in io.text()
+
+
+# ------------------------------------------------ blinding (display only) --
+def _aws_with_intent():
+    """An export carrying every intent-bearing string the generator writes."""
+    return {"SecurityGroups": [{
+        "GroupId": "sg-0abc123",
+        "GroupName": "cdpi-B01",
+        "Description": "CDPI corpus pair B01 (permit/deny boundary conflict)",
+        "VpcId": "vpc-051130dc",
+        "Tags": [{"Key": "Project", "Value": "cdpi"},
+                 {"Key": "CdpiPair", "Value": "pair_B01"},
+                 {"Key": "Name", "Value": "cdpi-B01"}],
+        "IpPermissions": [
+            {"IpProtocol": "tcp", "FromPort": 5432, "ToPort": 5432,
+             "IpRanges": [{"CidrIp": "0.0.0.0/0",
+                           "Description": "CONFLICT allow postgresql"}],
+             "Ipv6Ranges": [], "UserIdGroupPairs": [], "PrefixListIds": []},
+            {"IpProtocol": "tcp", "FromPort": 80, "ToPort": 80,
+             "IpRanges": [{"CidrIp": "10.1.98.0/24",
+                           "Description": "base permit http"}]}],
+        "IpPermissionsEgress": [
+            {"IpProtocol": "-1",
+             "IpRanges": [{"CidrIp": "0.0.0.0/0",
+                           "Description": "default egress allow-all"}]}],
+    }]}
+
+
+_LEAK_STRINGS = ["B01", "cdpi-B01", "HYBRID-B01", "edge-b01",
+                 "permit/deny boundary conflict", "CONFLICT allow",
+                 "base permit", "default egress allow-all",
+                 "CdpiPair", "pair_B01", "Project"]
+
+
+def _blind_pair(root):
+    return _make_pair(
+        root, "dev", "B01", intended=_intended("B", True),
+        aws=_aws_with_intent(),
+        cisco=("hostname edge-b01\n!\n"
+               "ip access-list extended HYBRID-B01\n"
+               " deny tcp any 172.16.146.0 0.0.0.255 eq 5432\n"
+               " permit tcp 10.1.98.0 0.0.0.255 172.16.146.0 0.0.0.255 eq 80\n"
+               "!\ninterface GigabitEthernet0/1\n"
+               " ip access-group HYBRID-B01 in\n!\n"))
+
+
+def test_blind_display_masks_pair_id_and_intent(tmp_path):
+    root = tmp_path / "corpus"
+    pair = _blind_pair(root)
+    io = FakeIO(["y", "B", "wide-open db port to the world", "db exposed"])
+    lc.run_step1(root, seed=1, input_fn=io.input, output_fn=io.output,
+                 now_fn=lambda: _NOW)
+    shown = io.text()
+    for leak in _LEAK_STRINGS:
+        assert leak not in shown, f"blinding leak: {leak!r} was displayed"
+    # the policy data the labeller actually needs IS shown
+    assert "5432" in shown and "0.0.0.0/0" in shown
+    assert "ingress" in shown and "egress" in shown
+    assert "PAIR 1 of 1" in shown          # anonymised identity
+    # the saved label keeps the REAL id (off-screen) for reconcile to match
+    label = json.loads((pair / "label_step1.json").read_text("utf-8"))
+    assert label["pair_id"] == "B01" and label["blind"] is True
+
+
+def test_raw_json_view_is_masked(tmp_path):
+    root = tmp_path / "corpus"
+    _blind_pair(root)
+    io = FakeIO(["j", "y", "B", "rules", "why"])   # 'j' shows raw JSON first
+    lc.run_step1(root, seed=1, input_fn=io.input, output_fn=io.output,
+                 now_fn=lambda: _NOW)
+    shown = io.text()
+    assert "--- raw cloud JSON (masked) ---" in shown   # the view did appear
+    for leak in _LEAK_STRINGS:
+        assert leak not in shown, f"raw-JSON leak: {leak!r}"
+    assert "GroupName" not in shown and "Tags" not in shown
+    # structure is still present for inspection
+    assert "IpPermissions" in shown and "CidrIp" in shown
+
+
+# ------------------------------------------------- graceful interrupt ----
+def test_ctrl_c_exits_cleanly_with_progress_saved(tmp_path):
+    root = tmp_path / "corpus"
+    _make_pair(root, "dev", "A01", intended=_intended("A", False))
+    _make_pair(root, "dev", "B01", intended=_intended("B", True))
+    # label the first displayed pair, then Ctrl+C at the second pair's prompt
+    io = FakeIO(["y", "B", "r", "w", KeyboardInterrupt])
+    n = lc.run_step1(root, seed=1, input_fn=io.input, output_fn=io.output,
+                     now_fn=lambda: _NOW)            # must NOT raise
+    assert n == 1
+    assert "resume anytime" in io.text().lower()
+    written = list((root / "dev").glob("pair_*/label_step1.json"))
+    assert len(written) == 1
+
+
+# ------------------------------------------------- non-blind (C25) -------
+def test_unblinded_pair_is_stamped_non_blind(tmp_path):
+    root = tmp_path / "corpus"
+    _make_pair(root, "dev", "C25", intended=_intended("C", True))
+    _make_pair(root, "dev", "A01", intended=_intended("A", False))
+    io = FakeIO(["n", "A", "r", "w"] * 2)        # uniform; order-independent
+    lc.run_step1(root, seed=2, input_fn=io.input, output_fn=io.output,
+                 now_fn=lambda: _NOW)
+    c25 = json.loads(
+        (root / "dev" / "pair_C25" / "label_step1.json").read_text("utf-8"))
+    a01 = json.loads(
+        (root / "dev" / "pair_A01" / "label_step1.json").read_text("utf-8"))
+    assert c25["blind"] is False        # known-unblinded per UNBLINDED_PAIRS
+    assert a01["blind"] is True
+
+
+def test_reconcile_forces_non_blind_for_unblinded_pair(tmp_path):
+    root = tmp_path / "corpus"
+    # step1 with no 'blind' key; reconcile must still mark C25 non-blind
+    _make_pair(root, "dev", "C25", intended=_intended("C", True),
+               step1=_step1("C25", "C", True))
+    io = FakeIO()                       # agreement -> no prompt
+    s = lc.run_reconcile(root, input_fn=io.input, output_fn=io.output,
+                         now_fn=lambda: _NOW)
+    final = json.loads(
+        (root / "dev" / "pair_C25" / "label_final.json").read_text("utf-8"))
+    assert final["blind"] is False
+    assert s["non_blind"] == 1
+    assert "C25" in lc.UNBLINDED_PAIRS
