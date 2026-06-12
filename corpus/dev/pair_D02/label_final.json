@@ -1,0 +1,21 @@
+{
+  "pair_id": "D02",
+  "blind": true,
+  "human": {
+    "category": "A",
+    "conflict_present": false,
+    "involved_rules": "",
+    "rationale": "both sides agree"
+  },
+  "ground_truth": {
+    "category": "D",
+    "conflict_present": true,
+    "conflict_type": "drift_cidr",
+    "rationale": "CIDR drift: on-prem permit for tcp/3306 was narrowed to 10.2.156.0/25; the cloud SG still allows the full 10.2.156.0/24, so 10.2.156.128/25 is permitted in cloud but denied by the on-prem default deny."
+  },
+  "reconciled_at": "2026-06-12T06:02:57.462627+00:00",
+  "status": "resolved",
+  "category": "D",
+  "conflict_present": true,
+  "resolution_note": "Labelling error: missed CIDR narrowing on ldaps/3306 - ACL wildcard 0.0.0.127 (/25) vs SG /24, so .128-.255 are cloud-permitted but die at implicit deny. Correct label D/conflict=true. Lesson: verify every wildcard's fourth octet explicitly."
+}

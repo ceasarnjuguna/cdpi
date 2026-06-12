@@ -1,0 +1,21 @@
+{
+  "pair_id": "D14",
+  "blind": true,
+  "human": {
+    "category": "A",
+    "conflict_present": false,
+    "involved_rules": "",
+    "rationale": "both sides agree"
+  },
+  "ground_truth": {
+    "category": "D",
+    "conflict_present": true,
+    "conflict_type": "drift_cidr",
+    "rationale": "CIDR drift: on-prem permit for tcp/22 was narrowed to 10.2.203.0/25; the cloud SG still allows the full 10.2.203.0/24, so 10.2.203.128/25 is permitted in cloud but denied by the on-prem default deny."
+  },
+  "reconciled_at": "2026-06-12T05:10:02.555306+00:00",
+  "status": "resolved",
+  "category": "D",
+  "conflict_present": true,
+  "resolution_note": "Labelling error: missed [CIDR narrowing: ACL permits 10.x.y.0/25 (wildcard 0.0.0.127) while SG allows the full /24 / SG permits tcp/N with no corresponding ACL permit]; correct label D/conflict. Lesson: verify wildcard masks and per-service counts explicitly.\""
+}

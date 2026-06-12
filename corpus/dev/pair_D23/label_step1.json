@@ -1,0 +1,10 @@
+{
+  "pair_id": "D23",
+  "conflict_present": true,
+  "category": "D",
+  "involved_rules": "ingress tcp   636         10.1.247.0/24",
+  "rationale": "the serice is open in the SG side but has no coressponding permit on the cisco side so it dies on thr ACL side",
+  "blind": true,
+  "labelled_at": "2026-06-12T04:37:23.430959+00:00",
+  "step": "step1-blind"
+}

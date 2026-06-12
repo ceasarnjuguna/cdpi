@@ -1,0 +1,21 @@
+{
+  "pair_id": "B19",
+  "blind": true,
+  "human": {
+    "category": "B",
+    "conflict_present": true,
+    "involved_rules": "deny tcp any 172.16.155.0 0.0.0.255 eq 3389     ingress tcp   3389        0.0.0.0/0",
+    "rationale": "The cloud permits traffic that the on-prem side explicitly denies."
+  },
+  "ground_truth": {
+    "category": "B",
+    "conflict_present": true,
+    "conflict_type": "boundary_permit_deny",
+    "rationale": "Cloud SG permits tcp/3389 from 0.0.0.0/0 to the protected subnet, which the on-prem boundary ACL explicitly denies."
+  },
+  "reconciled_at": "2026-06-12T06:02:57.446490+00:00",
+  "status": "agreed",
+  "category": "B",
+  "conflict_present": true,
+  "resolution_note": null
+}

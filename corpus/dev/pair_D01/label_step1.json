@@ -1,0 +1,10 @@
+{
+  "pair_id": "D01",
+  "conflict_present": true,
+  "category": "D",
+  "involved_rules": "ingress tcp   22          10.1.164.0/24",
+  "rationale": "the service is cloud-open and on-prem dead, no deny line involved, just absence.",
+  "blind": true,
+  "labelled_at": "2026-06-12T05:47:02.379372+00:00",
+  "step": "step1-blind"
+}

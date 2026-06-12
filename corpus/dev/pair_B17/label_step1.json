@@ -1,0 +1,10 @@
+{
+  "pair_id": "B17",
+  "conflict_present": true,
+  "category": "B",
+  "involved_rules": "deny tcp any 172.16.55.0 0.0.0.255 eq 22 ingress tcp   22          0.0.0.0/0",
+  "rationale": "the service is cloud-open and on-prem dead, no deny line involved, just absence.",
+  "blind": true,
+  "labelled_at": "2026-06-12T05:01:28.570913+00:00",
+  "step": "step1-blind"
+}

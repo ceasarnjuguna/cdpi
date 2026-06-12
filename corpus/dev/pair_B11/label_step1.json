@@ -1,0 +1,10 @@
+{
+  "pair_id": "B11",
+  "conflict_present": true,
+  "category": "B",
+  "involved_rules": "deny tcp any 172.16.87.0 0.0.0.255 eq 22 ingress tcp   22          10.1.228.0/24",
+  "rationale": "The cloud permits traffic that the on-prem side explicitly denies",
+  "blind": true,
+  "labelled_at": "2026-06-12T05:08:03.839631+00:00",
+  "step": "step1-blind"
+}

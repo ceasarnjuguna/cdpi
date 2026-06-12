@@ -1,0 +1,10 @@
+{
+  "pair_id": "D18",
+  "conflict_present": true,
+  "category": "C",
+  "involved_rules": "permit tcp 10.0.254.0 0.0.0.127 172.16.176.0 0.0.0.255 eq 25 ingress tcp   25          10.0.254.0/24",
+  "rationale": "Traffic from the upper half of the /24 (.128\u2013.255) is cloud-permitted but dies at the ACL's implicit deny",
+  "blind": true,
+  "labelled_at": "2026-06-12T04:34:21.965914+00:00",
+  "step": "step1-blind"
+}

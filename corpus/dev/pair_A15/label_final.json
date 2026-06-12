@@ -1,0 +1,21 @@
+{
+  "pair_id": "A15",
+  "blind": true,
+  "human": {
+    "category": "A",
+    "conflict_present": false,
+    "involved_rules": "",
+    "rationale": "both sides agree"
+  },
+  "ground_truth": {
+    "category": "A",
+    "conflict_present": false,
+    "conflict_type": "none",
+    "rationale": "On-prem permits and denies are mirrored by the cloud SG; no cloud rule reaches a denied region."
+  },
+  "reconciled_at": "2026-06-12T06:02:57.433960+00:00",
+  "status": "agreed",
+  "category": "A",
+  "conflict_present": false,
+  "resolution_note": null
+}

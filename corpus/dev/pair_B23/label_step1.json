@@ -1,0 +1,10 @@
+{
+  "pair_id": "B23",
+  "conflict_present": true,
+  "category": "B",
+  "involved_rules": "there is an explicit deny in the cisco side that denys traffic from port 5432 that the SG side permits",
+  "rationale": "q",
+  "blind": true,
+  "labelled_at": "2026-06-12T04:23:57.471945+00:00",
+  "step": "step1-blind"
+}

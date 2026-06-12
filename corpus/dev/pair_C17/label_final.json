@@ -1,0 +1,21 @@
+{
+  "pair_id": "C17",
+  "blind": true,
+  "human": {
+    "category": "C",
+    "conflict_present": true,
+    "involved_rules": "permit tcp 10.5.100.0 0.0.0.255 172.16.216.0 0.0.0.255 range 1 1024  deny tcp 10.5.100.0 0.0.0.255 172.16.216.0 0.0.0.255 eq 80",
+    "rationale": "the range 1-1024 permit traffic to all those ports and due to ordering in ACLs it overshadows the deny rule on port 80 that comes afterwards"
+  },
+  "ground_truth": {
+    "category": "C",
+    "conflict_present": true,
+    "conflict_type": "shadow",
+    "rationale": "On-prem ACL line 9 (deny tcp/80) is unreachable: line 0 (permit tcp 1-1024) already matches its entire packet space under first-match-wins."
+  },
+  "reconciled_at": "2026-06-12T06:02:57.458884+00:00",
+  "status": "agreed",
+  "category": "C",
+  "conflict_present": true,
+  "resolution_note": null
+}

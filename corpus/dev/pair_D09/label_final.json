@@ -1,0 +1,21 @@
+{
+  "pair_id": "D09",
+  "blind": true,
+  "human": {
+    "category": "D",
+    "conflict_present": true,
+    "involved_rules": "ingress tcp   3389        10.0.85.0/24",
+    "rationale": "the service is cloud-open and on-prem dead, no deny line involved, just absence."
+  },
+  "ground_truth": {
+    "category": "D",
+    "conflict_present": true,
+    "conflict_type": "drift_service",
+    "rationale": "Service drift: the on-prem ACL no longer permits tcp/3389 (rule removed); the cloud SG still allows it, so it is permitted in cloud but denied by the on-prem default deny."
+  },
+  "reconciled_at": "2026-06-12T06:04:23.750558+00:00",
+  "status": "agreed",
+  "category": "D",
+  "conflict_present": true,
+  "resolution_note": null
+}
