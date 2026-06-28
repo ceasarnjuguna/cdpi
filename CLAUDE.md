@@ -127,8 +127,8 @@ rather than assume. Do not invent statistics, citations, or requirements.
   done), prints agreement rate and disagreements by category. Dev only;
   heldout never enumerated. The actual blind labelling pass is a manual
   activity still to be run by the researcher.
-- O1.5 blind + reconcile passes: IN PROGRESS (20 of 90 dev pairs
-  committed as label_step1.json + label_final.json).
+- O1.5 blind + reconcile passes: DONE (all 90 dev pairs labelled and
+  reconciled; 93.3% blind agreement, every disagreement resolved).
 - O2 part 1, two-pass verification engine: BUILT (`src/cdpi/engine/`,
   15 passing tests). Pass 1 (`graph_pass.py`): NetworkX policy graph,
   over-reporting candidate detection (boundary = cloud permit vs
@@ -146,6 +146,19 @@ rather than assume. Do not invent statistics, citations, or requirements.
   pairs). API: `verify_pair(pair_dir) -> PairVerdict`; reads ONLY
   cisco.cfg + aws_export.json (blindness enforced by test). B-over-D
   preference per cloud rule keeps the sharper diagnosis.
-- NEXT: finish the O1.5 passes (70 dev pairs remaining), then O2
-  part 2: run the engine over the dev corpus and score RQ1 against the
-  reconciled ground truth.
+- O2 part 2, RQ1/RQ2 evaluation harness: DONE (`src/cdpi/eval/`,
+  `scripts/evaluate.py`, 19 passing tests). Scores `verify_pair` against
+  the reconciled `label_final.json` over the dev corpus, reproducible from
+  `python scripts/evaluate.py` (three CSVs under `results/`). RQ1: per-pair
+  match on the labelled DOMINANT category (multi-finding pairs match the
+  dominant; incidental findings recorded as secondary, never false
+  positives); confusion matrix + precision/recall/F1 with pure-Python
+  Clopper-Pearson exact intervals (no SciPy; F1 in its 2TP/(2TP+FP+FN)
+  proportion form). RQ2: five-run median wall-clock via time.perf_counter
+  against the 5 s per-100-rule budget, graph and SMT passes disaggregated,
+  rule count per pair. Dev only; refuses `corpus/heldout/` (the seal name
+  comes from `corpus.partition`; the repo seal test is extended to cover
+  the runner). The scoring run over the 90 dev pairs is the researcher's
+  to run.
+- NEXT: O3 synthesis (Z3 Optimize / MaxSMT minimal corrective set),
+  building on the de-risk spike above.

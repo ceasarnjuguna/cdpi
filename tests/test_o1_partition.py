@@ -97,8 +97,8 @@ def test_partition_record_schema(partitioned):
 # ------------------------------------- read-only / seal discipline -------
 def test_no_engine_module_references_heldout():
     """Only the corpus.partition module may name the held-out set. Engine
-    modules (and any future ones) must never reference it: sealed until
-    M5 (CLAUDE.md constraint 7)."""
+    modules, the evaluation harness (src/cdpi/eval) and any future ones must
+    never reference it: sealed until M5 (CLAUDE.md constraint 7)."""
     src_root = Path(__file__).resolve().parents[1] / "src" / "cdpi"
     offenders = []
     for py in src_root.rglob("*.py"):
@@ -108,3 +108,13 @@ def test_no_engine_module_references_heldout():
         if "heldout" in py.read_text(encoding="utf-8").lower():
             offenders.append(str(rel))
     assert not offenders, f"heldout referenced outside corpus package: {offenders}"
+
+
+def test_evaluation_runner_script_references_no_heldout():
+    """The O2 part 2 evaluation runner (scripts/evaluate.py) is sealed too:
+    it scores the development partition only and must never name the
+    held-out set. The realise/label scripts legitimately touch heldout, so
+    the seal is asserted against the evaluation runner specifically."""
+    script = Path(__file__).resolve().parents[1] / "scripts" / "evaluate.py"
+    assert script.exists(), "scripts/evaluate.py (O2 part 2) is missing"
+    assert "heldout" not in script.read_text(encoding="utf-8").lower()

@@ -33,6 +33,15 @@ from cdpi.corpus.generator import (CATEGORIES, PAIRS_PER_CATEGORY,
                                    DEFAULT_SEED)
 import random
 
+# Canonical partition directory names. This module is the ONLY code that
+# names the sealed held-out set (CLAUDE.md constraint 7); any other package
+# that must AVOID it (e.g. the evaluation harness, which is forbidden to
+# read the sealed partition) imports SEALED_PARTITION from here instead of
+# spelling the name itself, so the repo-wide textual seal test stays a
+# meaningful guarantee rather than something a stray literal can defeat.
+DEV_PARTITION = "dev"
+SEALED_PARTITION = "heldout"
+
 # Fixed by the proposal; do not "improve" (CLAUDE.md constraint 7).
 HELDOUT_COUNTS: Dict[str, int] = {"A": 2, "B": 2, "C": 3, "D": 3}
 DEV_COUNTS: Dict[str, int] = {
@@ -72,8 +81,8 @@ def partition_corpus(out_root, seed: int = DEFAULT_SEED) -> Path:
     selected pair is missing from both partitions (corpus not generated).
     """
     out_root = Path(out_root)
-    dev_dir = out_root / "dev"
-    heldout_dir = out_root / "heldout"
+    dev_dir = out_root / DEV_PARTITION
+    heldout_dir = out_root / SEALED_PARTITION
     heldout_dir.mkdir(parents=True, exist_ok=True)
 
     chosen = select_heldout(seed)
