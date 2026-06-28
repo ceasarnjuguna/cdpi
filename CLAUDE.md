@@ -160,5 +160,28 @@ rather than assume. Do not invent statistics, citations, or requirements.
   comes from `corpus.partition`; the repo seal test is extended to cover
   the runner). The scoring run over the 90 dev pairs is the researcher's
   to run.
-- NEXT: O3 synthesis (Z3 Optimize / MaxSMT minimal corrective set),
-  building on the de-risk spike above.
+- O3 synthesis spike (Categories B, D, C): BUILT (`src/cdpi/synth/`,
+  `scripts/synth_spike_{b,d,c}.py`, 19 passing tests; formulation note
+  `spike/synth_b_formulation.md`). MaxSMT tightening repair over the CPM
+  via Z3 Optimize (60 s budget). Security-preserving and non-negotiable:
+  the over-permissive cloud side is tightened (narrow or remove); the
+  stricter on-prem side is never a decision variable, and kept cloud
+  permits may only narrow. B (vs an explicit deny) and D (drift vs the
+  implicit deny / a narrower CIDR) share one tightening core, with D's
+  load-bearing lever being source narrowing to the ACL's CIDR; the
+  apply-and-reverify harness re-runs the existing engine
+  (`verify_policies`, extracted from `verify_pair`) as the resolution
+  oracle, with no parallel checker. C (shadow) is an intra-ACL ordering
+  repair (reorder a masked deny to fire, else remove a redundant rule),
+  certified security-preserving by a Z3 permit-set-subset check;
+  "resolved" is witness-free (subject no longer shadowed, no new shadow,
+  effective permits do not grow), and a reorder that exposes a
+  previously-masked cross-domain conflict is reported, not counted as a
+  failure. Dev corpus only, held-out untouched: B 33/33, D 22/22,
+  C 22/22 findings resolved (RQ3 target >= 80%). B is signed off; D and C
+  await review of the formulation note (especially the Category C
+  "resolved" definition). Reverse (CPM -> Cisco / CPM -> AWS-JSON)
+  emitters NOT started, pending that review.
+- NEXT: researcher review of the O3 formulation note (D and C, especially
+  the Category C "resolved" definition); then the reverse emitters and the
+  full O3 synthesis engine.

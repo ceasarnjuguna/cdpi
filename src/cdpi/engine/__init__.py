@@ -44,7 +44,7 @@ from cdpi.parsers.aws import AwsSgParser
 from cdpi.parsers.cisco import CiscoAclParser
 
 __all__ = ["ConflictFinding", "PairVerdict", "UndecidedQuery", "Witness",
-           "verify_pair"]
+           "verify_pair", "verify_policies"]
 
 
 @dataclass(frozen=True)
@@ -98,14 +98,15 @@ def _collate(outcomes: List[Outcome]) -> Tuple[ConflictFinding, ...]:
     return tuple(sorted(findings.values(), key=lambda f: (f.category, f.rules)))
 
 
-def verify_pair(pair_dir) -> PairVerdict:
-    """Verify one configuration pair. Reads ONLY cisco.cfg and
-    aws_export.json from `pair_dir` (blinding contract above)."""
-    pair_dir = Path(pair_dir)
-    cisco_text = (pair_dir / "cisco.cfg").read_text(encoding="utf-8")
-    aws_text = (pair_dir / "aws_export.json").read_text(encoding="utf-8")
-    onprem = CiscoAclParser(cisco_text).policies()
-    cloud = AwsSgParser(json.loads(aws_text)).policies()
+def verify_policies(onprem, cloud, pair_id: str = "") -> PairVerdict:
+    """Verify a pair already translated into the CPM. This is the engine
+    core shared by `verify_pair` (which parses the two artefacts first) and
+    by the O3 apply-and-reverify harness (which feeds a patched in-memory
+    cloud policy back through the SAME two passes rather than re-emitting
+    and re-parsing). Confirmation is delegated wholesale to the graph and
+    SMT passes; no verification logic is duplicated here."""
+    onprem = list(onprem)
+    cloud = list(cloud)
 
     graph_start = perf_counter()
     candidates = find_candidates(onprem, cloud)
@@ -129,10 +130,21 @@ def verify_pair(pair_dir) -> PairVerdict:
         (UndecidedQuery(o.kind, o.rules, o.solver_seconds)
          for o in outcomes if o.status == STATUS_UNDECIDED),
         key=lambda u: (u.kind, u.rules)))
-    return PairVerdict(pair_id=pair_dir.name,
+    return PairVerdict(pair_id=pair_id,
                        conflict_present=bool(conflicts),
                        conflicts=conflicts,
                        undecided=undecided,
                        graph_candidates=len(candidates),
                        graph_seconds=graph_end - graph_start,
                        smt_seconds=smt_end - graph_end)
+
+
+def verify_pair(pair_dir) -> PairVerdict:
+    """Verify one configuration pair. Reads ONLY cisco.cfg and
+    aws_export.json from `pair_dir` (blinding contract above)."""
+    pair_dir = Path(pair_dir)
+    cisco_text = (pair_dir / "cisco.cfg").read_text(encoding="utf-8")
+    aws_text = (pair_dir / "aws_export.json").read_text(encoding="utf-8")
+    onprem = CiscoAclParser(cisco_text).policies()
+    cloud = AwsSgParser(json.loads(aws_text)).policies()
+    return verify_policies(onprem, cloud, pair_id=pair_dir.name)
