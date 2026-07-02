@@ -13,8 +13,7 @@ conflict classes:
 
 Category C (shadow) is an intra-ACL ordering defect, a different kind of
 repair, handled in `shadow_pass.py`. The reverse (CPM -> Cisco / CPM ->
-AWS-JSON) emitters remain out of scope pending review of
-`spike/synth_b_formulation.md`.
+AWS-JSON) emitters live in `emitters.py`.
 
 Both B and D are repaired by the SAME tightening core (`_optimise_tightening`)
 using Z3's Optimize interface (z3-solver pinned 4.16.0, 60-second budget;

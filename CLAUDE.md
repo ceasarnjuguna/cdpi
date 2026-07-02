@@ -178,10 +178,26 @@ rather than assume. Do not invent statistics, citations, or requirements.
   effective permits do not grow), and a reorder that exposes a
   previously-masked cross-domain conflict is reported, not counted as a
   failure. Dev corpus only, held-out untouched: B 33/33, D 22/22,
-  C 22/22 findings resolved (RQ3 target >= 80%). B is signed off; D and C
-  await review of the formulation note (especially the Category C
-  "resolved" definition). Reverse (CPM -> Cisco / CPM -> AWS-JSON)
-  emitters NOT started, pending that review.
-- NEXT: researcher review of the O3 formulation note (D and C, especially
-  the Category C "resolved" definition); then the reverse emitters and the
-  full O3 synthesis engine.
+  C 22/22 findings resolved (RQ3 target >= 80%). B, D and C are all
+  signed off (formulation note review, 2026-07-02, including the
+  Category C "resolved" definition).
+- O3 reverse emitters: DONE (`src/cdpi/synth/emitters.py`, 11 passing
+  tests; suite total 130). CPM -> native syntax for repaired policies:
+  `emit_cisco_acl` (full replacement IOS extended ACL + access-group
+  binding; CIDRs back to wildcard masks with host/any forms, ports back
+  to eq/range, rule order preserved, materialised implicit deny never
+  emitted) and `emit_aws_security_group` (describe-security-groups-shaped
+  JSON, original group metadata carried over) plus `emit_aws_delta` (the
+  minimal revoke/authorise delta keyed by the four EC2 operations).
+  Round-trip fidelity is enforced INSIDE every emitter: the artefact is
+  re-parsed with the existing O1 parsers and must be semantically
+  identical to the repaired CPM (ordered rule sequence on-prem;
+  single-block rule multiset in the cloud, exact under union semantics),
+  else EmissionError - a failed emission, loud, no artefact returned.
+  All three spike runners emit for every resolved finding to
+  `results/emitted/<pair_id>/` with path + emit_status CSV columns; dev
+  corpus run: 77/77 artefacts emitted (B 33, D 22, C 22), zero
+  round-trip failures. Formulation note gained a Reverse emitters
+  section recording the review outcome and results.
+- NEXT: the full O3 synthesis engine (generalise the spike passes; the
+  known-limitation items in the formulation note are the backlog).

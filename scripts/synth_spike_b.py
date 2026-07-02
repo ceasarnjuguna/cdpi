@@ -8,12 +8,18 @@ resolved/unresolved, the corrective rule set in CPM form, the solver time,
 and on failure one of the four RQ3 tags (parser / semantic / regression /
 timeout). Output is a single reproducible CSV under `results/`.
 
+Every RESOLVED finding is additionally emitted as an operator-applicable
+artefact (`cdpi.synth.emitters`): the repaired security group in
+describe-security-groups JSON shape plus the minimal revoke/authorise
+delta, written under `results/emitted/<pair_id>/` and referenced from the
+CSV row. Round-trip fidelity through the O1 parsers is enforced inside the
+emitter; a repair that fails it is recorded as a failed emission, loudly.
+
 Seal discipline (CLAUDE.md constraint 7): development partition only. Only
 `corpus/dev` is enumerated, and only its Category B pairs (ids beginning
 "B"); the sealed held-out partition is never named, opened, or resolved.
 
-Scope: Category B only. Categories C and D and the reverse emitters are out
-of scope until the formulation note has been reviewed.
+Scope: Category B only.
 
     python scripts/synth_spike_b.py            # writes results/synth_b_spike.csv
 """
@@ -34,17 +40,23 @@ if str(_SRC) not in sys.path:
 from cdpi.engine import verify_policies                       # noqa: E402
 from cdpi.parsers.aws import AwsSgParser                      # noqa: E402
 from cdpi.parsers.cisco import CiscoAclParser                 # noqa: E402
-from cdpi.synth import (STATUS_SYNTHESISED, STATUS_TIMEOUT,   # noqa: E402
-                        synthesise_b_repair, reverify)
+from cdpi.synth import (EmissionError, STATUS_SYNTHESISED,    # noqa: E402
+                        STATUS_TIMEOUT, emit_aws_delta,
+                        emit_aws_security_group, synthesise_b_repair,
+                        reverify)
+from cdpi.synth.emitters import dump_json                     # noqa: E402
 from cdpi.synth.reverify import (TAG_PARSER, TAG_REGRESSION,  # noqa: E402
                                  TAG_SEMANTIC, TAG_TIMEOUT)
 
 RQ3_RESOLUTION_TARGET = 0.80          # proposal acceptance threshold for RQ3
 
+EMIT_OK = "emitted"
+EMIT_FAILED = "emission-failed"
+
 CSV_FIELDS = ["pair_id", "finding_index", "synth_status", "resolved",
               "failure_tag", "solver_seconds", "n_involved", "n_removed",
               "n_narrowed", "target_cloud_ref", "target_deny_ref",
-              "corrective_cpm"]
+              "corrective_cpm", "emit_status", "emitted_sg", "emitted_delta"]
 
 
 def find_dev_b_pairs(corpus_root: Path) -> List[Path]:
@@ -58,29 +70,60 @@ def find_dev_b_pairs(corpus_root: Path) -> List[Path]:
 
 
 def _load_policies(pair_dir: Path):
+    export = json.loads((pair_dir / "aws_export.json").read_text(
+        encoding="utf-8"))
     onprem = CiscoAclParser(
         (pair_dir / "cisco.cfg").read_text(encoding="utf-8")).policies()
-    cloud = AwsSgParser(
-        json.loads((pair_dir / "aws_export.json").read_text(
-            encoding="utf-8"))).policies()
-    return onprem, cloud
+    cloud = AwsSgParser(export).policies()
+    return onprem, cloud, export
 
 
 def _row(pair_id, idx, status, resolved, tag, seconds, n_inv, n_rem, n_nar,
-         cloud_ref, deny_ref, cpm):
+         cloud_ref, deny_ref, cpm, emit_status="", emitted_sg="",
+         emitted_delta=""):
     return {"pair_id": pair_id, "finding_index": idx, "synth_status": status,
             "resolved": resolved, "failure_tag": tag or "",
             "solver_seconds": f"{seconds:.6f}", "n_involved": n_inv,
             "n_removed": n_rem, "n_narrowed": n_nar,
             "target_cloud_ref": cloud_ref, "target_deny_ref": deny_ref,
-            "corrective_cpm": cpm}
+            "corrective_cpm": cpm, "emit_status": emit_status,
+            "emitted_sg": emitted_sg, "emitted_delta": emitted_delta}
 
 
-def run_pair(pair_dir: Path, output_fn=print) -> List[dict]:
+def _emit_artefacts(pair_id, idx, repair, cloud, export, emit_dir, output_fn):
+    """Emit the repaired group (describe shape) and its revoke/authorise
+    delta for one resolved finding. Round-trip fidelity is enforced inside
+    the emitter; a failure is recorded and reported loudly, never hidden.
+    Returns (emit_status, sg_path, delta_path), paths relative to the
+    results directory."""
+    try:
+        original = next(p for p in cloud if p.name == repair.cloud_policy_name)
+        template = next((g for g in export.get("SecurityGroups", [])
+                         if g.get("GroupId") == repair.cloud_policy_name),
+                        None)
+        shaped = emit_aws_security_group(repair.repaired_cloud_policy,
+                                         template)
+        delta = emit_aws_delta(original, repair.repaired_cloud_policy)
+    except EmissionError as exc:
+        output_fn(f"  {pair_id}: EMISSION FAILED (finding {idx}): {exc}")
+        return f"{EMIT_FAILED}: {exc}", "", ""
+    target = emit_dir / pair_id
+    target.mkdir(parents=True, exist_ok=True)
+    sg_path = target / f"finding{idx}_sg.json"
+    delta_path = target / f"finding{idx}_delta.json"
+    sg_path.write_text(dump_json(shaped), encoding="utf-8")
+    delta_path.write_text(dump_json(delta), encoding="utf-8")
+    rel = emit_dir.parent
+    return (EMIT_OK, sg_path.relative_to(rel).as_posix(),
+            delta_path.relative_to(rel).as_posix())
+
+
+def run_pair(pair_dir: Path, output_fn=print,
+             emit_dir: Optional[Path] = None) -> List[dict]:
     """Repair every Category B finding in one dev pair; return CSV rows."""
     pair_id = pair_dir.name[len("pair_"):]
     try:
-        onprem, cloud = _load_policies(pair_dir)
+        onprem, cloud, export = _load_policies(pair_dir)
         verdict = verify_policies(onprem, cloud, pair_id)
     except Exception as exc:                       # forward parse / load failure
         output_fn(f"  {pair_id}: parser failure ({exc})")
@@ -104,19 +147,25 @@ def run_pair(pair_dir: Path, output_fn=print) -> List[dict]:
                              str(exc)))
             continue
         outcome = reverify(onprem, cloud, repair, finding, verdict, pair_id)
+        emit_status, sg_path, delta_path = "", "", ""
+        if outcome.resolved is True and emit_dir is not None:
+            emit_status, sg_path, delta_path = _emit_artefacts(
+                pair_id, idx, repair, cloud, export, emit_dir, output_fn)
         rows.append(_row(
             pair_id, idx, repair.status, outcome.resolved, outcome.failure_tag,
             repair.solver_seconds, len(repair.edits), len(repair.removed),
-            len(repair.narrowed), cloud_ref, deny_ref, repair.corrective_cpm()))
+            len(repair.narrowed), cloud_ref, deny_ref, repair.corrective_cpm(),
+            emit_status, sg_path, delta_path))
     return rows
 
 
 def run(corpus_root: Path, out_csv: Path, output_fn=print) -> dict:
     pairs = find_dev_b_pairs(corpus_root)
     output_fn(f"Category B synthesis spike: {len(pairs)} dev B pair(s)")
+    emit_dir = out_csv.parent / "emitted"
     rows: List[dict] = []
     for pair in pairs:
-        rows.extend(run_pair(pair, output_fn))
+        rows.extend(run_pair(pair, output_fn, emit_dir))
 
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     with out_csv.open("w", newline="", encoding="utf-8") as handle:
@@ -128,14 +177,18 @@ def run(corpus_root: Path, out_csv: Path, output_fn=print) -> dict:
                 (STATUS_SYNTHESISED, STATUS_TIMEOUT, "unsat",
                  "formulation-error")]
     resolved = [r for r in attempts if r["resolved"] is True]
+    emitted = [r for r in resolved if r["emit_status"] == EMIT_OK]
+    emit_failures = [r for r in resolved
+                     if r["emit_status"].startswith(EMIT_FAILED)]
     tags = {}
     for r in attempts:
         if r["resolved"] is not True and r["failure_tag"]:
             tags[r["failure_tag"]] = tags.get(r["failure_tag"], 0) + 1
     rate = len(resolved) / len(attempts) if attempts else 0.0
     summary = {"pairs": len(pairs), "findings": len(attempts),
-               "resolved": len(resolved), "rate": rate, "tags": tags,
-               "out_csv": str(out_csv)}
+               "resolved": len(resolved), "emitted": len(emitted),
+               "emit_failures": len(emit_failures), "rate": rate,
+               "tags": tags, "out_csv": str(out_csv)}
     _report(summary, output_fn)
     return summary
 
@@ -150,6 +203,11 @@ def _report(s: dict, output_fn) -> None:
     output_fn(f"resolution rate        : {s['rate']:.1%} "
               f"(RQ3 target >= {RQ3_RESOLUTION_TARGET:.0%}: "
               f"{'met' if s['rate'] >= RQ3_RESOLUTION_TARGET else 'NOT met'})")
+    output_fn(f"artefacts emitted      : {s['emitted']}/{s['resolved']} "
+              f"resolved (round trip enforced)")
+    if s["emit_failures"]:
+        output_fn(f"EMISSION FAILURES      : {s['emit_failures']} "
+                  f"(round trip failed; see emit_status column)")
     if s["tags"]:
         output_fn("failure taxonomy:")
         for tag in (TAG_PARSER, TAG_SEMANTIC, TAG_REGRESSION, TAG_TIMEOUT):
