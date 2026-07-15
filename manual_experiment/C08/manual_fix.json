@@ -1,0 +1,19 @@
+{
+  "pair_id": "C08",
+  "display_index": 2,
+  "category_claimed": "C",
+  "involved_rules": "this is a shadow rule. As we can see on the ACL, the permit for traffic on port 1 to 1024 supersedes the deny on port 110, and because of the ordering, the deny on port 110 is never executed.",
+  "fix": {
+    "mode": "text",
+    "artefact": "cisco.cfg"
+  },
+  "started_utc": "2026-07-15T16:48:01.559684+00:00",
+  "finished_utc": "2026-07-15T16:51:04.207285+00:00",
+  "gross_seconds": 182.648,
+  "paused_seconds": 0,
+  "net_seconds": 182.648,
+  "elapsed_minutes": 3.044,
+  "pauses": [],
+  "blind": true,
+  "step": "o4-manual-baseline"
+}

@@ -1,0 +1,24 @@
+{
+  "pair_id": "D15",
+  "display_index": 3,
+  "category_claimed": "D",
+  "involved_rules": "This is a category D, that is, policy drift. We can see an SG rule that allows traffic on port 80, but no counterpart on the on-prem in the ACL. That means it's an implicit deny, and the traffic dies on the ACL.",
+  "fix": {
+    "mode": "structured",
+    "edits": [
+      {
+        "action": "remove",
+        "rule": "C1"
+      }
+    ]
+  },
+  "started_utc": "2026-07-15T16:51:04.223232+00:00",
+  "finished_utc": "2026-07-15T16:53:30.191732+00:00",
+  "gross_seconds": 145.968,
+  "paused_seconds": 0,
+  "net_seconds": 145.968,
+  "elapsed_minutes": 2.433,
+  "pauses": [],
+  "blind": true,
+  "step": "o4-manual-baseline"
+}

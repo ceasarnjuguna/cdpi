@@ -1,0 +1,28 @@
+{
+  "pair_id": "B10",
+  "display_index": 5,
+  "category_claimed": "B",
+  "involved_rules": "This is a combination of a permit-deny boundary conflict along with a shard rule. However, since we say cross-boundary does supersede anything that's happening within given domains, then the permit-boundary conflict supersedes. We have an ingress that allows for port 3389 on the cloud side and an explicit deny on the ACL side of port 3389.",
+  "fix": {
+    "mode": "structured",
+    "edits": [
+      {
+        "action": "remove",
+        "rule": "C6"
+      },
+      {
+        "action": "remove",
+        "rule": "O7"
+      }
+    ]
+  },
+  "started_utc": "2026-07-15T16:55:16.803378+00:00",
+  "finished_utc": "2026-07-15T16:58:50.175539+00:00",
+  "gross_seconds": 213.372,
+  "paused_seconds": 0,
+  "net_seconds": 213.372,
+  "elapsed_minutes": 3.556,
+  "pauses": [],
+  "blind": true,
+  "step": "o4-manual-baseline"
+}

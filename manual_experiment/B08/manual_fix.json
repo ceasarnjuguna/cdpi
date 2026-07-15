@@ -1,0 +1,24 @@
+{
+  "pair_id": "B08",
+  "display_index": 8,
+  "category_claimed": "D",
+  "involved_rules": "This constitutes a policy drift since we see an ingress on the cloud side for port 22 and an explicit deny on the ACL side for port 22.",
+  "fix": {
+    "mode": "structured",
+    "edits": [
+      {
+        "action": "remove",
+        "rule": "C1"
+      }
+    ]
+  },
+  "started_utc": "2026-07-15T17:02:08.270915+00:00",
+  "finished_utc": "2026-07-15T17:03:30.143571+00:00",
+  "gross_seconds": 81.873,
+  "paused_seconds": 0,
+  "net_seconds": 81.873,
+  "elapsed_minutes": 1.365,
+  "pauses": [],
+  "blind": false,
+  "step": "o4-manual-baseline"
+}

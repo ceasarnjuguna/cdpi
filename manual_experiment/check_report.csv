@@ -1,0 +1,11 @@
+pair_id,category,category_claimed,engine_categories,category_match,resolved,fix_mode,blind,manual_minutes,tool_seconds,time_reduction,note
+B08,B,D,B,False,True,structured,False,1.365,0.086913,0.998938,
+B10,B,B,B;C,True,False,structured,True,3.556,0.156433,0.999267,on-prem artefact edited: the legal B/D moves are cloud-side only; 1 Category B finding(s) remain
+B15,B,D,B,False,False,structured,True,1.408,0.132601,0.998431,1 Category B finding(s) remain
+B21,B,B,B;C,True,False,structured,True,2.627,0.274011,0.998262,1 Category B finding(s) remain
+C02,C,C,C,True,True,text,True,1.893,0.229521,0.997979,"reorder revealed a latent cross-domain conflict (reported, not a failure)"
+C05,C,C,C,True,True,text,True,1.776,0.207079,0.998057,"reorder revealed a latent cross-domain conflict (reported, not a failure)"
+C08,C,C,C,True,True,text,True,3.044,0.195409,0.998930,"reorder revealed a latent cross-domain conflict (reported, not a failure)"
+D15,D,D,D,True,True,structured,True,2.433,0.185056,0.998732,
+D16,D,A,D,False,False,none,True,1.120,0.064283,0.999044,no fix was submitted; 1 Category D finding(s) remain
+D23,D,D,D,True,True,structured,True,1.881,0.127348,0.998872,

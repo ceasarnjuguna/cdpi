@@ -1,0 +1,19 @@
+{
+  "pair_id": "C05",
+  "display_index": 4,
+  "category_claimed": "C",
+  "involved_rules": "This is a shadow rule that is category C. Since the denial of traffic on port 22 is superseded by the permit of ports range 1 to 1024, therefore it becomes a shadow rule.",
+  "fix": {
+    "mode": "text",
+    "artefact": "cisco.cfg"
+  },
+  "started_utc": "2026-07-15T16:53:30.207634+00:00",
+  "finished_utc": "2026-07-15T16:55:16.791360+00:00",
+  "gross_seconds": 106.584,
+  "paused_seconds": 0,
+  "net_seconds": 106.584,
+  "elapsed_minutes": 1.776,
+  "pauses": [],
+  "blind": true,
+  "step": "o4-manual-baseline"
+}

@@ -1,0 +1,18 @@
+{
+  "pair_id": "D16",
+  "display_index": 10,
+  "category_claimed": "A",
+  "involved_rules": "there are no conflicting rules.",
+  "fix": {
+    "mode": "none"
+  },
+  "started_utc": "2026-07-15T17:05:23.031326+00:00",
+  "finished_utc": "2026-07-15T17:06:30.255574+00:00",
+  "gross_seconds": 67.224,
+  "paused_seconds": 0,
+  "net_seconds": 67.224,
+  "elapsed_minutes": 1.12,
+  "pauses": [],
+  "blind": true,
+  "step": "o4-manual-baseline"
+}

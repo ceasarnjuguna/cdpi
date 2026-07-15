@@ -1,0 +1,19 @@
+{
+  "pair_id": "C02",
+  "display_index": 6,
+  "category_claimed": "C",
+  "involved_rules": "This is a shadow rule since there is an explicit deny for traffic on port 110, but it is superseded by the permit for the port range 1 to 1024.",
+  "fix": {
+    "mode": "text",
+    "artefact": "cisco.cfg"
+  },
+  "started_utc": "2026-07-15T16:58:50.192836+00:00",
+  "finished_utc": "2026-07-15T17:00:43.752361+00:00",
+  "gross_seconds": 113.559,
+  "paused_seconds": 0,
+  "net_seconds": 113.559,
+  "elapsed_minutes": 1.893,
+  "pauses": [],
+  "blind": true,
+  "step": "o4-manual-baseline"
+}

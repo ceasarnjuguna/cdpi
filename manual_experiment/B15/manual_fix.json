@@ -1,0 +1,24 @@
+{
+  "pair_id": "B15",
+  "display_index": 7,
+  "category_claimed": "D",
+  "involved_rules": "This is a policy drift since we have an ingress for port 23 on the cloud side that has an explicit deny in the ACL for port 23.",
+  "fix": {
+    "mode": "structured",
+    "edits": [
+      {
+        "action": "remove",
+        "rule": "C1"
+      }
+    ]
+  },
+  "started_utc": "2026-07-15T17:00:43.759939+00:00",
+  "finished_utc": "2026-07-15T17:02:08.263134+00:00",
+  "gross_seconds": 84.503,
+  "paused_seconds": 0,
+  "net_seconds": 84.503,
+  "elapsed_minutes": 1.408,
+  "pauses": [],
+  "blind": true,
+  "step": "o4-manual-baseline"
+}

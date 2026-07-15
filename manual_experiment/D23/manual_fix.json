@@ -1,0 +1,24 @@
+{
+  "pair_id": "D23",
+  "display_index": 9,
+  "category_claimed": "D",
+  "involved_rules": "This falls under category D, that is, a policy drift. As we can see, there is an ingress on the cloud side for port 636. There is no counterpart on the ACL that also gives an explicit permit for port 636. Therefore, the traffic dies on the ACL side, so this is a category D policy drift.",
+  "fix": {
+    "mode": "structured",
+    "edits": [
+      {
+        "action": "remove",
+        "rule": "C5"
+      }
+    ]
+  },
+  "started_utc": "2026-07-15T17:03:30.158540+00:00",
+  "finished_utc": "2026-07-15T17:05:23.016151+00:00",
+  "gross_seconds": 112.858,
+  "paused_seconds": 0,
+  "net_seconds": 112.858,
+  "elapsed_minutes": 1.881,
+  "pauses": [],
+  "blind": true,
+  "step": "o4-manual-baseline"
+}

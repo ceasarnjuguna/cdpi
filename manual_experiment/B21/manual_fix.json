@@ -1,0 +1,24 @@
+{
+  "pair_id": "B21",
+  "display_index": 1,
+  "category_claimed": "B",
+  "involved_rules": "This constitutes a permit/deny boundary conflict since we see an explicit deny in the ACL denying port 3306, while the same is permitted on the cloud side for port 3306. The fix is to then delete the JSON ingress entry so as to tighten and not loosen",
+  "fix": {
+    "mode": "structured",
+    "edits": [
+      {
+        "action": "remove",
+        "rule": "C8"
+      }
+    ]
+  },
+  "started_utc": "2026-07-15T16:45:23.899275+00:00",
+  "finished_utc": "2026-07-15T16:48:01.543103+00:00",
+  "gross_seconds": 157.644,
+  "paused_seconds": 0,
+  "net_seconds": 157.644,
+  "elapsed_minutes": 2.627,
+  "pauses": [],
+  "blind": true,
+  "step": "o4-manual-baseline"
+}

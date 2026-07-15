@@ -1,0 +1,12 @@
+mode,row,pair_id,category,tool_seconds,manual_minutes,manual_seconds,reduction,meets_target,fix_matches_tool,note
+manual,pair,B08,B,0.086913,1.365,81.900000,0.998939,True,n,
+manual,pair,B10,B,0.156433,3.556,213.360000,0.999267,True,n,
+manual,pair,B15,B,0.132601,1.408,84.480000,0.998430,True,n,
+manual,pair,B21,B,0.274011,2.627,157.620000,0.998262,True,n,
+manual,pair,C02,C,0.229521,1.893,113.580000,0.997979,True,y,
+manual,pair,C05,C,0.207079,1.776,106.560000,0.998057,True,y,
+manual,pair,C08,C,0.195409,3.044,182.640000,0.998930,True,y,
+manual,pair,D15,D,0.185056,2.433,145.980000,0.998732,True,y,
+manual,pair,D16,D,0.064283,1.120,67.200000,0.999043,True,n,
+manual,pair,D23,D,0.127348,1.881,112.860000,0.998872,True,y,
+manual,summary,ALL,,0.170744,,113.220000,0.998802,True,yes=5;no=5;unrecorded=0,median per-pair reduction over 10 pair(s); RQ4 target >= 50%; 0 sampled pair(s) without manual times
