@@ -225,7 +225,7 @@ rather than assume. Do not invent statistics, citations, or requirements.
   exact syntax templates per category, generated and committed).
   Blindness enforced textually (module may not name any ground-truth
   artefact); seal test extended to the O4 runner. The manual baseline
-  experiment itself is the researcher's to run.
+  experiment has since been run; results two entries below.
 - O4 manual-baseline experiment tool: BUILT (`scripts/
   manual_experiment.py`, 20 passing tests; suite total 178). Modelled on
   the O1.5 labelling tool's discipline, on top of the O4 harness. Presents
@@ -256,7 +256,23 @@ rather than assume. Do not invent statistics, citations, or requirements.
   category-match / manual-vs-tool time per pair, and writes
   `results/manual_times.csv` itself (fix_matches_tool = resolved AND
   category matched) so `evaluate_o4.py report` consumes it unchanged.
-  Running the experiment (the actual timed manual pass) remains the
-  researcher's activity.
-- NEXT: the full O3 synthesis engine (generalise the spike passes; the
-  known-limitation items in the formulation note are the backlog).
+- O4 manual pass + RQ4 result: DONE (experiment run by the researcher,
+  2026-07-15; all ten records, the check report and the derived
+  `manual_times.csv`, `rq4_tool_times.csv` and `rq4_report.csv` are
+  committed). RQ4 MET: median per-pair time reduction 99.9% against the
+  >= 50% target (median manual 113.2 s vs tool median 0.17 s; every
+  pair individually above target). Manual baseline quality as judged by
+  the engine: 6/10 fixes resolved; diagnosis matched the engine's
+  finding on 7/10; fix_matches_tool (resolved AND matched) y on 5/10.
+  B08 is stamped non-blind (UNBLINDED_PAIRS, seen unmasked during the
+  harness smoke test) and is reported separately; the three C-pair
+  reorders each revealed a latent cross-domain conflict, recorded as
+  revealed, not as failures.
+- BUILD PHASE (O1-O4): COMPLETE. All four research questions now have
+  development-corpus results: RQ1/RQ2 (O2 harness), RQ3 (O3 spike,
+  emitted artefacts), RQ4 (O4 harness + manual baseline). The full O3
+  engine generalisation (the formulation note's known-limitation
+  backlog) is optional hardening, no longer a blocker.
+- NEXT: milestone M5 (code freeze), then the one-shot evaluation on the
+  sealed held-out partition (first and only read of `corpus/heldout/`)
+  and the Chapter 4/5 write-up from the committed CSVs.
