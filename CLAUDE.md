@@ -199,5 +199,64 @@ rather than assume. Do not invent statistics, citations, or requirements.
   corpus run: 77/77 artefacts emitted (B 33, D 22, C 22), zero
   round-trip failures. Formulation note gained a Reverse emitters
   section recording the review outcome and results.
+- O4 time-reduction harness (RQ4): BUILT (`scripts/evaluate_o4.py`, a
+  thin wrapper over `src/cdpi/eval/rq4.py`; 28 passing tests, suite
+  total 158). Seeded documented sample of 10 dev pairs (seed 6892,
+  per-category shuffle with salt 40000, drawn from directory names
+  only): B08 B10 B15 B21, C02 C05 C08, D15 D16 D23. `time` measures the
+  end-to-end remediation pipeline (parse -> verify -> synthesise ->
+  reverify -> emit artefact) as a five-run perf_counter median per pair,
+  stage-disaggregated, written to `results/rq4_tool_times.csv` (per-pair
+  rows + summary row); tool-side run done: 12/12 findings resolved and
+  emitted, median 0.19 s per pair. Also writes a `results/
+  manual_times.csv` template (pair_id, category, manual_minutes,
+  fix_matches_tool) - never overwritten once present. `report`: with
+  manual times filled in, per-pair and median reduction vs the RQ4
+  >= 50% target; without them, tool times against literature baselines
+  in `results/benchmarks.csv` (source, task_description,
+  reported_time_low, reported_time_high, minutes) with the reduction
+  range per source - an EMPTY template is created, values are the
+  researcher's to cite. `check-manual-fixes`: hand-written fixes under
+  `results/manual_fixes/pair_<id>/` (patched cisco.cfg / aws_export.
+  json) re-verified with the existing engine under the O3 resolution
+  criteria (Category C additionally Z3 permit-growth certified;
+  revealed conflicts reported, not failed). `reference-card` writes
+  `docs/manual_repair_reference.md` (legal security-preserving moves +
+  exact syntax templates per category, generated and committed).
+  Blindness enforced textually (module may not name any ground-truth
+  artefact); seal test extended to the O4 runner. The manual baseline
+  experiment itself is the researcher's to run.
+- O4 manual-baseline experiment tool: BUILT (`scripts/
+  manual_experiment.py`, 20 passing tests; suite total 178). Modelled on
+  the O1.5 labelling tool's discipline, on top of the O4 harness. Presents
+  the seeded 4B/3C/3D sample one pair at a time in a deterministic seeded
+  SHUFFLE of the sample (salt 41000; the sample order is category-blocked,
+  so raw position would encode the category; display indices stable
+  across resumed sessions), through the labelling tool's masked renderer
+  (real id anonymised, its first letter IS the category being diagnosed;
+  intent-bearing cloud strings suppressed); pairs ever seen unmasked
+  beside their id are registered in UNBLINDED_PAIRS (B08, shown during
+  the harness smoke test) and their records stamped blind=false, reported
+  separately by --check; reads only cisco.cfg + aws_export.json, never any
+  ground-truth artefact and nothing under results/ during the experiment
+  (sentinel tripwire + textual test). Internal timing: clock starts at
+  display, stops at fix submission; wall-clock stamps recorded; pause
+  command logs reason and excluded seconds; elapsed minutes are net of
+  pauses. Fix entry: diagnosis (category, involved rules) plus either a
+  pasted replacement artefact or structured edits (remove / narrow /
+  reorder against a mechanical numbered rule listing; narrow is
+  tighten-only validated at entry). Records land in
+  `manual_experiment/<pair_id>/manual_fix.json` (pasted artefacts saved
+  beside). Resumable; quitting saves progress; a completed pair is
+  immutable (never re-presented, re-opened or re-timed). `--check`
+  (gated on all ten complete): applies each recorded fix to the pair's
+  CPM, judges it via `cdpi.eval.rq4.judge_policies` (the comparison core
+  extracted from check_manual_fix; one oracle, no parallel checker;
+  Category C keeps the Z3 permit-growth certificate), reports resolved /
+  category-match / manual-vs-tool time per pair, and writes
+  `results/manual_times.csv` itself (fix_matches_tool = resolved AND
+  category matched) so `evaluate_o4.py report` consumes it unchanged.
+  Running the experiment (the actual timed manual pass) remains the
+  researcher's activity.
 - NEXT: the full O3 synthesis engine (generalise the spike passes; the
   known-limitation items in the formulation note are the backlog).
