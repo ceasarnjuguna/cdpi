@@ -1,0 +1,91 @@
+pair_id,labelled_category,labelled_conflict,label_status,blind,engine_conflict,engine_categories,dominant_matched,outcome,secondary_findings,undecided,note
+A01,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A04,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A05,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A06,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A07,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A08,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A09,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A10,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A11,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A12,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A13,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A14,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A15,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A16,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A17,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A18,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A19,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A20,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A21,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A22,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A23,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A24,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+A25,A,False,agreed,True,False,,False,TN,,0,correctly reported clean
+B01,B,True,agreed,True,True,B,True,TP,,0,dominant matched
+B02,B,True,agreed,True,True,B;C,True,TP,C,0,dominant matched; secondary C
+B03,B,True,agreed,True,True,B;C,True,TP,C,0,dominant matched; secondary C
+B05,B,True,agreed,True,True,B,True,TP,,0,dominant matched
+B06,B,True,agreed,True,True,B,True,TP,,0,dominant matched
+B07,B,True,agreed,True,True,B,True,TP,,0,dominant matched
+B08,B,True,agreed,True,True,B,True,TP,,0,dominant matched
+B09,B,True,agreed,True,True,B;C,True,TP,C,0,dominant matched; secondary C
+B10,B,True,agreed,True,True,B;C,True,TP,C,0,dominant matched; secondary C
+B11,B,True,agreed,True,True,B;C,True,TP,C,0,dominant matched; secondary C
+B12,B,True,resolved,True,True,B;C,True,TP,C,0,dominant matched; secondary C
+B13,B,True,agreed,True,True,B,True,TP,,0,dominant matched
+B14,B,True,agreed,True,True,B;C,True,TP,C,0,dominant matched; secondary C
+B15,B,True,agreed,True,True,B,True,TP,,0,dominant matched
+B16,B,True,agreed,True,True,B,True,TP,,0,dominant matched
+B17,B,True,agreed,True,True,B;C,True,TP,C,0,dominant matched; secondary C
+B18,B,True,agreed,True,True,B,True,TP,,0,dominant matched
+B19,B,True,agreed,True,True,B,True,TP,,0,dominant matched
+B20,B,True,agreed,True,True,B;C,True,TP,C,0,dominant matched; secondary C
+B21,B,True,agreed,True,True,B;C,True,TP,C,0,dominant matched; secondary C
+B23,B,True,agreed,True,True,B,True,TP,,0,dominant matched
+B24,B,True,agreed,True,True,B,True,TP,,0,dominant matched
+B25,B,True,agreed,True,True,B,True,TP,,0,dominant matched
+C01,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C02,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C03,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C04,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C05,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C06,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C07,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C08,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C09,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C10,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C12,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C13,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C14,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C16,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C17,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C18,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C19,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C20,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C21,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C22,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C24,C,True,agreed,True,True,C,True,TP,,0,dominant matched
+C25,C,True,agreed,False,True,C,True,TP,,0,dominant matched
+D01,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D02,D,True,resolved,True,True,D,True,TP,,0,dominant matched
+D03,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D04,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D05,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D06,D,True,resolved,True,True,D,True,TP,,0,dominant matched
+D09,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D10,D,True,resolved,True,True,D,True,TP,,0,dominant matched
+D11,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D13,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D14,D,True,resolved,True,True,D,True,TP,,0,dominant matched
+D15,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D16,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D17,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D18,D,True,resolved,True,True,D,True,TP,,0,dominant matched
+D19,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D20,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D21,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D22,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D23,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D24,D,True,agreed,True,True,D,True,TP,,0,dominant matched
+D25,D,True,agreed,True,True,D,True,TP,,0,dominant matched

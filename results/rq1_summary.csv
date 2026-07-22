@@ -1,0 +1,15 @@
+metric,value,ci_low,ci_high
+ci_method,clopper-pearson,,
+ci_alpha,0.05,,
+dev_pairs_total,90,,
+pairs_scored,90,,
+pairs_unlabelled,0,,
+true_positives,67,,
+false_positives,0,,
+false_negatives,0,,
+true_negatives,23,,
+precision,1.000000,0.946430,1.000000
+recall,1.000000,0.946430,1.000000
+f1,1.000000,0.972847,1.000000
+rq1_f1_target,0.9,,
+f1_meets_target,True,,
