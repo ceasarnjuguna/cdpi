@@ -9,8 +9,8 @@ NOT generated here (O1.6 / milestone M5).
 The cloud half is validated by reconstructing the
 describe-security-groups response the sandbox export WOULD yield from the
 spec, in memory only, and feeding it to the real AwsSgParser. No
-describe-security-groups JSON is written to the corpus (CLAUDE.md
-constraint 7).
+describe-security-groups JSON is written to the corpus (cloud halves
+must be genuine exports).
 """
 
 import ipaddress

@@ -13,8 +13,8 @@ OVER-report. A false candidate costs one discharged solver query; a
 missed real conflict is unrecoverable. Three devices secure this:
 
 * Cross-domain candidates are generated against every overlapping
-  on-prem DENY rule INCLUDING the materialised implicit deny (CLAUDE.md
-  constraint 3: the engines depend on materialised denies). Because the
+  on-prem DENY rule INCLUDING the materialised implicit deny (a fixed
+  design rule: the engines depend on materialised denies). Because the
   implicit deny spans the whole packet space, every cloud permit that a
   same-direction on-prem policy governs yields at least one candidate,
   so no cross-domain conflict can escape pass 1; coverage gaps (drift)
@@ -26,7 +26,7 @@ missed real conflict is unrecoverable. Three devices secure this:
   policy becomes a shadow candidate; the SMT pass decides true
   unreachability against the union of ALL earlier rules.
 
-Domain semantics (CLAUDE.md constraint 4) shape the edge set: shadow
+Domain semantics shape the edge set: shadow
 edges exist only inside ordered on-prem policies, where first-match
 evaluation makes rule order significant; AWS Security Groups are an
 unordered most-permissive union, so no intra-cloud shadow edges are
@@ -60,8 +60,8 @@ MATERIALISED_DENY_MARK = "implicit deny"
 
 
 def is_materialised_deny(rule: CPMRule) -> bool:
-    """True for the implicit deny the parsers append (CLAUDE.md
-    constraint 3), identified by the parsers' provenance convention."""
+    """True for the implicit deny the parsers append (a fixed
+    design rule), identified by the parsers' provenance convention."""
     return MATERIALISED_DENY_MARK in rule.source_ref
 
 

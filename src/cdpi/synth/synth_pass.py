@@ -17,7 +17,7 @@ AWS-JSON) emitters live in `emitters.py`.
 
 Both B and D are repaired by the SAME tightening core (`_optimise_tightening`)
 using Z3's Optimize interface (z3-solver pinned 4.16.0, 60-second budget;
-CLAUDE.md constraints 5 and 6). They differ only in two inputs the core is
+both fixed by the methodology). They differ only in two inputs the core is
 given per finding: the forbidden port interval, and the source set each
 mutable cloud permit may legally narrow to.
 
@@ -74,7 +74,7 @@ import z3
 from cdpi.cpm import Action, CPMPolicy, CPMRule, Protocol
 from cdpi.engine.graph_pass import is_materialised_deny
 
-TIMEOUT_MS = 60_000          # CLAUDE.md constraint 5: fixed solver budget
+TIMEOUT_MS = 60_000          # fixed solver budget (do not change)
 
 STATUS_SYNTHESISED = "synthesised"
 STATUS_UNSAT = "unsat"

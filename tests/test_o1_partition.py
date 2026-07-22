@@ -2,7 +2,7 @@
 
 Asserts the fixed split (A23 B23 C22 D22 dev; A2 B2 C3 D3 held out),
 that the selection is deterministic from the run seed, and the
-read-only discipline of CLAUDE.md constraint 7: no engine module may
+read-only seal discipline: no engine module may
 reference the held-out partition (sealed until M5).
 """
 
@@ -98,7 +98,7 @@ def test_partition_record_schema(partitioned):
 def test_no_engine_module_references_heldout():
     """Only the corpus.partition module may name the held-out set. Engine
     modules, the evaluation harness (src/cdpi/eval) and any future ones must
-    never reference it: sealed until M5 (CLAUDE.md constraint 7)."""
+    never reference it: sealed until M5."""
     src_root = Path(__file__).resolve().parents[1] / "src" / "cdpi"
     offenders = []
     for py in src_root.rglob("*.py"):

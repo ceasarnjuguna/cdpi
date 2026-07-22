@@ -28,7 +28,7 @@ The repair must never permit traffic the original ACL effectively denied.
 This is certified, not assumed: Z3 checks that the patched ACL's effective
 permit set is a SUBSET of the original's (the existing smt_pass first-match
 encoding is reused). A move that fails the check is rejected. 60-second
-budget (CLAUDE.md constraint 5).
+budget.
 
 What "resolved" means for a shadow (see reverify.reverify_shadow)
 -----------------------------------------------------------------
@@ -53,7 +53,7 @@ import z3
 from cdpi.cpm import Action, CPMPolicy, CPMRule
 from cdpi.engine.smt_pass import _effective_permit, _packet
 
-TIMEOUT_MS = 60_000          # CLAUDE.md constraint 5
+TIMEOUT_MS = 60_000          # fixed per-query solver budget
 
 STATUS_SYNTHESISED = "synthesised"
 STATUS_INSECURE = "insecure"     # the move would grow the permit set (rejected)

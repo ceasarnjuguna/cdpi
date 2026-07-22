@@ -23,7 +23,7 @@ it was emitted from. A repair that does not survive the round trip is a
 FAILED emission: the emitter raises `EmissionError` rather than returning
 an artefact. There is no separate comparison logic per emitter; both use
 `semantically_equal`, which applies the correct per-domain semantics
-(CLAUDE.md constraint 4):
+(the two domains are never conflated):
 
 * ON-PREM (first-match-wins, ordered): the re-parsed rule SEQUENCE must
   match the repaired sequence exactly - same rules in the same positions,
@@ -83,7 +83,7 @@ class EmissionError(ValueError):
 
 
 # ===========================================================================
-# Semantic identity (domain-aware, per CLAUDE.md constraint 4)
+# Semantic identity (domain-aware)
 # ===========================================================================
 def _sorted_blocks(blocks) -> Tuple[str, ...]:
     return tuple(str(n) for n in sorted(

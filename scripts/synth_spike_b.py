@@ -15,7 +15,7 @@ delta, written under `results/emitted/<pair_id>/` and referenced from the
 CSV row. Round-trip fidelity through the O1 parsers is enforced inside the
 emitter; a repair that fails it is recorded as a failed emission, loudly.
 
-Seal discipline (CLAUDE.md constraint 7): development partition only. Only
+Seal discipline: development partition only. Only
 `corpus/dev` is enumerated, and only its Category B pairs (ids beginning
 "B"); the sealed held-out partition is never named, opened, or resolved.
 

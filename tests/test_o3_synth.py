@@ -268,7 +268,7 @@ def test_synthesis_rejects_non_b_findings(tmp_path):
 
 def test_synth_package_and_runners_are_dev_sealed():
     """The synth package and every spike runner must never name the sealed
-    held-out partition (CLAUDE.md constraint 7); they operate on the dev
+    held-out partition; they operate on the dev
     corpus and on in-memory policies only."""
     root = Path(__file__).resolve().parents[1]
     for py in (root / "src" / "cdpi" / "synth").glob("*.py"):

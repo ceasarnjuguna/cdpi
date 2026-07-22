@@ -116,8 +116,8 @@ The lexicographic priority makes **removal the last resort**: a rule is
 dropped only when no narrowing can make it safe, and narrowing is preferred
 to removal whenever it is feasible.
 
-The solver runs under the fixed **60-second** budget (CLAUDE.md constraint
-5); a timed-out optimise returns `unknown` and is reported, never guessed.
+The solver runs under the fixed **60-second** budget; a timed-out optimise
+returns `unknown` and is reported, never guessed.
 
 ## Apply-and-reverify (regression check, reusing the engine)
 

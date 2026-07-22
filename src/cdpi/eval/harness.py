@@ -33,7 +33,7 @@ RQ2 - verification latency (proposal budget: < 5 s per 100-rule pair)
     size-scaled budget of 5 s * rules / 100. The graph and SMT passes are
     reported separately so latency can be disaggregated by pass.
 
-Seal discipline (CLAUDE.md constraint 7)
+Seal discipline
     The harness reads ONLY the development partition. It never enumerates,
     opens or resolves a path inside the sealed held-out partition: the dev
     and sealed directory NAMES come from `cdpi.corpus.partition` (the one
@@ -74,7 +74,7 @@ __all__ = [
     "DEFAULT_RUNS", "DEFAULT_ALPHA", "RQ1_F1_TARGET", "BUDGET_SECONDS_PER_100",
 ]
 
-DEFAULT_RUNS = 5                 # five-run median (CLAUDE.md RQ2)
+DEFAULT_RUNS = 5                 # five-run median (RQ2 protocol)
 DEFAULT_ALPHA = 0.05             # 95% Clopper-Pearson intervals (RQ1)
 RQ1_F1_TARGET = 0.90             # proposal acceptance threshold for RQ1
 BUDGET_SECONDS_PER_100 = 5.0     # < 5 s per 100-rule pair (RQ2)
@@ -82,7 +82,7 @@ CONFLICT_CATEGORIES = ("B", "C", "D")
 
 
 # ===========================================================================
-# Seal discipline: development partition only (CLAUDE.md constraint 7)
+# Seal discipline: development partition only (sealed until M5)
 # ===========================================================================
 def _require_unsealed(pair_dir: Path) -> Path:
     """Raise if `pair_dir` lies inside the sealed partition. Defence in
@@ -91,7 +91,7 @@ def _require_unsealed(pair_dir: Path) -> Path:
     if SEALED_PARTITION in (p.lower() for p in resolved.parts):
         raise PermissionError(
             f"refusing to read sealed partition: {pair_dir} "
-            f"(sealed until milestone M5; CLAUDE.md constraint 7)")
+            f"(sealed until milestone M5)")
     return resolved
 
 

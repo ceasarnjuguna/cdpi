@@ -6,10 +6,10 @@ graph pass is decided by a Z3 query over a symbolic packet (32-bit
 bitvector source and destination addresses, integer protocol and port;
 CIDR membership is a bitvector prefix-mask constraint, port ranges are
 integer bounds). z3-solver is pinned at 4.16.0 with a 60-second
-per-query budget (CLAUDE.md constraint 5); a query that exhausts the
+per-query budget (fixed by the methodology); a query that exhausts the
 budget is reported as undecided, never as a verdict.
 
-Per-domain semantics (CLAUDE.md constraint 4) are encoded distinctly:
+Per-domain semantics are encoded distinctly:
 
 * On-prem (Cisco ACL): first-match-wins over the ordered rule list,
   folded as a right-to-left If-chain; the materialised implicit deny
@@ -63,7 +63,7 @@ from cdpi.cpm import (Action, CPMPolicy, CPMRule, Direction, Protocol,
 from cdpi.engine.graph_pass import (Candidate, KIND_SHADOW,
                                     is_materialised_deny)
 
-TIMEOUT_MS = 60_000   # CLAUDE.md constraint 5: fixed per-query budget
+TIMEOUT_MS = 60_000   # fixed per-query budget (do not change)
 
 STATUS_CONFIRMED = "confirmed"
 STATUS_DISCHARGED = "discharged"

@@ -2,7 +2,7 @@
 
 Splits the 100-pair development corpus into a 90-pair development set and
 a 10-pair SEALED held-out set, exactly as fixed by the proposal
-(CLAUDE.md constraint 7; Chapter 3 evaluation protocol):
+(Chapter 3 evaluation protocol):
 
     held out : A=2  B=2  C=3  D=3   (10 pairs)
     dev       : A=23 B=23 C=22 D=22 (90 pairs)
@@ -34,7 +34,7 @@ from cdpi.corpus.generator import (CATEGORIES, PAIRS_PER_CATEGORY,
 import random
 
 # Canonical partition directory names. This module is the ONLY code that
-# names the sealed held-out set (CLAUDE.md constraint 7); any other package
+# names the sealed held-out set; any other package
 # that must AVOID it (e.g. the evaluation harness, which is forbidden to
 # read the sealed partition) imports SEALED_PARTITION from here instead of
 # spelling the name itself, so the repo-wide textual seal test stays a
@@ -42,7 +42,7 @@ import random
 DEV_PARTITION = "dev"
 SEALED_PARTITION = "heldout"
 
-# Fixed by the proposal; do not "improve" (CLAUDE.md constraint 7).
+# Fixed by the proposal; do not "improve".
 HELDOUT_COUNTS: Dict[str, int] = {"A": 2, "B": 2, "C": 3, "D": 3}
 DEV_COUNTS: Dict[str, int] = {
     c: PAIRS_PER_CATEGORY - HELDOUT_COUNTS[c] for c in CATEGORIES}

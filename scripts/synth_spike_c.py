@@ -21,7 +21,7 @@ referenced from the CSV row. Round-trip fidelity through the O1 Cisco
 parser is enforced inside the emitter; a repair that fails it is recorded
 as a failed emission, loudly.
 
-Seal discipline (CLAUDE.md constraint 7): development partition only.
+Seal discipline: development partition only.
 Category C only.
 
     python scripts/synth_spike_c.py            # writes results/synth_c_spike.csv

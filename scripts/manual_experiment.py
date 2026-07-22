@@ -61,7 +61,7 @@ and the manual time against the harness's tool time. It then writes
 `fix_matches_tool` column is "y" only when the fix resolved AND the
 claimed category matched.
 
-Seal discipline (CLAUDE.md constraint 7): the sample enumerates the
+Seal discipline: the sample enumerates the
 development partition only; the sealed partition is never named or read.
 """
 

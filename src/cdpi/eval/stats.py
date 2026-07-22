@@ -9,7 +9,7 @@ confidence 1 - alpha,
     lower = BetaInv(alpha/2;     k,     n - k + 1)   (0 when k = 0)
     upper = BetaInv(1 - alpha/2; k + 1, n - k    )   (1 when k = n)
 
-We deliberately avoid SciPy (not a project dependency; CLAUDE.md pins the
+We deliberately avoid SciPy (not a project dependency; the project pins its
 library set). The Beta quantile is obtained by bisecting the regularised
 incomplete beta function I_x(a, b), which is itself evaluated with the
 Lentz continued-fraction recurrence (Numerical Recipes, betacf) on top of

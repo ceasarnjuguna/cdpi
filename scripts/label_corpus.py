@@ -54,8 +54,8 @@ rate (overall and blind-only), non-blind count, and disagreements broken
 down by ground-truth category. Re-running skips settled pairs and
 re-prompts any deferred disagreement.
 
-Seal discipline (CLAUDE.md constraint 7)
-----------------------------------------
+Seal discipline
+---------------
 Only `corpus/dev/` is ever touched. The held-out pairs are NOT labelled
 until milestone M5; this tool never enumerates `corpus/heldout/`.
 """

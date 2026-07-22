@@ -6,7 +6,7 @@ script reads `aws_spec.json` (the declarative recipe emitted by
 `cdpi-sandbox` VPC (eu-north-1) via boto3, calls
 `describe-security-groups` for that group, saves the verbatim export as
 `aws_export.json` in the pair folder, and then deletes the group. The
-export is the genuine cloud half required by CLAUDE.md constraint 7
+export is the genuine cloud half required by the fixed corpus design
 (cloud halves must be real describe-security-groups exports, never
 hand-written JSON).
 
@@ -14,13 +14,13 @@ Saved exports are verbatim from describe-security-groups except for two
 adjustments that touch no policy-bearing field: the HTTP transport
 envelope (ResponseMetadata) is dropped, and the AWS account ID is masked
 to 000000000000 in OwnerId and SecurityGroupArn for repository hygiene
-(CLAUDE.md safety rail: never commit account IDs). The masking is applied
+(safety rail: never commit account IDs). The masking is applied
 automatically on every run so re-realisation stays byte-consistent.
 
 Held-out note (the seal is NOT broken)
 --------------------------------------
 This script processes held-out pair specs as well as development ones.
-That does NOT break the M5 seal. The seal (CLAUDE.md constraint 7)
+That does NOT break the M5 seal. The seal
 forbids *evaluating* or *tuning* against the held-out pairs before the
 code-freeze milestone; it does not forbid *constructing* them.
 Realisation is corpus construction: it turns a spec into its genuine
@@ -28,8 +28,8 @@ cloud export and never reads a conflict label, runs an engine, or feeds
 results back into development. No engine module imports this script, and
 nothing here inspects `intended.json`.
 
-Safety discipline (CLAUDE.md safety rails)
-------------------------------------------
+Safety discipline
+-----------------
 * Targets ONLY the `cdpi-sandbox` VPC, resolved by its Name tag; aborts
   if that VPC is absent or ambiguous. Every create is pinned to that
   VpcId and every export is asserted to belong to it.
@@ -58,7 +58,7 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
-# --- fixed sandbox parameters (CLAUDE.md safety rails) ---------------------
+# --- fixed sandbox parameters (safety rails) -------------------------------
 REGION = "eu-north-1"
 VPC_NAME = "cdpi-sandbox"
 PROJECT_TAG_KEY = "Project"
@@ -66,7 +66,7 @@ PROJECT_TAG_VALUE = "cdpi"
 DEFAULT_WAVE_SIZE = 20          # stay far below the per-VPC SG quota
 ALL_TRAFFIC = "-1"
 # The AWS account ID is masked in saved exports for repository hygiene
-# (CLAUDE.md safety rail: never commit account IDs). Only account-id
+# (safety rail: never commit account IDs). Only account-id
 # metadata (OwnerId, SecurityGroupArn) is masked; no policy-bearing field
 # (rules, CIDRs, ports, protocols, VpcId) is altered.
 MASKED_ACCOUNT_ID = "000000000000"
@@ -249,7 +249,7 @@ def mask_account_id(groups: List[dict]) -> List[dict]:
     """Mask the AWS account ID in account-metadata fields (OwnerId and the
     account segment of SecurityGroupArn) for repository hygiene. Mutates
     and returns the groups. No policy-bearing field (rules, CIDRs, ports,
-    protocols, VpcId) is touched (CLAUDE.md safety rail: no account IDs)."""
+    protocols, VpcId) is touched (safety rail: no account IDs)."""
     for g in groups:
         if "OwnerId" in g:
             g["OwnerId"] = MASKED_ACCOUNT_ID

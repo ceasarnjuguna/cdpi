@@ -4,7 +4,7 @@ Scores `cdpi.engine.verify_pair` against the reconciled ground truth
 (`label_final.json`) over the development corpus, answering RQ1 (detection
 accuracy, F1 with Clopper-Pearson intervals) and RQ2 (verification latency
 against the 5 s per 100-rule budget). Development partition only: the
-sealed held-out set is never read (CLAUDE.md constraint 7).
+sealed held-out set is never read (sealed until milestone M5).
 
 `python -m cdpi.eval` (or `python scripts/evaluate.py`) runs the full pass
 and writes the result CSVs.

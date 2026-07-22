@@ -19,8 +19,8 @@ Each pair is a genuine *hybrid* boundary: one Cisco IOS extended ACL
 Security Group *specification*. The specification is a declarative dict
 of the rules a later sandbox script authorises in the `cdpi-sandbox`
 VPC (eu-north-1) and then exports via `describe-security-groups`; it is
-NOT a hand-written describe-security-groups response (CLAUDE.md
-constraint 7: cloud halves must be genuine exports). This module only
+NOT a hand-written describe-security-groups response (fixed corpus
+design: cloud halves must be genuine exports). This module only
 emits the recipe; the export step is a separate, credentialed activity.
 
 Abstraction note (soundness): the constructed conflicts are expressed in
@@ -476,7 +476,7 @@ def write_corpus(out_root: Path, seed: int = DEFAULT_SEED,
                  clean: bool = True) -> Path:
     """Generate the full development corpus under `out_root/dev`.
 
-    The held-out partition (CLAUDE.md constraint 7) is NOT created here:
+    The held-out partition is NOT created here:
     that split is work-plan activity O1.6 and `corpus/heldout/` stays
     sealed until milestone M5.
     """
