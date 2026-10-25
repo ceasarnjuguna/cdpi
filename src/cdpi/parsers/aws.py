@@ -17,12 +17,13 @@ identity-aware, stateful model formalised by ZELKOVA, Backes et al. 2018):
 
 Translation function T_aws: IpPermission entry -> CPMRule(s)
   IpRanges[].CidrIp                 -> exact CIDR identity
-  UserIdGroupPairs[] (SG reference) -> resolved via an optional
-        membership map {sg-id: [CIDR,...]}; if unresolvable, WIDENED to
-        0.0.0.0/0 (sound over-approximation; see cpm.py docstring)
-  PrefixListIds[]                   -> widened to 0.0.0.0/0 (same basis)
+  UserIdGroupPairs[] (SG reference) -> requires a supplied membership map
+  PrefixListIds[], IPv6, unknown protocols, ICMP type/code restrictions
+        -> explicit UnsupportedPolicyError, never ignored or widened
   IpProtocol "-1"                   -> Protocol.ANY, full port range
-  FromPort/ToPort                   -> [from, to]; absent -> [0, 65535]
+  FromPort/ToPort (TCP/UDP)          -> exact required closed interval
+Unknown LOCAL SG membership remains the documented widened local identity,
+scoped by the verifier to the explicitly named on-premise estate.
 """
 
 from __future__ import annotations
@@ -33,9 +34,11 @@ from typing import Dict, List, Mapping, Optional, Sequence
 
 from cdpi.cpm import (Action, CPMPolicy, CPMRule, Direction, Domain,
                       Protocol, PORT_MAX, PORT_MIN)
+from cdpi.parsers import UnsupportedPolicyError
 
 _PROTO = {"tcp": Protocol.TCP, "udp": Protocol.UDP,
-          "icmp": Protocol.ICMP, "-1": Protocol.ANY}
+          "icmp": Protocol.ICMP, "6": Protocol.TCP, "17": Protocol.UDP,
+          "1": Protocol.ICMP, "-1": Protocol.ANY}
 
 _WIDE = frozenset({ipaddress.ip_network("0.0.0.0/0")})
 
@@ -48,25 +51,36 @@ class AwsSgParser:
     def __init__(self, payload: str | dict,
                  sg_membership: Optional[Mapping[str, Sequence[str]]] = None):
         data = json.loads(payload) if isinstance(payload, str) else payload
-        self.groups = data.get("SecurityGroups", [])
+        if not isinstance(data, dict) or not isinstance(data.get("SecurityGroups"), list) or not data["SecurityGroups"]:
+            raise UnsupportedPolicyError("AWS input requires a nonempty SecurityGroups list")
+        self.groups = data["SecurityGroups"]
+        ids = [g.get("GroupId") if isinstance(g, dict) else None for g in self.groups]
+        if any(not isinstance(gid, str) or not gid for gid in ids) or len(set(ids)) != len(ids):
+            raise UnsupportedPolicyError("AWS group IDs must be nonempty and unique")
         # optional resolution map for SG references (work-plan O1.4:
         # populated from the sandbox VPC's instance ENI bindings)
         self.sg_membership: Dict[str, frozenset] = {}
         for sg_id, cidrs in (sg_membership or {}).items():
             self.sg_membership[sg_id] = frozenset(
                 ipaddress.ip_network(c) for c in cidrs)
+            if any(n.version != 4 for n in self.sg_membership[sg_id]):
+                raise UnsupportedPolicyError("SG membership must resolve to IPv4 CIDRs")
 
     def policies(self) -> List[CPMPolicy]:
         out = []
         for g in self.groups:
             rules = []
             order = 0
-            for perm in g.get("IpPermissions", []):
-                rules += self._translate(perm, Direction.INGRESS, g, order)
-                order = len(rules)
-            for perm in g.get("IpPermissionsEgress", []):
-                rules += self._translate(perm, Direction.EGRESS, g, order)
-                order = len(rules)
+            for field, direction in (("IpPermissions", Direction.INGRESS), ("IpPermissionsEgress", Direction.EGRESS)):
+                permissions = g.get(field, [])
+                if not isinstance(permissions, list):
+                    raise UnsupportedPolicyError(f"AWS {g['GroupId']}: {field} must be a list")
+                for perm in permissions:
+                    try:
+                        rules += self._translate(perm, direction, g, order)
+                    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+                        raise UnsupportedPolicyError(f"AWS {g['GroupId']} {direction.value}[{order}]: {exc}") from exc
+                    order = len(rules)
             # implicit default deny, materialised (module docstring)
             for d in (Direction.INGRESS, Direction.EGRESS):
                 rules.append(CPMRule(
@@ -82,33 +96,43 @@ class AwsSgParser:
     # -- internals --------------------------------------------------------
     def _translate(self, perm: dict, direction: Direction, group: dict,
                    start_order: int) -> List[CPMRule]:
-        proto = _PROTO.get(str(perm.get("IpProtocol", "-1")))
+        if not isinstance(perm, dict) or set(perm) - {"IpProtocol", "FromPort", "ToPort", "IpRanges", "Ipv6Ranges", "PrefixListIds", "UserIdGroupPairs"}:
+            raise ValueError("unsupported AWS permission fields")
+        for field in ("IpRanges", "Ipv6Ranges", "PrefixListIds", "UserIdGroupPairs"):
+            if not isinstance(perm.get(field, []), list):
+                raise ValueError(f"{field} must be a list")
+        if perm.get("Ipv6Ranges"):
+            raise ValueError("IPv6 peers are outside the IPv4 CPM scope")
+        if perm.get("PrefixListIds"):
+            raise ValueError("prefix-list identities require unsupported resolution")
+        proto = _PROTO.get(str(perm.get("IpProtocol", "")).lower())
         if proto is None:
-            # sound widening for protocols outside corpus scope
-            proto = Protocol.ANY
+            raise ValueError(f"unsupported AWS protocol: {perm.get('IpProtocol')!r}")
+        if proto is Protocol.ICMP and (perm.get("FromPort", -1), perm.get("ToPort", -1)) != (-1, -1):
+            raise ValueError("ICMP type/code restrictions are not represented by the CPM")
         if proto in (Protocol.ICMP, Protocol.ANY):
             p_lo, p_hi = PORT_MIN, PORT_MAX
         else:
-            p_lo = perm.get("FromPort", PORT_MIN)
-            p_hi = perm.get("ToPort", PORT_MAX)
-            if p_lo in (None, -1):
-                p_lo = PORT_MIN
-            if p_hi in (None, -1):
-                p_hi = PORT_MAX
+            p_lo, p_hi = perm.get("FromPort"), perm.get("ToPort")
+            if type(p_lo) is not int or type(p_hi) is not int or not PORT_MIN <= p_lo <= p_hi <= PORT_MAX:
+                raise ValueError("TCP/UDP require valid FromPort/ToPort integers in 0..65535")
 
         peers: List[tuple] = []  # (frozenset[CIDR], provenance)
         for r in perm.get("IpRanges", []):
-            peers.append((frozenset({ipaddress.ip_network(r["CidrIp"])}),
-                          r["CidrIp"]))
+            if not isinstance(r, dict) or set(r) - {"CidrIp", "Description"}:
+                raise ValueError("unsupported IPv4 peer fields")
+            net = ipaddress.ip_network(r["CidrIp"])
+            if net.version != 4:
+                raise ValueError("IPv4 peer field contains a non-IPv4 CIDR")
+            peers.append((frozenset({net}), r["CidrIp"]))
         for pair in perm.get("UserIdGroupPairs", []):
             sg_id = pair.get("GroupId", "")
             resolved = self.sg_membership.get(sg_id)
-            peers.append((resolved if resolved else _WIDE,
-                          f"sg-ref {sg_id}"
-                          + ("" if resolved else " (widened)")))
-        for pl in perm.get("PrefixListIds", []):
-            peers.append((_WIDE, f"prefix-list {pl.get('PrefixListId','?')}"
-                                 " (widened)"))
+            if not resolved:
+                raise ValueError(f"unresolved SG reference: {sg_id!r}; supply IPv4 membership")
+            peers.append((resolved, f"sg-ref {sg_id}"))
+        if not peers:
+            raise ValueError("permission has no supported peer identity")
 
         rules = []
         gid = group.get("GroupId", "?")

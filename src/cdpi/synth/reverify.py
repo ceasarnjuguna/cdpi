@@ -10,11 +10,17 @@ and feeds the result straight back through `cdpi.engine.verify_policies`
 (the same graph pass + SMT pass that flagged the conflict). There is no
 parallel checker.
 
-"Resolved" (per the task brief) means BOTH:
+"Resolved" (per the task brief) requires all of:
   * the target conflict is gone - no cross-domain finding still decided by
     the same on-prem deny rule survives; and
   * no new conflict is introduced - the patched verdict's findings are a
-    subset of the original's.
+    subset of the original's; and
+  * no post-repair verification query remains undecided.
+
+For both repair paths, target_conflict_gone / shadow_gone assert removal
+only when the entire patched verdict is conclusive. False can therefore
+mean unproved rather than still present. Inconclusive verification uses
+TAG_TIMEOUT for taxonomy compatibility; Z3 UNKNOWN need not mean a timeout.
 
 Findings are keyed by (category, on-prem rule ref): the on-prem side is
 never touched by a cloud-side repair, so that key is stable even when a
@@ -82,7 +88,8 @@ def reverify(onprem_policies: Sequence[CPMPolicy],
              pair_id: str = "") -> ReverifyOutcome:
     """Apply `repair` and re-run the engine. The synthesis failure tags
     (timeout / unsat-as-semantic) are surfaced without re-running; an
-    applied repair that fails to resolve is tagged a regression."""
+    inconclusive verification is tagged timeout, and a conclusive applied
+    repair that fails to resolve is tagged a regression."""
     if repair.status == STATUS_TIMEOUT:
         return ReverifyOutcome(False, False, (), original_verdict, TAG_TIMEOUT)
     if repair.status != STATUS_SYNTHESISED:
@@ -96,10 +103,11 @@ def reverify(onprem_policies: Sequence[CPMPolicy],
     patched_keys = {_conflict_key(f) for f in patched.conflicts}
     target_key = _conflict_key(b_finding)
 
-    target_gone = target_key not in patched_keys
+    target_gone = not patched.undecided and target_key not in patched_keys
     new_conflicts = tuple(sorted(patched_keys - original_keys))
     resolved = target_gone and not new_conflicts
-    tag = None if resolved else TAG_REGRESSION
+    tag = (TAG_TIMEOUT if patched.undecided else
+           None if resolved else TAG_REGRESSION)
     return ReverifyOutcome(resolved, target_gone, new_conflicts, patched, tag)
 
 
@@ -146,7 +154,7 @@ def reverify_shadow(onprem_policies: Sequence[CPMPolicy],
                     if f.category == "C"}
     patched_shadows = {f.rules[-1] for f in patched.conflicts
                        if f.category == "C"}
-    shadow_gone = subject_ref not in patched_shadows
+    shadow_gone = not patched.undecided and subject_ref not in patched_shadows
     new_shadows = tuple(sorted(patched_shadows - orig_shadows))
 
     orig_x = {_conflict_key(f) for f in original_verdict.conflicts
@@ -156,6 +164,7 @@ def reverify_shadow(onprem_policies: Sequence[CPMPolicy],
     revealed = tuple(sorted(patched_x - orig_x))
 
     resolved = shadow_gone and not new_shadows and repair.security_ok
-    tag = None if resolved else TAG_REGRESSION
+    tag = (TAG_TIMEOUT if patched.undecided else
+           None if resolved else TAG_REGRESSION)
     return ShadowReverifyOutcome(resolved, shadow_gone, new_shadows, revealed,
                                  repair.security_ok, patched, tag)

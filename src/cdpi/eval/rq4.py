@@ -741,6 +741,7 @@ def judge_policies(pid: str, category: str, onprem_o, cloud_o,
       * C: no shadow remains, the Z3 permit-growth check certifies the fix
         security-preserving, and a newly visible cross-domain conflict is
         recorded as revealed, not as a failure.
+    Both paths require conclusive post-repair verification.
     Refs are only stable when the fix edits the side the legal moves allow
     (cloud for B/D, on-prem order for C); an off-side edit shows up in
     `patched_files` and typically fails the comparison, which is correct.
@@ -760,6 +761,9 @@ def judge_policies(pid: str, category: str, onprem_o, cloud_o,
     verdict_p = verify_policies(list(onprem_p), list(cloud_p), pid)
 
     if target_before == 0:
+        if verdict_o.undecided:
+            return result(note="original verification inconclusive; "
+                               "target absence unproved")
         return result(note=f"engine flags no Category {category} finding "
                            f"on the original pair; nothing to resolve")
 
@@ -767,6 +771,9 @@ def judge_policies(pid: str, category: str, onprem_o, cloud_o,
                            if f.category == category)
     new_keys = _keys(verdict_p) - _keys(verdict_o)
     note_bits: List[str] = []
+    if verdict_p.undecided:
+        note_bits.append(f"post-repair verification inconclusive: "
+                         f"{len(verdict_p.undecided)} undecided query(s)")
 
     if category == "C":
         revealed = tuple(sorted(f"{c}:{r}" for c, r in new_keys
@@ -778,7 +785,7 @@ def judge_policies(pid: str, category: str, onprem_o, cloud_o,
         if revealed:
             note_bits.append("reorder revealed a latent cross-domain "
                              "conflict (reported, not a failure)")
-        resolved = (target_remaining == 0 and not new
+        resolved = (not verdict_p.undecided and target_remaining == 0 and not new
                     and security_ok is True)
     else:
         revealed = ()
@@ -787,7 +794,7 @@ def judge_policies(pid: str, category: str, onprem_o, cloud_o,
         if any("cisco" in f or "onprem" in f for f in patched):
             note_bits.append("on-prem artefact edited: the legal B/D moves "
                              "are cloud-side only")
-        resolved = target_remaining == 0 and not new
+        resolved = not verdict_p.undecided and target_remaining == 0 and not new
 
     if target_remaining:
         note_bits.append(f"{target_remaining} Category {category} "

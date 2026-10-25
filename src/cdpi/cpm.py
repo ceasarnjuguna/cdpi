@@ -21,13 +21,14 @@ the source policy (Abstract Interpretation Theory; Cousot & Cousot 1977,
 as adopted in the proposal's conceptual framework and in ZELKOVA's
 treatment of AWS policies, Backes et al. 2018). Practically:
 
-* Identities are represented as sets of IPv4 CIDR blocks. Where a cloud
-  construct cannot be resolved to concrete prefixes (e.g. an SG
-  reference whose membership is unknown at parse time), the translator
-  widens to 0.0.0.0/0. Widening is sound for conflict detection: any
-  conflict present in the concrete policy remains visible in the
-  abstraction (it may add false candidates, never remove true ones;
-  false candidates are then discharged by the SMT second pass).
+* Identities are represented as sets of IPv4 CIDR blocks. Native parsers
+  reject unresolved remote SG references and prefix lists. Unknown LOCAL
+  SG membership retains the existing 0.0.0.0/0 abstraction, scoped by the
+  verifier to the named on-prem estate. Results depend on that estate
+  assumption; SMT cannot recover identity information lost in translation.
+* The symbolic packet universe contains TCP, UDP and generic ICMP. ANY
+  ranges over those modelled protocols. A conclusive CPM result does not
+  establish equivalence for arbitrary IP protocols or live device state.
 * AWS Security Groups express only `allow` rules with an implicit
   default deny; statefulness is a property of the enforcement model,
   not of the rule. The CPM records the rule as written and retains the

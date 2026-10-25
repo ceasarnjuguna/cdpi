@@ -19,19 +19,26 @@ RQ1 - detection accuracy (proposal target F1 >= 0.90)
       * a labelled conflict the engine misses - because it reports nothing,
         leaves the candidate UNDECIDED (solver budget exhausted), or names
         only the wrong category - is a FALSE NEGATIVE.
+    An unconfirmed/undecided A-labelled pair is INCONCLUSIVE, not TN.
+    Verification incompleteness is reported independently of detection
+    scoring; a confirmed dominant finding can still be a detection TP.
     From the confusion matrix we report precision, recall and F1, each with
     a Clopper-Pearson exact confidence interval (see `cdpi.eval.stats`). The
     F1 interval treats F1 = 2TP / (2TP + FP + FN) in its proportion form
     (2TP successes out of 2TP + FP + FN trials), which is the standard way
     to put an exact binomial interval on F1.
 
-RQ2 - verification latency (proposal budget: < 5 s per 100-rule pair)
+HISTORICAL RQ2 SMALL-CORPUS TIMING — superseded for final scalability
     Each pair's wall-clock cost is a five-run median measured with
     time.perf_counter, reported beside the pair's rule count (total CPM
     rules across both domains, after the materialised implicit/default
     denies, since that is the work the engine actually performs) and a
     size-scaled budget of 5 s * rules / 100. The graph and SMT passes are
     reported separately so latency can be disaggregated by pass.
+    These legacy counts/budgets are retained for historical compatibility.
+    Final RQ2 uses an external versioned two-pass/SMT-only benchmark with
+    written rules per domain and a strict five-second objective through
+    100 rules per domain. This scaled CSV cannot establish that objective.
 
 Seal discipline
     The harness reads ONLY the development partition. It never enumerates,
@@ -141,7 +148,7 @@ def count_rules(pair_dir) -> int:
 # ===========================================================================
 @dataclass(frozen=True)
 class PairScore:
-    """One pair's RQ1 outcome. `outcome` is TP/FP/FN/TN; `secondary` lists
+    """One pair's RQ1 outcome: TP/FP/FN/TN or INCONCLUSIVE. `secondary` lists
     incidental engine categories beyond a matched dominant (recorded, never
     penalised); `engine_categories` is the full set the engine reported."""
     pair_id: str
@@ -149,13 +156,19 @@ class PairScore:
     labelled_conflict: bool
     label_status: str
     blind: bool
-    engine_conflict: bool
+    engine_conflict: Optional[bool]
     engine_categories: Tuple[str, ...]
     dominant_matched: bool
     outcome: str
     secondary: Tuple[str, ...]
     undecided: int
     note: str
+    uncompared_cloud_permits: int = 0
+
+    @property
+    def verification_status(self) -> str:
+        return ("inconclusive" if self.undecided else
+                "conflict" if self.engine_conflict else "conflict_free")
 
     def as_row(self) -> Dict[str, object]:
         return {
@@ -171,6 +184,9 @@ class PairScore:
             "secondary_findings": ";".join(self.secondary),
             "undecided": self.undecided,
             "note": self.note,
+            "verification_status": self.verification_status,
+            "uncompared_cloud_permits": self.uncompared_cloud_permits,
+            "comparison_scope": "partial" if self.uncompared_cloud_permits else "direction-matched",
         }
 
 
@@ -180,13 +196,15 @@ def score_pair(label: dict, verdict) -> PairScore:
     labelled_category = str(label["category"]).upper()
     labelled_conflict = bool(label["conflict_present"])
     engine_categories = tuple(sorted({f.category for f in verdict.conflicts}))
-    engine_conflict = bool(verdict.conflict_present)
+    engine_conflict = verdict.conflict_present
     undecided = len(verdict.undecided)
 
     if not labelled_conflict:
         # Conflict-free pair (labelled A): the only way to score a false
         # positive is for the engine to flag a conflict here.
-        if engine_conflict:
+        if undecided and not engine_conflict:
+            outcome, note = "INCONCLUSIVE", f"{undecided} candidate(s) undecided; conflict absence unproved"
+        elif engine_conflict:
             outcome, note = "FP", (
                 "spurious conflict on conflict-free pair: "
                 + ",".join(engine_categories))
@@ -198,7 +216,8 @@ def score_pair(label: dict, verdict) -> PairScore:
             blind=bool(label.get("blind", False)),
             engine_conflict=engine_conflict,
             engine_categories=engine_categories, dominant_matched=False,
-            outcome=outcome, secondary=(), undecided=undecided, note=note)
+            outcome=outcome, secondary=(), undecided=undecided, note=note,
+            uncompared_cloud_permits=verdict.uncompared_cloud_permits)
 
     # Conflict pair (labelled B/C/D).
     if engine_conflict and labelled_category in engine_categories:
@@ -217,12 +236,15 @@ def score_pair(label: dict, verdict) -> PairScore:
         else:
             note = (f"dominant {labelled_category} not detected; engine "
                     f"reported {','.join(engine_categories) or 'none'}")
+    if undecided and engine_conflict:
+        note += f"; verification inconclusive: {undecided} candidate(s) undecided"
     return PairScore(
         pair_id=str(label["pair_id"]), labelled_category=labelled_category,
         labelled_conflict=True, label_status=str(label.get("status", "")),
         blind=bool(label.get("blind", False)), engine_conflict=engine_conflict,
         engine_categories=engine_categories, dominant_matched=matched,
-        outcome=outcome, secondary=secondary, undecided=undecided, note=note)
+        outcome=outcome, secondary=secondary, undecided=undecided, note=note,
+        uncompared_cloud_permits=verdict.uncompared_cloud_permits)
 
 
 @dataclass(frozen=True)
@@ -238,6 +260,9 @@ class Metrics:
     recall_ci: Tuple[float, float]
     f1_ci: Tuple[float, float]
     alpha: float
+    inconclusive_pairs: int = 0
+    unscored_pairs: int = 0
+    partially_compared_pairs: int = 0
 
 
 def metrics_from_scores(scores: Sequence[PairScore],
@@ -258,7 +283,10 @@ def metrics_from_scores(scores: Sequence[PairScore],
         recall_ci=clopper_pearson(tp, tp + fn, alpha) if (tp + fn)
         else (0.0, 1.0),
         f1_ci=clopper_pearson(2 * tp, f1_den, alpha) if f1_den else (0.0, 1.0),
-        alpha=alpha)
+        alpha=alpha,
+        inconclusive_pairs=sum(bool(s.undecided) for s in scores),
+        unscored_pairs=counts["INCONCLUSIVE"],
+        partially_compared_pairs=sum(s.uncompared_cloud_permits > 0 for s in scores))
 
 
 # ===========================================================================
@@ -293,7 +321,9 @@ class PairLatency:
 
 
 def measure_latency(pair_dir, runs: int = DEFAULT_RUNS):
-    """Time `verify_pair` over `runs` repetitions (wall clock, perf_counter)
+    """Historical small-corpus timing, not the final RQ2 benchmark.
+
+    Time `verify_pair` over `runs` repetitions (wall clock, perf_counter)
     and return (PairLatency, verdict). The verdict is deterministic, so any
     run's verdict is returned for RQ1 scoring; the timings give the median.
     The size-scaled budget is 5 s * rule_count / 100."""
@@ -337,7 +367,8 @@ class EvalReport:
 RQ1_PAIR_FIELDS = ["pair_id", "labelled_category", "labelled_conflict",
                    "label_status", "blind", "engine_conflict",
                    "engine_categories", "dominant_matched", "outcome",
-                   "secondary_findings", "undecided", "note"]
+                   "secondary_findings", "undecided", "note", "verification_status",
+                   "uncompared_cloud_permits", "comparison_scope"]
 RQ2_PAIR_FIELDS = ["pair_id", "rule_count", "runs", "median_seconds",
                    "min_seconds", "max_seconds", "graph_median_seconds",
                    "smt_median_seconds", "budget_seconds", "within_budget"]
@@ -376,6 +407,9 @@ def write_rq1_summary_csv(path: Path, report: EvalReport) -> None:
         row("dev_pairs_total", report.dev_pairs_total),
         row("pairs_scored", report.scored),
         row("pairs_unlabelled", len(report.unlabelled)),
+        row("pairs_verification_inconclusive", m.inconclusive_pairs),
+        row("pairs_unscored_inconclusive", m.unscored_pairs),
+        row("pairs_partially_compared", m.partially_compared_pairs),
         row("true_positives", m.tp),
         row("false_positives", m.fp),
         row("false_negatives", m.fn),
@@ -441,6 +475,8 @@ def _print_report(report: EvalReport, out_dir: Path, output_fn) -> None:
                   f"-> {', '.join(report.unlabelled)}")
     output_fn("-" * 64)
     output_fn(f"RQ1  TP={m.tp} FP={m.fp} FN={m.fn} TN={m.tn}")
+    output_fn(f"     verification inconclusive {m.inconclusive_pairs}; unscored {m.unscored_pairs}")
+    output_fn(f"     partial direction coverage {m.partially_compared_pairs} pair(s)")
     output_fn(f"     precision {m.precision:.3f} "
               f"[{m.precision_ci[0]:.3f}, {m.precision_ci[1]:.3f}]")
     output_fn(f"     recall    {m.recall:.3f} "
@@ -452,9 +488,9 @@ def _print_report(report: EvalReport, out_dir: Path, output_fn) -> None:
     output_fn("-" * 64)
     if report.latencies:
         worst = max(report.latencies, key=lambda lat: lat.median_seconds)
-        output_fn(f"RQ2  slowest median {worst.median_seconds:.4f}s "
+        output_fn(f"HISTORICAL TIMING: slowest median {worst.median_seconds:.4f}s "
                   f"on {worst.pair_id} ({worst.rule_count} rules)")
-        output_fn(f"     within 5s-per-100-rule budget: "
+        output_fn(f"     within legacy scaled budget (not final RQ2): "
                   f"{report.scored - len(over)}/{report.scored}")
         if over:
             output_fn(f"     OVER budget: {', '.join(over)}")
@@ -474,7 +510,8 @@ def _repo_root() -> Path:
 def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         description="Score the verification engine against the reconciled "
-                    "ground truth (development corpus only).")
+                    "ground truth (development corpus only). Timing is "
+                    "historical; use the external benchmark for final RQ2.")
     p.add_argument("--corpus-root", type=Path, default=None,
                    help="corpus directory (default: <repo>/corpus)")
     p.add_argument("--out-dir", type=Path, default=None,

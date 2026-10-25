@@ -56,7 +56,9 @@ EMIT_FAILED = "emission-failed"
 CSV_FIELDS = ["pair_id", "finding_index", "synth_status", "resolved",
               "failure_tag", "solver_seconds", "n_involved", "n_removed",
               "n_narrowed", "target_cloud_ref", "target_deny_ref",
-              "corrective_cpm", "emit_status", "emitted_sg", "emitted_delta"]
+              "corrective_cpm", "emit_status", "emitted_sg", "emitted_delta",
+              "eligible_finding", "attempted", "original_verification_status",
+              "original_undecided"]
 
 
 def find_dev_b_pairs(corpus_root: Path) -> List[Path]:
@@ -87,7 +89,10 @@ def _row(pair_id, idx, status, resolved, tag, seconds, n_inv, n_rem, n_nar,
             "n_removed": n_rem, "n_narrowed": n_nar,
             "target_cloud_ref": cloud_ref, "target_deny_ref": deny_ref,
             "corrective_cpm": cpm, "emit_status": emit_status,
-            "emitted_sg": emitted_sg, "emitted_delta": emitted_delta}
+            "emitted_sg": emitted_sg, "emitted_delta": emitted_delta,
+            "eligible_finding": idx >= 0, "attempted": idx >= 0,
+            "original_verification_status": "not-evaluated",
+            "original_undecided": 0}
 
 
 def _emit_artefacts(pair_id, idx, repair, cloud, export, emit_dir, output_fn):
@@ -131,12 +136,17 @@ def run_pair(pair_dir: Path, output_fn=print,
                      0, 0, 0, "", "", str(exc))]
 
     b_findings = [f for f in verdict.conflicts if f.category == "B"]
-    if not b_findings:
-        output_fn(f"  {pair_id}: engine flagged no Category B finding")
-        return [_row(pair_id, -1, "no-b-finding", "", "", 0.0,
-                     0, 0, 0, "", "", "")]
-
     rows: List[dict] = []
+    if verdict.undecided:
+        output_fn(f"  {pair_id}: original verification inconclusive "
+                  f"({len(verdict.undecided)} undecided queries)")
+        rows.append(_row(pair_id, -1, "verification-inconclusive", "",
+                         TAG_TIMEOUT, 0.0, 0, 0, 0, "", "",
+                         "original verification inconclusive; finding population unproved"))
+    elif not b_findings:
+        output_fn(f"  {pair_id}: engine flagged no Category B finding")
+        rows.append(_row(pair_id, -1, "no-b-finding", "", "", 0.0,
+                         0, 0, 0, "", "", ""))
     for idx, finding in enumerate(b_findings):
         cloud_ref, deny_ref = finding.rules[0], finding.rules[-1]
         try:
@@ -156,6 +166,9 @@ def run_pair(pair_dir: Path, output_fn=print,
             repair.solver_seconds, len(repair.edits), len(repair.removed),
             len(repair.narrowed), cloud_ref, deny_ref, repair.corrective_cpm(),
             emit_status, sg_path, delta_path))
+    for row in rows:
+        row["original_verification_status"] = verdict.verification_status
+        row["original_undecided"] = len(verdict.undecided)
     return rows
 
 
@@ -173,9 +186,9 @@ def run(corpus_root: Path, out_csv: Path, output_fn=print) -> dict:
         writer.writeheader()
         writer.writerows(rows)
 
-    attempts = [r for r in rows if r["synth_status"] in
-                (STATUS_SYNTHESISED, STATUS_TIMEOUT, "unsat",
-                 "formulation-error")]
+    # Every invoked synthesis is an attempt, including unsupported results.
+    attempts = [r for r in rows if r["attempted"]]
+    inconclusive = {r["pair_id"] for r in rows if r["original_undecided"]}
     resolved = [r for r in attempts if r["resolved"] is True]
     emitted = [r for r in resolved if r["emit_status"] == EMIT_OK]
     emit_failures = [r for r in resolved
@@ -186,6 +199,11 @@ def run(corpus_root: Path, out_csv: Path, output_fn=print) -> dict:
             tags[r["failure_tag"]] = tags.get(r["failure_tag"], 0) + 1
     rate = len(resolved) / len(attempts) if attempts else 0.0
     summary = {"pairs": len(pairs), "findings": len(attempts),
+               "eligible_findings": sum(r["eligible_finding"] for r in rows),
+               "attempted": len(attempts),
+               "unsupported": sum(r["synth_status"] == "unsupported" for r in attempts),
+               "inconclusive_evaluations": len(inconclusive),
+               "evaluation_conclusive": not inconclusive,
                "resolved": len(resolved), "emitted": len(emitted),
                "emit_failures": len(emit_failures), "rate": rate,
                "tags": tags, "out_csv": str(out_csv)}
@@ -198,11 +216,14 @@ def _report(s: dict, output_fn) -> None:
     output_fn("O3 Category B synthesis spike - resolution summary")
     output_fn("-" * 60)
     output_fn(f"dev B pairs            : {s['pairs']}")
-    output_fn(f"B findings repaired    : {s['findings']}")
+    output_fn(f"eligible B findings    : {s['eligible_findings']}")
+    output_fn(f"repairs attempted      : {s['attempted']}")
+    output_fn(f"unsupported attempts  : {s['unsupported']}")
+    output_fn(f"inconclusive pairs     : {s['inconclusive_evaluations']}")
     output_fn(f"resolved               : {s['resolved']}")
     output_fn(f"resolution rate        : {s['rate']:.1%} "
               f"(RQ3 target >= {RQ3_RESOLUTION_TARGET:.0%}: "
-              f"{'met' if s['rate'] >= RQ3_RESOLUTION_TARGET else 'NOT met'})")
+              f"{'INCONCLUSIVE' if not s['evaluation_conclusive'] else 'met' if s['rate'] >= RQ3_RESOLUTION_TARGET else 'NOT met'})")
     output_fn(f"artefacts emitted      : {s['emitted']}/{s['resolved']} "
               f"resolved (round trip enforced)")
     if s["emit_failures"]:

@@ -17,8 +17,12 @@ missed real conflict is unrecoverable. Three devices secure this:
   design rule: the engines depend on materialised denies). Because the
   implicit deny spans the whole packet space, every cloud permit that a
   same-direction on-prem policy governs yields at least one candidate,
-  so no cross-domain conflict can escape pass 1; coverage gaps (drift)
-  surface through these queries.
+  so coverage gaps (drift) have a candidate too. More specifically, an
+  effective deny region is a subset of its raw match space: any cloud
+  permit intersecting that region must have a cross-deny edge to that
+  exact rule. SMT checks each such rule's own effective region, so the
+  full set of deciding-rule identities survives screening, assuming
+  unique policy names/rule positions and the CPM overlap semantics.
 * A cloud permit with no overlapping on-prem PERMIT at all is also
   flagged as a drift candidate in its own right, giving sharper
   provenance for the missing-permit case.
@@ -82,7 +86,8 @@ class Candidate:
     kind=boundary: cloud_rule (a cloud permit) overlaps onprem_rule (an
         on-prem deny, possibly the materialised one).
     kind=drift:    cloud_rule has no overlapping permit anywhere in
-        onprem_policy; onprem_rule is None.
+        onprem_policy; onprem_rule is None. SMT checks the materialised
+        deny's effective region (an alias of its boundary candidate).
     kind=shadow:   onprem_rule is the possibly shadowed ACL rule;
         `earlier` holds the earlier rules of the same policy whose
         spaces overlap it; cloud_rule is None.

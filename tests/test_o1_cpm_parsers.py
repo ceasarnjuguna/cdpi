@@ -114,8 +114,8 @@ AWS_JSON = json.dumps({"SecurityGroups": [{
 }]})
 
 
-def test_aws_parse_translation_and_widening():
-    pols = AwsSgParser(AWS_JSON).policies()
+def test_aws_parse_translation_with_resolved_peer():
+    pols = AwsSgParser(AWS_JSON, sg_membership={"sg-0def456": ["10.9.0.0/28"]}).policies()
     assert len(pols) == 1
     p = pols[0]
     assert p.domain == Domain.CLOUD
@@ -124,10 +124,10 @@ def test_aws_parse_translation_and_widening():
                and r.action == Action.PERMIT]
     assert len(ingress) == 2                       # CIDR peer + SG-ref peer
     cidr_rule = next(r for r in ingress if "10.0.0.0/24" in r.source_ref)
-    widened = next(r for r in ingress if "sg-ref" in r.source_ref)
+    resolved = next(r for r in ingress if "sg-ref" in r.source_ref)
     assert (cidr_rule.port_start, cidr_rule.port_end) == (443, 443)
-    assert ipaddress.ip_network("0.0.0.0/0") in widened.src   # widened
-    assert "(widened)" in widened.source_ref
+    assert ipaddress.ip_network("10.9.0.0/28") in resolved.src
+    assert "(widened)" not in resolved.source_ref
 
 
 def test_aws_sg_reference_resolves_when_membership_known():
@@ -143,14 +143,14 @@ def test_aws_sg_reference_resolves_when_membership_known():
 
 
 def test_aws_implicit_default_deny_materialised():
-    p = AwsSgParser(AWS_JSON).policies()[0]
+    p = AwsSgParser(AWS_JSON, sg_membership={"sg-0def456": ["10.9.0.0/28"]}).policies()[0]
     denies = [r for r in p.rules if r.action == Action.DENY]
     assert {d.direction for d in denies} == {Direction.INGRESS,
                                              Direction.EGRESS}
 
 
 def test_aws_protocol_minus_one_is_any_full_range():
-    p = AwsSgParser(AWS_JSON).policies()[0]
+    p = AwsSgParser(AWS_JSON, sg_membership={"sg-0def456": ["10.9.0.0/28"]}).policies()[0]
     egress = next(r for r in p.rules
                   if r.direction == Direction.EGRESS
                   and r.action == Action.PERMIT)

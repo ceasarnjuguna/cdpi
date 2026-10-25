@@ -235,7 +235,9 @@ def test_timed_out_query_is_undecided_not_a_result(tmp_path, monkeypatch):
     pair = _write_pair(tmp_path, _B_ACL, _B_SG)
     verdict = verify_pair(pair)
     assert verdict.conflicts == ()
-    assert verdict.conflict_present is False
+    assert verdict.conflict_present is None
+    assert verdict.verification_status == "inconclusive"
+    assert not verdict.verified_conflict_free
     assert verdict.graph_candidates > 0
     assert len(verdict.undecided) == verdict.graph_candidates
     assert all(u.kind and u.rules for u in verdict.undecided)

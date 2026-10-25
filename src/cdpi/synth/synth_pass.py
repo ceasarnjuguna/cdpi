@@ -79,6 +79,7 @@ TIMEOUT_MS = 60_000          # fixed solver budget (do not change)
 STATUS_SYNTHESISED = "synthesised"
 STATUS_UNSAT = "unsat"
 STATUS_TIMEOUT = "timeout"
+STATUS_UNSUPPORTED = "unsupported"
 
 # Lexicographic soft-constraint weights. Keeping a rule dominates leaving a
 # single field untouched, so removal is the last resort and narrowing is
@@ -244,6 +245,13 @@ class RepairResult:
     cloud_policy_name: str
 
     @property
+    def reason(self) -> Optional[str]:
+        if self.status == STATUS_UNSUPPORTED:
+            return ("port narrowing of all-traffic/ICMP grants is not "
+                    "representable by the CPM; no repair returned")
+        return None
+
+    @property
     def removed(self) -> Tuple[RuleEdit, ...]:
         return tuple(e for e in self.edits if e.removed)
 
@@ -255,6 +263,8 @@ class RepairResult:
     def corrective_cpm(self) -> str:
         """The corrective rule set rendered in CPM form (one edit per
         line)."""
+        if self.status == STATUS_UNSUPPORTED:
+            return "UNSUPPORTED: " + self.reason
         return " | ".join(e.cpm_text() for e in self.edits if e.changed) \
             or "(no edit)"
 
@@ -333,6 +343,12 @@ def _optimise_tightening(involved: Sequence[CPMRule],
         nlo = model[los[i]].as_long()
         nhi = model[his[i]].as_long()
         rs = _is_true(model, restr[i])
+        # ICMP/ANY have no destination-port dimension in this CPM. Do not
+        # construct an invalid CPMRule (or reinterpret it as TCP/UDP).
+        # Full-range removal/source-only edits remain representable.
+        if (keep and c.protocol in (Protocol.ANY, Protocol.ICMP)
+                and (nlo, nhi) != (c.port_start, c.port_end)):
+            return STATUS_UNSUPPORTED, (), elapsed
         new_src = restricted_srcs[i] if rs else c.src
         edits.append(RuleEdit(original=c, keep=keep, new_port_start=nlo,
                               new_port_end=nhi, new_src=new_src,

@@ -10,6 +10,9 @@ engine against the reconciled ground truth over the development corpus and
 writes the RQ1 and RQ2 CSVs under `results/`. All scoring logic lives in
 `cdpi.eval`; this file deliberately holds none, so the repo-wide seal test
 that forbids any reference to the sealed held-out partition covers it too.
+The timing CSV and its scaled budget are historical, superseded for final
+RQ2 by the versioned external graph-screening ablation benchmark. Supply
+--out-dir pointing to fresh external evidence to preserve original CSVs.
 """
 
 from __future__ import annotations

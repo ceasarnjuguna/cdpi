@@ -19,15 +19,18 @@ Per-domain semantics are encoded distinctly:
 
 Queries:
 
-* Cross-domain (boundary and drift candidates): satisfiability of
-  cloud_permits(p) AND NOT onprem_effective_permits(p), restricted to
-  the candidate's overlap region (the packet must match the candidate's
-  cloud rule, and for boundary candidates the overlapping deny too).
-  A satisfying model is the witness packet. Classification re-walks the
-  ACL concretely over the witness: category B when an explicit deny
-  decides the denial, category D when the materialised implicit deny
-  does (a coverage gap or CIDR mismatch). The concrete re-walk doubles
-  as a cross-check of the encoding and raises if the two disagree.
+* Cross-domain (boundary and drift candidates): intersect the cloud
+  permit with the target deny's EFFECTIVE first-match region: its match
+  space minus the match spaces of ALL earlier ACL rules, both permits
+  and denies. Drift candidates are aliases for the materialised deny's
+  effective region. Each query therefore decides one fixed identity
+  (cloud permit ref, deciding deny ref), independently of which satisfying
+  packet Z3 chooses. Category B targets explicit denies; category D targets
+  the materialised deny. A concrete first-match walk cross-checks that
+  the witness is denied by that exact target. Disconnected portions of
+  one rule's effective region share one finding; packets are evidence,
+  not finding identities. The engine's B-over-D reporting preference
+  still applies after confirmation.
 * Shadow candidates: rule r is confirmed shadowed (category C) when
   matches(r, p) AND no-earlier-rule-matches(p) is UNSAT, i.e. r is
   unreachable under first-match evaluation. UNSAT proofs carry no
@@ -110,10 +113,10 @@ def _nets_sorted(nets):
 
 def _member(ip_bv, net: ipaddress.IPv4Network):
     if net.prefixlen == 0:
-        return z3.BoolVal(True)
+        return z3.BoolVal(True, ctx=ip_bv.ctx)
     mask = int(net.netmask)
-    return (ip_bv & z3.BitVecVal(mask, 32)) == z3.BitVecVal(
-        int(net.network_address), 32)
+    return (ip_bv & z3.BitVecVal(mask, 32, ctx=ip_bv.ctx)) == z3.BitVecVal(
+        int(net.network_address), 32, ctx=ip_bv.ctx)
 
 
 def _member_any(ip_bv, nets):
@@ -132,18 +135,19 @@ def _effective_permit(policy: CPMPolicy, src, dst, proto, port):
     """First-match-wins fold over the ordered ACL (constraint 4). The
     materialised implicit deny makes the chain total, so the False base
     of the fold is unreachable by construction (constraint 3)."""
-    verdict = z3.BoolVal(False)
+    verdict = z3.BoolVal(False, ctx=src.ctx)
     for rule in reversed(policy.rules):
         verdict = z3.If(_matches(rule, src, dst, proto, port),
-                        z3.BoolVal(rule.action is Action.PERMIT), verdict)
+                        z3.BoolVal(rule.action is Action.PERMIT, ctx=src.ctx),
+                        verdict)
     return verdict
 
 
-def _packet():
-    src = z3.BitVec("src_ip", 32)
-    dst = z3.BitVec("dst_ip", 32)
-    proto = z3.Int("protocol")
-    port = z3.Int("port")
+def _packet(ctx=None):
+    src = z3.BitVec("src_ip", 32, ctx=ctx)
+    dst = z3.BitVec("dst_ip", 32, ctx=ctx)
+    proto = z3.Int("protocol", ctx=ctx)
+    port = z3.Int("port", ctx=ctx)
     domain = [z3.Or(proto == 6, proto == 17, proto == 1),
               port >= PORT_MIN, port <= PORT_MAX]
     return src, dst, proto, port, domain
@@ -160,6 +164,113 @@ def _estate(policy: CPMPolicy) -> Tuple[ipaddress.IPv4Network, ...]:
             continue
         nets.update(rule.dst if direction is Direction.INGRESS else rule.src)
     return tuple(_nets_sorted(nets))
+
+
+class EncodingContext:
+    """Immutable expressions shared by candidates of ONE verification.
+
+    The owner creates a fresh instance for each verification, including
+    re-verification of a repair. Every expression uses this instance's
+    symbolic packet and Z3 context. No solver, model or outcome is cached.
+    Strong rule/policy references prevent identity-key reuse while alive.
+    Preparation is lazy and belongs inside the verification timing boundary.
+    """
+
+    def __init__(self, ctx=None):
+        self.src, self.dst, self.proto, self.port, self.domain = _packet(ctx)
+        self.ctx = self.src.ctx
+        self._rules = {}
+        self._networks = {}
+        self._memberships = {}
+        self._ports = {}
+        self._protocols = {}
+        self._prefixes = {}
+        self._regions = {}
+        self._unions = {}
+        self._estates = {}
+        self._scopes = {}
+
+    def _member_any(self, axis, nets):
+        nets = frozenset(nets)
+        key = (axis, nets)
+        if key not in self._memberships:
+            packet_ip = self.src if axis == "src" else self.dst
+            parts = []
+            for net in _nets_sorted(nets):
+                nkey = (axis, net)
+                if nkey not in self._networks:
+                    self._networks[nkey] = _member(packet_ip, net)
+                parts.append(self._networks[nkey])
+            self._memberships[key] = z3.Or(parts)
+        return self._memberships[key]
+
+    def matches(self, rule):
+        key = id(rule)
+        if key not in self._rules:
+            ports = (rule.port_start, rule.port_end)
+            if ports not in self._ports:
+                self._ports[ports] = z3.And(self.port >= ports[0],
+                                           self.port <= ports[1])
+            parts = [self._member_any("src", rule.src),
+                     self._member_any("dst", rule.dst), self._ports[ports]]
+            if rule.protocol is not Protocol.ANY:
+                if rule.protocol not in self._protocols:
+                    self._protocols[rule.protocol] = (
+                        self.proto == _PROTO_NUM[rule.protocol])
+                parts.append(self._protocols[rule.protocol])
+            self._rules[key] = (rule, z3.And(parts))
+        return self._rules[key][1]
+
+    def earlier_exclusion(self, policy, order):
+        key = id(policy)
+        if key not in self._prefixes:
+            # Group equal orders to preserve the original strict '<' query
+            # even for a directly constructed, non-normalised CPM policy.
+            groups = {}
+            for rule in policy.rules:
+                groups.setdefault(rule.order, []).append(rule)
+            earlier = z3.BoolVal(False, ctx=self.ctx)
+            prefixes = {}
+            for position in sorted(groups):
+                prefixes[position] = z3.Not(earlier)
+                earlier = z3.Or(earlier,
+                                *[self.matches(r) for r in groups[position]])
+            self._prefixes[key] = (policy, prefixes)
+        prefixes = self._prefixes[key][1]
+        if order not in prefixes:
+            earlier = [self.matches(r) for r in policy.rules if r.order < order]
+            prefixes[order] = (z3.Not(z3.Or(earlier)) if earlier else
+                               z3.BoolVal(True, ctx=self.ctx))
+        return prefixes[order]
+
+    def effective_region(self, policy, rule):
+        key = (id(policy), id(rule))
+        if key not in self._regions:
+            self._regions[key] = z3.And(
+                self.matches(rule), self.earlier_exclusion(policy, rule.order))
+        return self._regions[key]
+
+    def cloud_union(self, permits):
+        key = tuple(id(r) for r in permits)
+        if key not in self._unions:
+            self._unions[key] = z3.Or([self.matches(r) for r in permits])
+        return self._unions[key]
+
+    def scope(self, policy, cloud_rule):
+        local = (cloud_rule.dst if cloud_rule.direction is Direction.INGRESS
+                 else cloud_rule.src)
+        if local != _FULL_SPACE:
+            return None
+        key = (id(policy), cloud_rule.direction)
+        if key not in self._scopes:
+            if id(policy) not in self._estates:
+                self._estates[id(policy)] = (policy, _estate(policy))
+            estate = self._estates[id(policy)][1]
+            axis = "dst" if cloud_rule.direction is Direction.INGRESS else "src"
+            self._scopes[key] = (self._member_any(axis, estate)
+                                 if estate and all(n.prefixlen > 0 for n in estate)
+                                 else None)
+        return self._scopes[key]
 
 
 # -- witness handling ------------------------------------------------------
@@ -196,42 +307,47 @@ def _first_match(policy: CPMPolicy, witness: Witness) -> Optional[CPMRule]:
 
 # -- the two query forms ---------------------------------------------------
 def confirm_candidate(cand: Candidate, cloud_permits: Sequence[CPMRule] = (),
-                      timeout_ms: int = TIMEOUT_MS) -> Outcome:
+                      timeout_ms: int = TIMEOUT_MS,
+                      encoding: Optional[EncodingContext] = None) -> Outcome:
     """Decide one graph-pass candidate formally. `cloud_permits` is the
     most-permissive union for the candidate's direction (every cloud
     PERMIT rule of that direction across all cloud policies); it is
-    unused for shadow candidates."""
+    unused for shadow candidates. A caller processing one verification may
+    supply its fresh EncodingContext; standalone calls get their own."""
+    if encoding is None:
+        encoding = EncodingContext()
     if cand.kind == KIND_SHADOW:
-        return _confirm_shadow(cand, timeout_ms)
-    return _confirm_cross(cand, cloud_permits, timeout_ms)
+        return _confirm_shadow(cand, timeout_ms, encoding)
+    return _confirm_cross(cand, cloud_permits, timeout_ms, encoding)
 
 
 def _confirm_cross(cand: Candidate, cloud_permits: Sequence[CPMRule],
-                   timeout_ms: int) -> Outcome:
+                   timeout_ms: int, encoding: EncodingContext) -> Outcome:
     if not cloud_permits:
         raise ValueError("cross-domain confirmation needs the cloud "
                          "permit union for the candidate's direction")
-    src, dst, proto, port, domain = _packet()
-    solver = z3.Solver()
+    src, dst, proto, port = (encoding.src, encoding.dst,
+                             encoding.proto, encoding.port)
+    solver = z3.Solver(ctx=encoding.ctx)
     solver.set("timeout", timeout_ms)
-    solver.add(domain)
+    solver.add(encoding.domain)
 
     crule = cand.cloud_rule
-    solver.add(_matches(crule, src, dst, proto, port))
+    solver.add(encoding.matches(crule))
     # Scope a widened local side to the on-prem estate (module docstring).
-    local_nets = crule.dst if crule.direction is Direction.INGRESS else crule.src
-    if local_nets == _FULL_SPACE:
-        estate = _estate(cand.onprem_policy)
-        if estate and all(n.prefixlen > 0 for n in estate):
-            local_bv = dst if crule.direction is Direction.INGRESS else src
-            solver.add(_member_any(local_bv, estate))
-    if cand.onprem_rule is not None:
-        # Boundary candidate: restrict to the overlap with the deny.
-        solver.add(_matches(cand.onprem_rule, src, dst, proto, port))
-    solver.add(z3.Or([_matches(r, src, dst, proto, port)
-                      for r in cloud_permits]))
-    solver.add(z3.Not(_effective_permit(cand.onprem_policy,
-                                        src, dst, proto, port)))
+    scope = encoding.scope(cand.onprem_policy, crule)
+    if scope is not None:
+        solver.add(scope)
+    # Each candidate must prove its OWN deciding rule. Merely matching a
+    # later deny's raw space can return an earlier deny's witness, collapse
+    # separate actionable conflicts, and make coverage model-dependent.
+    # Parsers and synthesis keep rule.order equal to its ACL position.
+    target = cand.onprem_rule
+    if target is None:
+        target = next(r for r in cand.onprem_policy.rules
+                      if is_materialised_deny(r))
+    solver.add(encoding.effective_region(cand.onprem_policy, target))
+    solver.add(encoding.cloud_union(cloud_permits))
 
     start = time.perf_counter()
     result = _check(solver)
@@ -245,26 +361,24 @@ def _confirm_cross(cand: Candidate, cloud_permits: Sequence[CPMRule],
 
     witness = _extract_witness(solver.model(), src, dst, proto, port)
     deciding = _first_match(cand.onprem_policy, witness)
-    if deciding is None or deciding.action is not Action.DENY:
+    if (deciding is None or deciding.action is not Action.DENY
+            or deciding.source_ref != target.source_ref):
         raise RuntimeError(
-            "encoding error: the concrete first-match walk does not deny "
-            f"the witness {witness} that the solver produced")
-    category = "D" if is_materialised_deny(deciding) else "B"
+            "encoding error: the concrete first-match walk does not select "
+            f"the target deny {target.source_ref} for witness {witness}")
+    category = "D" if is_materialised_deny(target) else "B"
     return Outcome(STATUS_CONFIRMED, cand.kind, category,
-                   (crule.source_ref, deciding.source_ref), witness, elapsed)
+                   (crule.source_ref, target.source_ref), witness, elapsed)
 
 
-def _confirm_shadow(cand: Candidate, timeout_ms: int) -> Outcome:
-    src, dst, proto, port, domain = _packet()
-    solver = z3.Solver()
+def _confirm_shadow(cand: Candidate, timeout_ms: int,
+                    encoding: EncodingContext) -> Outcome:
+    solver = z3.Solver(ctx=encoding.ctx)
     solver.set("timeout", timeout_ms)
-    solver.add(domain)
+    solver.add(encoding.domain)
 
     subject = cand.onprem_rule
-    solver.add(_matches(subject, src, dst, proto, port))
-    for rule in cand.onprem_policy.rules:
-        if rule.order < subject.order:
-            solver.add(z3.Not(_matches(rule, src, dst, proto, port)))
+    solver.add(encoding.effective_region(cand.onprem_policy, subject))
 
     start = time.perf_counter()
     result = _check(solver)

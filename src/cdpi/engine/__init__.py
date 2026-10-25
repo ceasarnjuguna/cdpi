@@ -37,7 +37,7 @@ from typing import Dict, List, Optional, Tuple
 
 from cdpi.cpm import Action, CPMRule, Direction
 from cdpi.engine.graph_pass import KIND_SHADOW, find_candidates
-from cdpi.engine.smt_pass import (Outcome, STATUS_CONFIRMED,
+from cdpi.engine.smt_pass import (EncodingContext, Outcome, STATUS_CONFIRMED,
                                   STATUS_UNDECIDED, Witness,
                                   confirm_candidate)
 from cdpi.parsers.aws import AwsSgParser
@@ -51,7 +51,9 @@ __all__ = ["ConflictFinding", "PairVerdict", "UndecidedQuery", "Witness",
 class ConflictFinding:
     """One confirmed conflict. For categories B and D `rules` is
     (cloud permit ref, deciding on-prem deny ref) and `witness` is the
-    proving packet; for category C `rules` is (*earlier overlapping
+    proving packet. A nonempty effective decision region has one identity
+    per cloud permit and deny, even if disconnected; witness choice does
+    not change that identity. For category C `rules` is (*earlier overlapping
     refs, shadowed rule ref) and there is no witness (UNSAT proof)."""
     category: str
     rules: Tuple[str, ...]
@@ -70,13 +72,50 @@ class UndecidedQuery:
 
 @dataclass(frozen=True)
 class PairVerdict:
+    """Confirmed conflict presence is True/False; None means unproved.
+
+    A partial result may contain confirmed conflicts AND undecided queries.
+    verified_conflict_free establishes absence only in the checked scope.
+    Unmatched cloud-permit directions are counted, not silently verified.
+    """
     pair_id: str
-    conflict_present: bool
+    conflict_present: Optional[bool]
     conflicts: Tuple[ConflictFinding, ...]
     undecided: Tuple[UndecidedQuery, ...]
     graph_candidates: int
     graph_seconds: float
     smt_seconds: float
+    uncompared_cloud_permits: int = 0
+
+    def __post_init__(self):
+        value = True if self.conflicts else None if self.undecided else False
+        object.__setattr__(self, "conflict_present", value)
+
+    @property
+    def conclusive(self) -> bool:
+        return not self.undecided
+
+    @property
+    def verified_conflict_free(self) -> bool:
+        """Conclusive absence in the existing same-direction comparison scope."""
+        return self.conclusive and not self.conflicts
+
+    @property
+    def comparison_scope(self) -> str:
+        return "partial" if self.uncompared_cloud_permits else "direction-matched"
+
+    @property
+    def fully_compared_conflict_free(self) -> bool:
+        """Also require every cloud permit's direction to be compared.
+
+        This remains a CPM/estate result, not global device consistency.
+        """
+        return self.verified_conflict_free and not self.uncompared_cloud_permits
+
+    @property
+    def verification_status(self) -> str:
+        return ("inconclusive" if self.undecided else
+                "conflict" if self.conflicts else "conflict_free")
 
 
 def _collate(outcomes: List[Outcome]) -> Tuple[ConflictFinding, ...]:
@@ -98,6 +137,13 @@ def _collate(outcomes: List[Outcome]) -> Tuple[ConflictFinding, ...]:
     return tuple(sorted(findings.values(), key=lambda f: (f.category, f.rules)))
 
 
+def _uncompared_cloud_permit_count(onprem, cloud) -> int:
+    """Count permits with no ACL in their direction; no packet screening."""
+    governed = {policy.rules[0].direction for policy in onprem}
+    return sum(rule.action is Action.PERMIT and rule.direction not in governed
+               for policy in cloud for rule in policy.rules)
+
+
 def verify_policies(onprem, cloud, pair_id: str = "") -> PairVerdict:
     """Verify a pair already translated into the CPM. This is the engine
     core shared by `verify_pair` (which parses the two artefacts first) and
@@ -107,6 +153,9 @@ def verify_policies(onprem, cloud, pair_id: str = "") -> PairVerdict:
     SMT passes; no verification logic is duplicated here."""
     onprem = list(onprem)
     cloud = list(cloud)
+    if not onprem or not cloud or any(not p.rules for p in onprem + cloud):
+        raise ValueError("verification requires nonempty on-prem and cloud policies")
+    uncompared = _uncompared_cloud_permit_count(onprem, cloud)
 
     graph_start = perf_counter()
     candidates = find_candidates(onprem, cloud)
@@ -119,10 +168,13 @@ def verify_policies(onprem, cloud, pair_id: str = "") -> PairVerdict:
                 permits_by_direction.setdefault(rule.direction, []).append(rule)
 
     outcomes: List[Outcome] = []
+    # A fresh context per invocation also covers every repaired policy.
+    # Construction/preparation stays inside this pass's timing boundary.
+    encoding = EncodingContext()
     for cand in candidates:
         union = (() if cand.kind == KIND_SHADOW else
                  tuple(permits_by_direction.get(cand.cloud_rule.direction, ())))
-        outcomes.append(confirm_candidate(cand, union))
+        outcomes.append(confirm_candidate(cand, union, encoding=encoding))
     smt_end = perf_counter()
 
     conflicts = _collate(outcomes)
@@ -136,7 +188,8 @@ def verify_policies(onprem, cloud, pair_id: str = "") -> PairVerdict:
                        undecided=undecided,
                        graph_candidates=len(candidates),
                        graph_seconds=graph_end - graph_start,
-                       smt_seconds=smt_end - graph_end)
+                       smt_seconds=smt_end - graph_end,
+                       uncompared_cloud_permits=uncompared)
 
 
 def verify_pair(pair_dir) -> PairVerdict:

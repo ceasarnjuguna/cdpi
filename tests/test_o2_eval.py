@@ -180,7 +180,7 @@ def test_timeout_is_scored_as_a_miss_not_a_conflict(tmp_path, monkeypatch):
     and the undecided count is recorded for the failure taxonomy."""
     monkeypatch.setattr(smt_pass, "_check", lambda solver: z3.unknown)
     verdict = _verdict(tmp_path, B_ACL, B_SG)
-    assert verdict.conflict_present is False and verdict.undecided
+    assert verdict.conflict_present is None and verdict.undecided
     score = harness.score_pair(_label("B07", "B", True), verdict)
     assert score.outcome == "FN"
     assert score.undecided == len(verdict.undecided)
