@@ -34,6 +34,10 @@ from cdpi.synth.reverify import (ReverifyOutcome, ShadowReverifyOutcome,
 from cdpi.synth.emitters import (EmissionError, emit_aws_delta,
                                  emit_aws_security_group, emit_cisco_acl,
                                  semantically_equal)
+from cdpi.synth.precise import (PreciseRepairResult, PreciseReverifyOutcome,
+                                ReplacementEdit, apply_precise_repair,
+                                emit_precise_aws_security_group,
+                                reverify_precise, synthesise_precise_repair)
 
 __all__ = [
     # cross-domain (B, D)
@@ -49,4 +53,8 @@ __all__ = [
     # reverse emitters
     "EmissionError", "emit_cisco_acl", "emit_aws_security_group",
     "emit_aws_delta", "semantically_equal",
+    # opt-in supplementary precision-preserving path (historical path unchanged)
+    "ReplacementEdit", "PreciseRepairResult", "PreciseReverifyOutcome",
+    "synthesise_precise_repair", "apply_precise_repair", "reverify_precise",
+    "emit_precise_aws_security_group",
 ]
