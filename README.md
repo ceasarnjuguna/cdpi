@@ -1,206 +1,216 @@
-# CDPI: Cross-Domain Policy Integration Tool
+# CDPI: Cross-Domain Policy Integration
 
-CDPI is a research prototype that verifies and repairs network security
-policy across the hybrid-cloud boundary. It translates Cisco IOS access
-control lists and AWS Security Groups into a common canonical model,
-detects cross-domain conflicts with a two-pass graph-plus-SMT engine, and
-synthesises minimal, security-preserving corrections that are emitted back
-as native configuration.
+CDPI is the software artefact for **Automated Network Policy Verification
+and Synthesis for Hybrid-Cloud Environments: A Cross-Domain Integration
+Tool**, an MSc Information Security dissertation by **Ceasar Njuguna**.
+It is a research prototype for offline comparison of Cisco extended access
+control lists (ACLs) and AWS Security Groups (SGs). It is not a
+production-certified security product.
 
-## Thesis
+An ACL decides a packet by its first matching rule. An SG permits a packet
+when any applicable permission allows it. Translating both into an
+unordered list would lose that distinction. CDPI preserves the domain
+semantics in a Canonical Policy Model (CPM), identifies supported conflict
+classes and proposes constrained repairs with explicit verification outcomes.
 
-This repository is the software artefact for the MSc thesis
-*Automated Network Policy Verification and Synthesis for Hybrid-Cloud
-Environments: A Cross-Domain Integration Tool*.
-
-- Author: Ceasar Njuguna Ngunu (674429)
-- Programme: MSc Information Security, USIU-Africa
-- Supervisor: Dr. Edward Ombui
+[Architecture](#architecture) · [Policy scope](#policy-scope) ·
+[Setup and use](#setup-and-use) · [Research findings](#research-findings) ·
+[Reproducibility](#reproducibility) · [Repository map](#repository-map)
 
 ## Architecture
 
-![CDPI architecture](docs/architecture.png)
+The [current architecture diagram](docs/architecture.md) follows the
+implementation. Parsers produce IPv4 CPM rules with source references,
+actions, directions, address ranges, protocols, ports and ordering metadata.
+They materialise implicit denies. A NetworkX pass screens policy
+relationships for candidate obligations; it does not model physical network
+topology or routing reachability. Z3 then checks effective Cisco deny
+regions and rule shadowing under first-match semantics.
 
-Two domain parsers translate `cisco.cfg` (IOS extended ACLs) and
-`aws_export.json` (genuine `describe-security-groups` exports) into the
-seven-field Canonical Policy Model (CPM). Supported filtering syntax is
-translated exactly; unsupported predicates, unresolved remote references,
-orphaned entries and empty/remark-only ACLs are rejected. Non-empty ACLs
-and SGs receive materialised default-deny rules. The two-pass engine proposes conflict
-candidates on a NetworkX policy graph, then confirms each candidate with
-a Z3 query under the correct per-domain semantics: first-match-wins for
-ordered on-prem ACLs, most-permissive union for cloud Security Groups.
-Confirmed findings feed a MaxSMT synthesis stage (Z3 Optimize) that
-tightens only the over-permissive cloud side (or reorders within an ACL
-for shadow findings), re-verifies with the same engine as the resolution
-oracle, and emits the repaired policy as native Cisco CLI and an AWS
-revoke/authorise delta. Round-trip fidelity is enforced inside every
-emitter by re-parsing the artefact and requiring semantic identity with
-the repaired model.
+Confirmed B/D findings carry packet witnesses. Category C establishes an
+unreachable ACL rule. Verdicts retain undecided queries and comparison
+coverage. The historical reporting convention prefers B over D for the
+same cloud rule; secondary C findings remain visible. A missing finding is
+not proof of absence when verification is inconclusive.
 
-The symbolic universe is IPv4 TCP, UDP and generic ICMP; ANY ranges over
-those modelled protocols. Unknown local SG membership retains the named
-on-prem estate assumption. Only cloud permits with a same-direction ACL
-are compared. Verdicts expose `uncompared_cloud_permits` and partial scope;
-the development corpus's default egress permits are outside that scope.
-UNKNOWN is inconclusive, never proof of conflict absence or repair success.
-See [supported policy scope](docs/supported_policy_scope.md) for exact
-syntax, rejection rules, API interpretation and emission limitations.
+Synthesis edits a selected finding through a constrained cloud permission
+change or an ACL shadow repair. Security checks and production
+re-verification assess the candidate before native emission. Emitters
+reparse the resulting Cisco ACL or AWS artefact and check CPM round-trip
+fidelity. This checks the modelled configuration, not successful deployment
+or future SG membership changes. The [optional precise-repair component](docs/experimental_precise_repair.md)
+has a separate experimental contract.
 
-## Setup
+## Policy scope
 
-Requires Python 3.13.
+The model covers IPv4 TCP, UDP and generic ICMP. `ANY` ranges over those
+modelled protocols, not every IP protocol. Cisco support includes named
+extended ACLs, numerically ordered sequence entries, contiguous wildcards,
+`any`, `host`, and TCP/UDP destination `eq`, `range`, `lt` and `gt` predicates.
+Remarks and terminal logging annotations do not change filtering. Multiple
+`eq` ports, source-port predicates, `neq`, connection-state qualifiers,
+ICMP type/code restrictions, object groups, standard ACLs and IPv6 ACLs are
+rejected rather than silently approximated.
 
-```
-python -m venv .venv
-.venv\Scripts\Activate.ps1        # PowerShell
-source .venv/bin/activate         # POSIX
-pip install -r requirements.txt
-```
+AWS support includes IPv4 CIDRs, supplied IPv4 membership for referenced
+SGs, TCP/UDP, generic ICMP and all-traffic permissions. Unresolved remote
+SGs, prefix lists, IPv6 and unmodelled protocol or ICMP predicates are
+rejected. Unknown own-group membership retains a widened local identity;
+the boundary comparison is scoped to the named on-premise address estate.
+This is an explicit approximation, not a discovered cloud inventory.
 
-## Running everything
+Only cloud permits with a same-direction ACL are compared. Verdicts expose
+`uncompared_cloud_permits` and `comparison_scope`; all development pairs
+have a default egress permit outside their ingress comparison. Conclusive
+absence within the checked scope differs from fully compared absence and
+from global consistency. `UNKNOWN` remains inconclusive, including after
+repair. Unsupported or unrepresentable repairs return explicit failure.
+The [scope specification](docs/supported_policy_scope.md) defines the API,
+parser boundaries and emission limitations.
 
-Full working-tree CDPI suite (360 tests, including optional-module tests):
+## Setup and use
 
-```
-$env:PYTHONPATH="src"; python -m pytest tests/ -q     # PowerShell
-PYTHONPATH=src python -m pytest tests/ -q             # POSIX
-```
+Python 3.13 is the validated interpreter family. The primary experiment used
+Python 3.13.16 and Z3 4.16.0. The ordinary requirements specify the tool's
+dependencies; the [recorded environment](benchmarks/rq2/environment.json)
+and [frozen requirements](benchmarks/rq2/requirements-frozen.txt) identify
+the experimental versions. Installation may need platform-compatible wheels.
 
-Historical small-corpus evaluation (scores the engine against reconciled labels over
-the 90 development pairs and writes `results/rq1_pairs.csv`,
-`results/rq1_summary.csv`, `results/rq2_latency.csv` by default). Preserve
-committed outputs by supplying a fresh external directory:
-
-```
-python scripts/evaluate.py --out-dir /private/tmp/cdpi-new-evaluation
-```
-
-Its materialised-rule counts and scaled timing budget are historical,
-superseded for final RQ2. The final external benchmark compares two-pass
-verification with an unscreened SMT-only graph-screening ablation using
-the same production encoding and one fresh shared `EncodingContext` per
-verification. Primary timing includes reading, parsing and verification;
-verification-only timing is separate. Written rules are counted per domain.
-The objective is strictly below five seconds through 100 rules per domain,
-with conclusive, error-free results. The prepared 25/50/75/100-rule protocol
-requires separate authorisation before performance execution.
-
-Synthesis runners (one per conflict category; each writes its
-`results/synth_<cat>_spike.csv` and emits repaired artefacts under
-`results/emitted/<pair_id>/`):
-
-```
-python scripts/synth_spike_b.py --out-csv /private/tmp/cdpi-new-synthesis/synth_b.csv
-python scripts/synth_spike_c.py --out-csv /private/tmp/cdpi-new-synthesis/synth_c.csv
-python scripts/synth_spike_d.py --out-csv /private/tmp/cdpi-new-synthesis/synth_d.csv
+```sh
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python demo.py
+PYTHONPATH=src python -m pytest tests -q
 ```
 
-B/D output separates eligible findings, synthesis attempts, unsupported
-repairs and inconclusive original evaluations. Unsupported outcomes remain
-unsuccessful attempts. Legacy all-traffic/ICMP port narrowing can be
-unrepresentable and is reported explicitly. The optional precise-repair
-module is a separate supplementary path, excluded from the original RQ3.
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` and set
+`$env:PYTHONPATH="src"` before the pytest command. The demonstration uses
+four fixed development pairs and reports coverage and inconclusive queries.
+It writes no research results.
 
-RQ4 time-reduction harness:
+The Python API accepts a directory containing `cisco.cfg` and
+`aws_export.json`, the latter in `describe-security-groups` response shape:
 
-```
-python scripts/evaluate_o4.py time                 # tool-side timings
-python scripts/evaluate_o4.py report               # RQ4 reduction report
-python scripts/evaluate_o4.py check-manual-fixes   # judge hand-written fixes
-python scripts/evaluate_o4.py reference-card       # manual repair card
+```sh
+PYTHONPATH=src python -c 'from cdpi.engine import verify_pair; v = verify_pair("corpus/dev/pair_B12"); print(v.verification_status, v.comparison_scope, v.conflicts, v.undecided)'
 ```
 
-Corpus regeneration (deterministic from seed 6892; the committed corpus
-already contains the genuine cloud exports, so this is only needed to
-rebuild from scratch):
+Evaluation entry points include `scripts/evaluate.py`, the three
+`scripts/synth_spike_*.py` runners and `scripts/evaluate_o4.py`. Some defaults
+write historical result locations. Use their `--help` and the
+[reproducibility guide](docs/reproducibility.md) before a new evaluation.
+Offline parsing, verification, synthesis and tests need no AWS credentials.
+`scripts/realise_corpus.py` is a separate cloud-resource workflow that can
+create and remove live SGs; it is not part of setup or offline reproduction.
 
-```
-$env:PYTHONPATH="src"; python -m cdpi.corpus.generator   # 100 pairs
-$env:PYTHONPATH="src"; python -m cdpi.corpus.partition   # 90/10 split
-python scripts/realise_corpus.py --dry-run               # cloud halves
-```
+## Research findings
 
-Realisation without `--dry-run` requires AWS credentials for the
-`cdpi-sandbox` VPC (eu-north-1); it creates each Security Group, saves the
-export, and tears the group down again.
+These are accepted historical outcomes, not measurements rerun for this
+release. Pair scoring, individual findings and repair attempts have different
+denominators. The ten sealed held-out pairs are excluded from these results.
 
-Supervisor demo (verification engine over representative pairs):
+| Question | Accepted outcome | Evidence and qualification |
+|---|---|---|
+| RQ1: conflict detection | 90 development pairs, 67 positive and 23 negative; F1 = 1.000; 87 individual findings | [Pair results](results/rq1_pairs.csv), [summary](results/rq1_summary.csv). Dominant-category scoring against reconciled researcher classifications, with limited reference independence. |
+| RQ2: scalability | 96 workloads; 2,112 executions; all 960 timed two-pass runs successful and below five seconds; maximum wall time 2.636803 s; 1,056 matching architecture comparisons | [Primary benchmark](benchmarks/rq2/README.md), [raw timing values](benchmarks/rq2/results/RAW-TIMINGS.md). Two-pass had the lower workload median in 69 cases; SMT-only in 27. |
+| RQ3: repair | 77/77 selected targets eliminated; 35/77 patched configurations had no findings within the comparison scope | [B](results/synth_b_spike.csv), [C](results/synth_c_spike.csv), [D](results/synth_d_spike.csv). Target elimination is not complete pair consistency. |
+| RQ4: task duration | Ten manual cases; median manual duration about 113.2 s and automated execution about 0.17 s; median per-case reduction about 99.9% | [Manual times](results/manual_times.csv), [automated times](results/rq4_tool_times.csv), [report](results/rq4_report.csv). Six manual repairs resolved their target and seven diagnoses matched the reference. |
 
-```
-$env:PYTHONPATH="src"; python demo.py
-```
+RQ1 evaluates a reconciled standard informed by corpus intent. Early
+labelling records predate the corrected masking procedure, so blanket
+independence or blindness is not claimed. Finding-level precision is not
+established by the pair-level F1 score. B-over-D preference also affects the
+reported finding population.
 
-## Results at a glance
+RQ2 uses 25, 50, 75 and 100 written rules independently per domain, two
+densities, four scenarios and three seeds. The comparator removes graph
+screening but shares production symbolic encoding and effective-rule
+semantics. It is a common-encoding ablation, not an independent verifier.
+Inputs are synthetic IPv4/TCP ingress policies, measured serially on one
+Apple M5 host. The primary experiment does not establish performance at
+150 or 200 rules, across other hardware, or for arbitrary native policies.
 
-All results below are over the 90-pair development corpus; the 10-pair
-held-out set remains sealed until code freeze.
+RQ3 selected 33 B findings in B-stratum pairs, 22 C findings in C-stratum
+pairs and 22 D findings in D-stratum pairs. Ten secondary C findings on B
+pairs were outside that historical selection. Each attempt began from its
+original pair. All 22 C repairs exposed B disagreement while preserving the
+no-permit-growth security certificate. Exposing a disagreement does not by
+itself establish a newly introduced security exposure. The proposal's
+original 80% target combines syntactic validity, conflict elimination and
+absence of newly introduced conflicts; its interpretation remains pending
+supervisor discussion. A 77/77 target result does not unconditionally meet
+that three-condition threshold.
 
-| Question | Target | Result | Evidence |
-|---|---|---|---|
-| RQ1 conflict detection | F1 >= 0.90 | F1 = 1.000 (95% CI 0.973 to 1.000); precision and recall 1.000 over 90 pairs | `results/rq1_summary.csv`, `results/rq1_pairs.csv` |
-| Historical small-corpus timing | legacy scaled budget | 90 pairs of 14–25 materialised rules; cannot establish final RQ2's 100-written-rules/domain objective | `results/rq2_latency.csv` |
-| RQ3 target resolution | >= 80% resolved under the historical category-specific convention | 77/77 selected attempts resolved and emitted (B 33, C 22, D 22); ten secondary C findings excluded; 35/77 attempts leave no findings in the checked scope | `results/synth_b_spike.csv`, `results/synth_c_spike.csv`, `results/synth_d_spike.csv` |
-| RQ4 time reduction | >= 50% vs manual baseline | 99.9% median per-pair reduction (median manual 113.2 s vs tool 0.17 s); every sampled pair above target | `results/rq4_report.csv`, `results/rq4_tool_times.csv`, `results/manual_times.csv`, `manual_experiment/check_report.csv` |
+RQ4 is a single-practitioner comparison with different workflow boundaries:
+manual diagnosis and editing versus automated execution. The reduction
+includes all sampled durations, irrespective of manual correctness. It is
+not a controlled multi-practitioner productivity estimate.
 
-These are preserved historical measurements, not new timings for the
-current working tree. RQ1 uses dominant-category pair scoring, not
-finding-level precision. The historical F1 interval is a proportion-based
-approximation; precision/recall have exact Clopper–Pearson intervals.
-RQ3 repairs start independently from original inputs; all 22 C reorders
-reveal B disagreement while passing the no-permit-growth certificate.
-Target success does not establish complete pair or device consistency.
-RQ4 uses ten pairs and one operator, with 6/10 resolved manual fixes and
-7/10 matching diagnoses; time reduction is reported irrespective of manual
-correctness. New validation records belong in fresh external evidence.
+## Independent reviewer assessment
+
+The distinct [reviewer application](research_tools/independent_labelling/README.md)
+collected supplementary classifications on 20 anonymised development cases.
+Reviewer agreement was 11/20 and Cohen's kappa approximately 0.40. The nine
+disagreements were retained, without consensus adjudication into a replacement
+reference standard. Neither reviewer is deemed incorrect merely because
+adjudication was not performed.
+
+The recorded submission deadline is 25 October 2026 at 23:59 EAT, followed
+by a withdrawal cutoff of 28 October 2026 at 23:59 EAT. These findings remain
+administratively provisional until the recorded conditions have been
+satisfied. The repository contains instrument source and validation code,
+not private answers, consent records, access credentials or the case mapping.
+The [research-tools guide](docs/research_tools.md) distinguishes this study
+from the original researcher labelling procedure.
+
+## Reproducibility
+
+The original corpus has 100 configuration pairs, with 90 in development and
+ten sealed in the recorded held-out partition. This release does not open,
+evaluate or relabel that partition. Development inputs and historical CSVs
+remain unchanged. The earlier `results/rq2_latency.csv` is a historical
+small-corpus measurement and does not establish the final RQ2 objective.
+
+The exact 55-file core snapshot used for primary RQ2 is recoverable at
+[`b310a2548d90157210fafd2f79aaefcf51c18910`](https://github.com/ceasarnjuguna/cdpi/commit/b310a2548d90157210fafd2f79aaefcf51c18910).
+Later packaging, documentation and optional-module changes are separate.
+[Provenance](benchmarks/rq2/PROVENANCE.json) records the original source
+fingerprint `9dce3f333a3158f92ed98a74ec18fbbb8221a70e0af8f9987f51d7f56fb258fb`
+and the protected archive inventory hash. The complete local archive is
+preserved separately as `rq2-primary-20261024T182804Z-6332cff0` under the
+research evidence store; redundant snapshots and process logs are not copied
+wholesale into Git.
+
+Committed assets support development verification and category-specific
+repair reproduction, benchmark workload byte validation, and regeneration
+of the accepted RQ2 summaries from all raw primary records. Execution gates
+remain disabled. Private reviewer agreement can be checked only by an
+authorised researcher with the protected submissions and mapping. The
+[reproducibility guide](docs/reproducibility.md) defines these boundaries.
 
 ## Repository map
 
-- `src/cdpi/` - the tool itself: canonical model (`cpm.py`), domain
-  parsers (`parsers/`), two-pass verification engine (`engine/`),
-  synthesis passes and reverse emitters (`synth/`), corpus generator and
-  partition (`corpus/`), evaluation harnesses and statistics (`eval/`).
-- `corpus/` - the 100-pair configuration corpus: `dev/` (90 labelled
-  pairs), `heldout/` (10 pairs, sealed until code freeze),
-  `partition.json` (the recorded split).
-- `scripts/` - single-command runners: evaluation, the three synthesis
-  spikes, corpus realisation against the AWS sandbox, the two-step
-  labelling tool, and the manual-baseline experiment tool.
-- `tests/` - the working-tree pytest suite (360 tests), including the repository
-  seal and blindness tests.
-- `spike/` - de-risking experiments and the synthesis formulation note.
-- `results/` - committed evaluation outputs (CSV) for RQ1 to RQ4.
-- `manual_experiment/` - per-pair records of the RQ4 manual-baseline
-  experiment and its check report.
-- `docs/` - the architecture diagram and the generated manual repair
-  reference card.
-- `demo.py` - live walkthrough of the verification engine.
-- `requirements.txt` - dependencies; z3-solver 4.16.0 is pinned, while
-  the remaining packages have unpinned requirements. Evaluation evidence
-  records the installed versions.
+```text
+src/cdpi/                  CPM, parsers, engine, synthesis, corpus and evaluation
+  synth/precise.py         Separate optional experimental repair component
+tests/                     CDPI regression tests, including optional-module tests
+corpus/                    Recorded development/held-out split and configuration pairs
+scripts/                   Evaluation, researcher labelling, manual and cloud workflows
+research_tools/
+  independent_labelling/   Reviewer app, server, instrument and researcher utilities
+benchmarks/rq2/            Versioned ablation, primary workloads, raw and aggregate data
+results/                   Original committed RQ1–RQ4 records, retained unchanged
+manual_experiment/          Original single-practitioner RQ4 records
+spike/                     Historical formulation and exploratory development notes
+docs/                      Current architecture, scope, research tools and reproduction
+demo.py                    Read-only demonstration on four development pairs
+requirements.txt           Python dependency specification
+```
 
-## Research integrity
-
-- **Sealed held-out set.** The 10-pair held-out partition has never been
-  read, evaluated, or tuned against. A repository test enforces the seal:
-  no module outside corpus management may reference the held-out
-  directory, and every evaluation entry point refuses to process it.
-- **Blind ground truth.** Labels come from a two-step process: a blind
-  pass over the development pairs in seeded random order, then reconciliation against the intent
-  record. Blind agreement was 93.3%, and every disagreement carries a
-  written resolution note.
-  The independent audit identified early records predating the masking
-  correction, so blanket blindness is not claimed for every original pass.
-- **Genuine cloud data, no secrets.** Every AWS half is a genuine
-  `describe-security-groups` export from the sandbox VPC. The only
-  changes to the exports are dropping the HTTP response envelope and
-  masking the AWS account ID to `000000000000`; no policy-bearing field
-  is altered, and no credentials are stored in the repository.
-- **Determinism.** Corpus generation, the 90/10 partition, labelling
-  order, and the RQ4 sample are all seeded (seed 6892). Latency figures
-  are five-run medians via `time.perf_counter`, with graph and SMT passes
-  reported separately.
-- **RQ4 blindness.** The manual-baseline experiment presented pairs
-  masked and shuffled; the single pair previously seen unmasked during a
-  harness smoke test is stamped non-blind in the records and reported
-  separately.
+Release validation passed 360 CDPI tests, including 39 optional-component
+tests; the accepted core-only revision passed 321. Benchmark validation
+passed 117 tests, comprising the accepted 114 and three curation checks.
+The reviewer application passed 161 tests and its production build;
+researcher utilities passed 53 tests with one skipped. These functional
+checks do not constitute a new performance replication.

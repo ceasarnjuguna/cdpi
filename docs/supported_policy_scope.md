@@ -36,8 +36,9 @@ not preserve future dynamic membership changes.
 `PairVerdict.conflict_present` is True for a confirmed finding, False for
 conclusive absence, and None if no conflict is confirmed but queries remain
 undecided. `verification_status` explicitly distinguishes `conflict`,
-`conflict_free` and `inconclusive`. Use `verified_conflict_free` for complete
-absence; a partial result can have both confirmed findings and UNKNOWN.
+`conflict_free` and `inconclusive`. `verified_conflict_free` establishes
+conclusive absence within the checked scope; a result can have both
+confirmed findings and UNKNOWN.
 These guarantees remain within the graph/SMT scope and estate assumptions.
 Only cloud permits with a same-direction on-prem policy are compared.
 `uncompared_cloud_permits` counts the others and `comparison_scope` is
@@ -69,9 +70,11 @@ component and its comprehensive contract are separate from the original
 77-attempt RQ3 evaluation.
 
 The in-repository scaled timing harness is historical and superseded for
-final RQ2. Final comparison uses a separately versioned external benchmark,
-written rules counted independently per domain, equivalent shared encoding
-contexts and end-to-end timing. The approved threshold is strictly below
-five seconds through 100 written rules per domain; the old scaled budget
-cannot establish that objective. New performance execution requires a
-separate authorised campaign.
+final RQ2. The accepted comparison used an externally frozen benchmark,
+now curated under [benchmarks/rq2](../benchmarks/rq2/README.md). Written
+rules are counted independently per domain, with equivalent shared encoding
+contexts and native-read/parse/verification timing. The approved threshold
+is strictly below five seconds through 100 written rules per domain; the
+old scaled budget cannot establish that objective. The accepted primary
+study covers 25, 50, 75 and 100 rules, not exploratory 150/200-rule cases.
+New performance execution requires a separately authorised campaign.
