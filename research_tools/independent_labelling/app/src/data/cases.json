@@ -1,0 +1,5567 @@
+{
+  "dataset_version": "dev20-2026-10-19",
+  "dataset_sha256": "2cbe44b81c8ca0079dfae1be314988e03f0dc3f7aa27135fa2629e00f1d2474e",
+  "case_count": 20,
+  "cases": [
+    {
+      "case_id": "CASE-001",
+      "context": {
+        "protected_cidr": "172.16.131.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit tcp 10.5.42.0 0.0.0.255 172.16.131.0 0.0.0.255 range 1 1024",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.2.51.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 443",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit udp 10.2.51.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 53",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.2.51.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 25",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit tcp 10.2.51.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 3306",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.2.51.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 8443",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " permit tcp 10.2.51.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 993",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": " permit tcp 10.2.51.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 22",
+            "rule": "R8"
+          },
+          {
+            "n": 12,
+            "text": " permit udp 10.2.51.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 161",
+            "rule": "R9"
+          },
+          {
+            "n": 13,
+            "text": " deny tcp 10.5.42.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 22",
+            "rule": "R10"
+          },
+          {
+            "n": 14,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 16,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 17,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 18,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 10
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.131.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 161,
+                  "ToPort": 161,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.51.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 22,
+                  "ToPort": 22,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.51.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 993,
+                  "ToPort": 993,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.51.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 25,
+                  "ToPort": 25,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.51.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 8443,
+                  "ToPort": 8443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.51.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 53,
+                  "ToPort": 53,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.51.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3306,
+                  "ToPort": 3306,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.51.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 443,
+                  "ToPort": 443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.51.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 1,
+                  "ToPort": 1024,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.5.42.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "udp",
+            "from_port": 161,
+            "to_port": 161,
+            "source": "10.2.51.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "source": "10.2.51.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 993,
+            "to_port": 993,
+            "source": "10.2.51.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 25,
+            "to_port": 25,
+            "source": "10.2.51.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 8443,
+            "to_port": 8443,
+            "source": "10.2.51.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "udp",
+            "from_port": 53,
+            "to_port": 53,
+            "source": "10.2.51.0/24"
+          },
+          {
+            "ref": "S7",
+            "protocol": "tcp",
+            "from_port": 3306,
+            "to_port": 3306,
+            "source": "10.2.51.0/24"
+          },
+          {
+            "ref": "S8",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "source": "10.2.51.0/24"
+          },
+          {
+            "ref": "S9",
+            "protocol": "tcp",
+            "from_port": 1,
+            "to_port": 1024,
+            "source": "10.5.42.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-002",
+      "context": {
+        "protected_cidr": "172.16.30.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit tcp 10.1.122.0 0.0.0.255 172.16.30.0 0.0.0.255 eq 5432",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.1.122.0 0.0.0.255 172.16.30.0 0.0.0.255 eq 22",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.1.122.0 0.0.0.255 172.16.30.0 0.0.0.255 eq 3389",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.1.122.0 0.0.0.255 172.16.30.0 0.0.0.255 eq 993",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit tcp 10.1.122.0 0.0.0.255 172.16.30.0 0.0.0.255 eq 443",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.1.122.0 0.0.0.255 172.16.30.0 0.0.0.255 eq 636",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " permit tcp 10.1.122.0 0.0.0.255 172.16.30.0 0.0.0.255 eq 3306",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": " deny tcp any 172.16.30.0 0.0.0.255 eq 23",
+            "rule": "R8"
+          },
+          {
+            "n": 12,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 16,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 8
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.30.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 5432,
+                  "ToPort": 5432,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.122.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 993,
+                  "ToPort": 993,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.122.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 22,
+                  "ToPort": 22,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.122.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 636,
+                  "ToPort": 636,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.122.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3306,
+                  "ToPort": 3306,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.122.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 443,
+                  "ToPort": 443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.122.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3389,
+                  "ToPort": 3389,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.122.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "tcp",
+            "from_port": 5432,
+            "to_port": 5432,
+            "source": "10.1.122.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 993,
+            "to_port": 993,
+            "source": "10.1.122.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "source": "10.1.122.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 636,
+            "to_port": 636,
+            "source": "10.1.122.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 3306,
+            "to_port": 3306,
+            "source": "10.1.122.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "source": "10.1.122.0/24"
+          },
+          {
+            "ref": "S7",
+            "protocol": "tcp",
+            "from_port": 3389,
+            "to_port": 3389,
+            "source": "10.1.122.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-003",
+      "context": {
+        "protected_cidr": "172.16.215.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit tcp 10.3.45.0 0.0.0.255 172.16.215.0 0.0.0.255 range 1 1024",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit udp 10.2.14.0 0.0.0.255 172.16.215.0 0.0.0.255 eq 53",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.2.14.0 0.0.0.255 172.16.215.0 0.0.0.255 eq 80",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.2.14.0 0.0.0.255 172.16.215.0 0.0.0.255 eq 3306",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit udp 10.2.14.0 0.0.0.255 172.16.215.0 0.0.0.255 eq 161",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.2.14.0 0.0.0.255 172.16.215.0 0.0.0.255 eq 636",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " deny tcp 10.3.45.0 0.0.0.255 172.16.215.0 0.0.0.255 eq 23",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 12,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 7
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.215.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 161,
+                  "ToPort": 161,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.14.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.14.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 636,
+                  "ToPort": 636,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.14.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 53,
+                  "ToPort": 53,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.14.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3306,
+                  "ToPort": 3306,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.14.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 1,
+                  "ToPort": 1024,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.3.45.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "udp",
+            "from_port": 161,
+            "to_port": 161,
+            "source": "10.2.14.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.2.14.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 636,
+            "to_port": 636,
+            "source": "10.2.14.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "udp",
+            "from_port": 53,
+            "to_port": 53,
+            "source": "10.2.14.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 3306,
+            "to_port": 3306,
+            "source": "10.2.14.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 1,
+            "to_port": 1024,
+            "source": "10.3.45.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-004",
+      "context": {
+        "protected_cidr": "172.16.225.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " deny tcp any 172.16.225.0 0.0.0.255 eq 22",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit udp 10.1.212.0 0.0.0.255 172.16.225.0 0.0.0.255 eq 53",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.1.212.0 0.0.0.255 172.16.225.0 0.0.0.255 eq 25",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.1.212.0 0.0.0.255 172.16.225.0 0.0.0.255 eq 443",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit udp 10.1.212.0 0.0.0.255 172.16.225.0 0.0.0.255 eq 161",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.1.212.0 0.0.0.255 172.16.225.0 0.0.0.255 eq 80",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " permit tcp 10.1.212.0 0.0.0.255 172.16.225.0 0.0.0.255 eq 3389",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": " permit tcp 10.1.212.0 0.0.0.255 172.16.225.0 0.0.0.255 eq 636",
+            "rule": "R8"
+          },
+          {
+            "n": 12,
+            "text": " permit udp 10.1.212.0 0.0.0.255 172.16.225.0 0.0.0.255 eq 123",
+            "rule": "R9"
+          },
+          {
+            "n": 13,
+            "text": " permit tcp 10.1.212.0 0.0.0.255 172.16.225.0 0.0.0.255 eq 8443",
+            "rule": "R10"
+          },
+          {
+            "n": 14,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 16,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 17,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 18,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 10
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.225.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.212.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 161,
+                  "ToPort": 161,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.212.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 22,
+                  "ToPort": 22,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 25,
+                  "ToPort": 25,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.212.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 8443,
+                  "ToPort": 8443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.212.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 636,
+                  "ToPort": 636,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.212.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 53,
+                  "ToPort": 53,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.212.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 123,
+                  "ToPort": 123,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.212.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3389,
+                  "ToPort": 3389,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.212.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 443,
+                  "ToPort": 443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.212.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.1.212.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "udp",
+            "from_port": 161,
+            "to_port": 161,
+            "source": "10.1.212.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "source": "0.0.0.0/0"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 25,
+            "to_port": 25,
+            "source": "10.1.212.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 8443,
+            "to_port": 8443,
+            "source": "10.1.212.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 636,
+            "to_port": 636,
+            "source": "10.1.212.0/24"
+          },
+          {
+            "ref": "S7",
+            "protocol": "udp",
+            "from_port": 53,
+            "to_port": 53,
+            "source": "10.1.212.0/24"
+          },
+          {
+            "ref": "S8",
+            "protocol": "udp",
+            "from_port": 123,
+            "to_port": 123,
+            "source": "10.1.212.0/24"
+          },
+          {
+            "ref": "S9",
+            "protocol": "tcp",
+            "from_port": 3389,
+            "to_port": 3389,
+            "source": "10.1.212.0/24"
+          },
+          {
+            "ref": "S10",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "source": "10.1.212.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-005",
+      "context": {
+        "protected_cidr": "172.16.43.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit udp 10.0.108.0 0.0.0.255 172.16.43.0 0.0.0.255 eq 123",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.0.108.0 0.0.0.255 172.16.43.0 0.0.0.255 eq 443",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit udp 10.0.108.0 0.0.0.255 172.16.43.0 0.0.0.255 eq 53",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.0.108.0 0.0.0.255 172.16.43.0 0.0.0.255 eq 5432",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit tcp 10.0.108.0 0.0.0.255 172.16.43.0 0.0.0.255 eq 3306",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " deny tcp any 172.16.43.0 0.0.0.255 eq 22",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " deny tcp any 172.16.43.0 0.0.0.255 eq 3389",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 12,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 7
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.43.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 5432,
+                  "ToPort": 5432,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.108.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 53,
+                  "ToPort": 53,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.108.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3306,
+                  "ToPort": 3306,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.108.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 443,
+                  "ToPort": 443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.108.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 123,
+                  "ToPort": 123,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.108.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "tcp",
+            "from_port": 5432,
+            "to_port": 5432,
+            "source": "10.0.108.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "udp",
+            "from_port": 53,
+            "to_port": 53,
+            "source": "10.0.108.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 3306,
+            "to_port": 3306,
+            "source": "10.0.108.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "source": "10.0.108.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "udp",
+            "from_port": 123,
+            "to_port": 123,
+            "source": "10.0.108.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-006",
+      "context": {
+        "protected_cidr": "172.16.132.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit tcp 10.4.182.0 0.0.0.255 172.16.132.0 0.0.0.255 range 1 1024",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.2.189.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 443",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.2.189.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 80",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit udp 10.2.189.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 53",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit udp 10.2.189.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 123",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.2.189.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 636",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " permit tcp 10.2.189.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 8443",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": " permit tcp 10.2.189.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 25",
+            "rule": "R8"
+          },
+          {
+            "n": 12,
+            "text": " permit tcp 10.2.189.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 5432",
+            "rule": "R9"
+          },
+          {
+            "n": 13,
+            "text": " permit tcp 10.2.189.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 3389",
+            "rule": "R10"
+          },
+          {
+            "n": 14,
+            "text": " deny tcp 10.4.182.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 389",
+            "rule": "R11"
+          },
+          {
+            "n": 15,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 16,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 17,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 18,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 19,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 11
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.132.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.189.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 5432,
+                  "ToPort": 5432,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.189.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 25,
+                  "ToPort": 25,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.189.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 8443,
+                  "ToPort": 8443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.189.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 636,
+                  "ToPort": 636,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.189.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 53,
+                  "ToPort": 53,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.189.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3389,
+                  "ToPort": 3389,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.189.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 123,
+                  "ToPort": 123,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.189.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 443,
+                  "ToPort": 443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.189.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 1,
+                  "ToPort": 1024,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.4.182.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.2.189.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 5432,
+            "to_port": 5432,
+            "source": "10.2.189.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 25,
+            "to_port": 25,
+            "source": "10.2.189.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 8443,
+            "to_port": 8443,
+            "source": "10.2.189.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 636,
+            "to_port": 636,
+            "source": "10.2.189.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "udp",
+            "from_port": 53,
+            "to_port": 53,
+            "source": "10.2.189.0/24"
+          },
+          {
+            "ref": "S7",
+            "protocol": "tcp",
+            "from_port": 3389,
+            "to_port": 3389,
+            "source": "10.2.189.0/24"
+          },
+          {
+            "ref": "S8",
+            "protocol": "udp",
+            "from_port": 123,
+            "to_port": 123,
+            "source": "10.2.189.0/24"
+          },
+          {
+            "ref": "S9",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "source": "10.2.189.0/24"
+          },
+          {
+            "ref": "S10",
+            "protocol": "tcp",
+            "from_port": 1,
+            "to_port": 1024,
+            "source": "10.4.182.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-007",
+      "context": {
+        "protected_cidr": "172.16.176.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit tcp 10.0.254.0 0.0.0.255 172.16.176.0 0.0.0.255 eq 443",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.0.254.0 0.0.0.255 172.16.176.0 0.0.0.255 eq 993",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.0.254.0 0.0.0.255 172.16.176.0 0.0.0.255 eq 3389",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit udp 10.0.254.0 0.0.0.255 172.16.176.0 0.0.0.255 eq 123",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit tcp 10.0.254.0 0.0.0.127 172.16.176.0 0.0.0.255 eq 25",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.0.254.0 0.0.0.255 172.16.176.0 0.0.0.255 eq 3306",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " permit udp 10.0.254.0 0.0.0.255 172.16.176.0 0.0.0.255 eq 53",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": " permit tcp 10.0.254.0 0.0.0.255 172.16.176.0 0.0.0.255 eq 636",
+            "rule": "R8"
+          },
+          {
+            "n": 12,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 16,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 8
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.176.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 993,
+                  "ToPort": 993,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.254.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 25,
+                  "ToPort": 25,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.254.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 636,
+                  "ToPort": 636,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.254.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 53,
+                  "ToPort": 53,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.254.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3306,
+                  "ToPort": 3306,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.254.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 123,
+                  "ToPort": 123,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.254.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3389,
+                  "ToPort": 3389,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.254.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 443,
+                  "ToPort": 443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.254.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "tcp",
+            "from_port": 993,
+            "to_port": 993,
+            "source": "10.0.254.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 25,
+            "to_port": 25,
+            "source": "10.0.254.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 636,
+            "to_port": 636,
+            "source": "10.0.254.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "udp",
+            "from_port": 53,
+            "to_port": 53,
+            "source": "10.0.254.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 3306,
+            "to_port": 3306,
+            "source": "10.0.254.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "udp",
+            "from_port": 123,
+            "to_port": 123,
+            "source": "10.0.254.0/24"
+          },
+          {
+            "ref": "S7",
+            "protocol": "tcp",
+            "from_port": 3389,
+            "to_port": 3389,
+            "source": "10.0.254.0/24"
+          },
+          {
+            "ref": "S8",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "source": "10.0.254.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-008",
+      "context": {
+        "protected_cidr": "172.16.253.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit tcp 10.5.187.0 0.0.0.255 172.16.253.0 0.0.0.255 range 1 1024",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.1.90.0 0.0.0.255 172.16.253.0 0.0.0.255 eq 80",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit udp 10.1.90.0 0.0.0.255 172.16.253.0 0.0.0.255 eq 123",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.1.90.0 0.0.0.255 172.16.253.0 0.0.0.255 eq 3306",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit udp 10.1.90.0 0.0.0.255 172.16.253.0 0.0.0.255 eq 53",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.1.90.0 0.0.0.255 172.16.253.0 0.0.0.255 eq 993",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " deny tcp 10.5.187.0 0.0.0.255 172.16.253.0 0.0.0.255 eq 143",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 12,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 7
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.253.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.90.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 993,
+                  "ToPort": 993,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.90.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 53,
+                  "ToPort": 53,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.90.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3306,
+                  "ToPort": 3306,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.90.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 123,
+                  "ToPort": 123,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.90.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 1,
+                  "ToPort": 1024,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.5.187.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.1.90.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 993,
+            "to_port": 993,
+            "source": "10.1.90.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "udp",
+            "from_port": 53,
+            "to_port": 53,
+            "source": "10.1.90.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 3306,
+            "to_port": 3306,
+            "source": "10.1.90.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "udp",
+            "from_port": 123,
+            "to_port": 123,
+            "source": "10.1.90.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 1,
+            "to_port": 1024,
+            "source": "10.5.187.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-009",
+      "context": {
+        "protected_cidr": "172.16.211.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit tcp 10.2.203.0 0.0.0.127 172.16.211.0 0.0.0.255 eq 22",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit udp 10.2.203.0 0.0.0.255 172.16.211.0 0.0.0.255 eq 161",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit udp 10.2.203.0 0.0.0.255 172.16.211.0 0.0.0.255 eq 123",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.2.203.0 0.0.0.255 172.16.211.0 0.0.0.255 eq 80",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit tcp 10.2.203.0 0.0.0.255 172.16.211.0 0.0.0.255 eq 3389",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.2.203.0 0.0.0.255 172.16.211.0 0.0.0.255 eq 443",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " permit tcp 10.2.203.0 0.0.0.255 172.16.211.0 0.0.0.255 eq 3306",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 12,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 7
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.211.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.203.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 161,
+                  "ToPort": 161,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.203.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 22,
+                  "ToPort": 22,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.203.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3306,
+                  "ToPort": 3306,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.203.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 443,
+                  "ToPort": 443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.203.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3389,
+                  "ToPort": 3389,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.203.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 123,
+                  "ToPort": 123,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.203.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.2.203.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "udp",
+            "from_port": 161,
+            "to_port": 161,
+            "source": "10.2.203.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "source": "10.2.203.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 3306,
+            "to_port": 3306,
+            "source": "10.2.203.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "source": "10.2.203.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 3389,
+            "to_port": 3389,
+            "source": "10.2.203.0/24"
+          },
+          {
+            "ref": "S7",
+            "protocol": "udp",
+            "from_port": 123,
+            "to_port": 123,
+            "source": "10.2.203.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-010",
+      "context": {
+        "protected_cidr": "172.16.239.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit tcp 10.0.20.0 0.0.0.255 172.16.239.0 0.0.0.255 eq 80",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.0.20.0 0.0.0.255 172.16.239.0 0.0.0.255 eq 3306",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.0.20.0 0.0.0.255 172.16.239.0 0.0.0.255 eq 993",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.0.20.0 0.0.0.255 172.16.239.0 0.0.0.255 eq 5432",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit udp 10.0.20.0 0.0.0.255 172.16.239.0 0.0.0.255 eq 161",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " deny tcp any 172.16.239.0 0.0.0.255 eq 3389",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " deny tcp any 172.16.239.0 0.0.0.255 eq 23",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 12,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 7
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.239.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 161,
+                  "ToPort": 161,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.20.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.20.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 5432,
+                  "ToPort": 5432,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.20.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 993,
+                  "ToPort": 993,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.20.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3306,
+                  "ToPort": 3306,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.20.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "udp",
+            "from_port": 161,
+            "to_port": 161,
+            "source": "10.0.20.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.0.20.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 5432,
+            "to_port": 5432,
+            "source": "10.0.20.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 993,
+            "to_port": 993,
+            "source": "10.0.20.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 3306,
+            "to_port": 3306,
+            "source": "10.0.20.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-011",
+      "context": {
+        "protected_cidr": "172.16.146.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " deny tcp any 172.16.146.0 0.0.0.255 eq 5432",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.1.98.0 0.0.0.255 172.16.146.0 0.0.0.255 eq 80",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.1.98.0 0.0.0.255 172.16.146.0 0.0.0.255 eq 8443",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.1.98.0 0.0.0.255 172.16.146.0 0.0.0.255 eq 636",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit tcp 10.1.98.0 0.0.0.255 172.16.146.0 0.0.0.255 eq 443",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.1.98.0 0.0.0.255 172.16.146.0 0.0.0.255 eq 3389",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 11,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 12,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 6
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.146.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.98.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 5432,
+                  "ToPort": 5432,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 8443,
+                  "ToPort": 8443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.98.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 636,
+                  "ToPort": 636,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.98.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3389,
+                  "ToPort": 3389,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.98.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 443,
+                  "ToPort": 443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.98.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.1.98.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 5432,
+            "to_port": 5432,
+            "source": "0.0.0.0/0"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 8443,
+            "to_port": 8443,
+            "source": "10.1.98.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 636,
+            "to_port": 636,
+            "source": "10.1.98.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 3389,
+            "to_port": 3389,
+            "source": "10.1.98.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "source": "10.1.98.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-012",
+      "context": {
+        "protected_cidr": "172.16.6.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " deny tcp any 172.16.6.0 0.0.0.255 eq 3389",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.0.6.0 0.0.0.255 172.16.6.0 0.0.0.255 eq 636",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.0.6.0 0.0.0.255 172.16.6.0 0.0.0.255 eq 993",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit udp 10.0.6.0 0.0.0.255 172.16.6.0 0.0.0.255 eq 53",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit udp 10.0.6.0 0.0.0.255 172.16.6.0 0.0.0.255 eq 161",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.0.6.0 0.0.0.255 172.16.6.0 0.0.0.255 eq 80",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " permit tcp 10.0.6.0 0.0.0.255 172.16.6.0 0.0.0.255 eq 3389",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 12,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 7
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.6.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.6.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 161,
+                  "ToPort": 161,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.6.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 993,
+                  "ToPort": 993,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.6.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 636,
+                  "ToPort": 636,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.6.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 53,
+                  "ToPort": 53,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.6.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3389,
+                  "ToPort": 3389,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.6.0/24"
+                    },
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.0.6.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "udp",
+            "from_port": 161,
+            "to_port": 161,
+            "source": "10.0.6.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 993,
+            "to_port": 993,
+            "source": "10.0.6.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 636,
+            "to_port": 636,
+            "source": "10.0.6.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "udp",
+            "from_port": 53,
+            "to_port": 53,
+            "source": "10.0.6.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 3389,
+            "to_port": 3389,
+            "source": "10.0.6.0/24"
+          },
+          {
+            "ref": "S7",
+            "protocol": "tcp",
+            "from_port": 3389,
+            "to_port": 3389,
+            "source": "0.0.0.0/0"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-013",
+      "context": {
+        "protected_cidr": "172.16.78.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit tcp 10.2.22.0 0.0.0.255 172.16.78.0 0.0.0.255 eq 22",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.2.22.0 0.0.0.255 172.16.78.0 0.0.0.255 eq 5432",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit udp 10.2.22.0 0.0.0.255 172.16.78.0 0.0.0.255 eq 161",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.2.22.0 0.0.0.255 172.16.78.0 0.0.0.255 eq 80",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit tcp 10.2.22.0 0.0.0.255 172.16.78.0 0.0.0.255 eq 3306",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 10,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 11,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 12,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 5
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.78.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.22.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 161,
+                  "ToPort": 161,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.22.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 5432,
+                  "ToPort": 5432,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.22.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 22,
+                  "ToPort": 22,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.22.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 636,
+                  "ToPort": 636,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.22.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3306,
+                  "ToPort": 3306,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.22.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.2.22.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "udp",
+            "from_port": 161,
+            "to_port": 161,
+            "source": "10.2.22.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 5432,
+            "to_port": 5432,
+            "source": "10.2.22.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "source": "10.2.22.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 636,
+            "to_port": 636,
+            "source": "10.2.22.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 3306,
+            "to_port": 3306,
+            "source": "10.2.22.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-014",
+      "context": {
+        "protected_cidr": "172.16.148.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit udp 10.0.93.0 0.0.0.255 172.16.148.0 0.0.0.255 eq 53",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.0.93.0 0.0.0.255 172.16.148.0 0.0.0.255 eq 8443",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.0.93.0 0.0.0.255 172.16.148.0 0.0.0.255 eq 80",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.0.93.0 0.0.0.255 172.16.148.0 0.0.0.255 eq 443",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit tcp 10.0.93.0 0.0.0.255 172.16.148.0 0.0.0.255 eq 5432",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " deny tcp any 172.16.148.0 0.0.0.255 eq 3389",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 11,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 12,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 6
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.148.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.93.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 5432,
+                  "ToPort": 5432,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.93.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 8443,
+                  "ToPort": 8443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.93.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 53,
+                  "ToPort": 53,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.93.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 443,
+                  "ToPort": 443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.93.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.0.93.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 5432,
+            "to_port": 5432,
+            "source": "10.0.93.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 8443,
+            "to_port": 8443,
+            "source": "10.0.93.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "udp",
+            "from_port": 53,
+            "to_port": 53,
+            "source": "10.0.93.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "source": "10.0.93.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-015",
+      "context": {
+        "protected_cidr": "172.16.179.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit udp 10.0.55.0 0.0.0.255 172.16.179.0 0.0.0.255 eq 161",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.0.55.0 0.0.0.255 172.16.179.0 0.0.0.255 eq 3389",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.0.55.0 0.0.0.255 172.16.179.0 0.0.0.255 eq 8443",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.0.55.0 0.0.0.255 172.16.179.0 0.0.0.255 eq 993",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit tcp 10.0.55.0 0.0.0.255 172.16.179.0 0.0.0.255 eq 5432",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.0.55.0 0.0.0.255 172.16.179.0 0.0.0.255 eq 443",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " permit udp 10.0.55.0 0.0.0.255 172.16.179.0 0.0.0.255 eq 53",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": " permit tcp 10.0.55.0 0.0.0.255 172.16.179.0 0.0.0.255 eq 22",
+            "rule": "R8"
+          },
+          {
+            "n": 12,
+            "text": " permit tcp 10.0.55.0 0.0.0.255 172.16.179.0 0.0.0.255 eq 25",
+            "rule": "R9"
+          },
+          {
+            "n": 13,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 16,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 17,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 9
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.179.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 161,
+                  "ToPort": 161,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.55.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 5432,
+                  "ToPort": 5432,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.55.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 22,
+                  "ToPort": 22,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.55.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 993,
+                  "ToPort": 993,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.55.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 25,
+                  "ToPort": 25,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.55.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 8443,
+                  "ToPort": 8443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.55.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 53,
+                  "ToPort": 53,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.55.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 123,
+                  "ToPort": 123,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.55.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 443,
+                  "ToPort": 443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.55.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3389,
+                  "ToPort": 3389,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.0.55.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "udp",
+            "from_port": 161,
+            "to_port": 161,
+            "source": "10.0.55.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 5432,
+            "to_port": 5432,
+            "source": "10.0.55.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "source": "10.0.55.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 993,
+            "to_port": 993,
+            "source": "10.0.55.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 25,
+            "to_port": 25,
+            "source": "10.0.55.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 8443,
+            "to_port": 8443,
+            "source": "10.0.55.0/24"
+          },
+          {
+            "ref": "S7",
+            "protocol": "udp",
+            "from_port": 53,
+            "to_port": 53,
+            "source": "10.0.55.0/24"
+          },
+          {
+            "ref": "S8",
+            "protocol": "udp",
+            "from_port": 123,
+            "to_port": 123,
+            "source": "10.0.55.0/24"
+          },
+          {
+            "ref": "S9",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "source": "10.0.55.0/24"
+          },
+          {
+            "ref": "S10",
+            "protocol": "tcp",
+            "from_port": 3389,
+            "to_port": 3389,
+            "source": "10.0.55.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-016",
+      "context": {
+        "protected_cidr": "172.16.87.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " deny tcp any 172.16.87.0 0.0.0.255 eq 22",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.1.228.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 22",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.1.228.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 5432",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.1.228.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 993",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit tcp 10.1.228.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 3306",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.1.228.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 443",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " permit udp 10.1.228.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 123",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": " permit tcp 10.1.228.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 636",
+            "rule": "R8"
+          },
+          {
+            "n": 12,
+            "text": " permit tcp 10.1.228.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 80",
+            "rule": "R9"
+          },
+          {
+            "n": 13,
+            "text": " permit udp 10.1.228.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 161",
+            "rule": "R10"
+          },
+          {
+            "n": 14,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 16,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 17,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 18,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 10
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.87.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 161,
+                  "ToPort": 161,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.228.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.228.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 5432,
+                  "ToPort": 5432,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.228.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 993,
+                  "ToPort": 993,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.228.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 22,
+                  "ToPort": 22,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.228.0/24"
+                    },
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 636,
+                  "ToPort": 636,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.228.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3306,
+                  "ToPort": 3306,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.228.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 123,
+                  "ToPort": 123,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.228.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 443,
+                  "ToPort": 443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.228.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "udp",
+            "from_port": 161,
+            "to_port": 161,
+            "source": "10.1.228.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.1.228.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 5432,
+            "to_port": 5432,
+            "source": "10.1.228.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 993,
+            "to_port": 993,
+            "source": "10.1.228.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "source": "10.1.228.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "source": "0.0.0.0/0"
+          },
+          {
+            "ref": "S7",
+            "protocol": "tcp",
+            "from_port": 636,
+            "to_port": 636,
+            "source": "10.1.228.0/24"
+          },
+          {
+            "ref": "S8",
+            "protocol": "tcp",
+            "from_port": 3306,
+            "to_port": 3306,
+            "source": "10.1.228.0/24"
+          },
+          {
+            "ref": "S9",
+            "protocol": "udp",
+            "from_port": 123,
+            "to_port": 123,
+            "source": "10.1.228.0/24"
+          },
+          {
+            "ref": "S10",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "source": "10.1.228.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-017",
+      "context": {
+        "protected_cidr": "172.16.155.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " deny tcp any 172.16.155.0 0.0.0.255 eq 3389",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit udp 10.1.134.0 0.0.0.255 172.16.155.0 0.0.0.255 eq 123",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.1.134.0 0.0.0.255 172.16.155.0 0.0.0.255 eq 8443",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.1.134.0 0.0.0.255 172.16.155.0 0.0.0.255 eq 22",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit udp 10.1.134.0 0.0.0.255 172.16.155.0 0.0.0.255 eq 161",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.1.134.0 0.0.0.255 172.16.155.0 0.0.0.255 eq 3306",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " permit tcp 10.1.134.0 0.0.0.255 172.16.155.0 0.0.0.255 eq 80",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": " permit tcp 10.1.134.0 0.0.0.255 172.16.155.0 0.0.0.255 eq 443",
+            "rule": "R8"
+          },
+          {
+            "n": 12,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 16,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 8
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.155.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.134.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 161,
+                  "ToPort": 161,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.134.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 22,
+                  "ToPort": 22,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.134.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 8443,
+                  "ToPort": 8443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.134.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3306,
+                  "ToPort": 3306,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.134.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3389,
+                  "ToPort": 3389,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 443,
+                  "ToPort": 443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.134.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 123,
+                  "ToPort": 123,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.134.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.1.134.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "udp",
+            "from_port": 161,
+            "to_port": 161,
+            "source": "10.1.134.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "source": "10.1.134.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 8443,
+            "to_port": 8443,
+            "source": "10.1.134.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 3306,
+            "to_port": 3306,
+            "source": "10.1.134.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 3389,
+            "to_port": 3389,
+            "source": "0.0.0.0/0"
+          },
+          {
+            "ref": "S7",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "source": "10.1.134.0/24"
+          },
+          {
+            "ref": "S8",
+            "protocol": "udp",
+            "from_port": 123,
+            "to_port": 123,
+            "source": "10.1.134.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-018",
+      "context": {
+        "protected_cidr": "172.16.39.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit tcp 10.3.57.0 0.0.0.255 172.16.39.0 0.0.0.255 range 1 1024",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.2.117.0 0.0.0.255 172.16.39.0 0.0.0.255 eq 3306",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.2.117.0 0.0.0.255 172.16.39.0 0.0.0.255 eq 443",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.2.117.0 0.0.0.255 172.16.39.0 0.0.0.255 eq 5432",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit tcp 10.2.117.0 0.0.0.255 172.16.39.0 0.0.0.255 eq 22",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit tcp 10.2.117.0 0.0.0.255 172.16.39.0 0.0.0.255 eq 636",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " deny tcp 10.3.57.0 0.0.0.255 172.16.39.0 0.0.0.255 eq 80",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 12,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 7
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.39.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 5432,
+                  "ToPort": 5432,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.117.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 22,
+                  "ToPort": 22,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.117.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 636,
+                  "ToPort": 636,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.117.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3306,
+                  "ToPort": 3306,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.117.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 443,
+                  "ToPort": 443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.117.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 1,
+                  "ToPort": 1024,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.3.57.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "tcp",
+            "from_port": 5432,
+            "to_port": 5432,
+            "source": "10.2.117.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "source": "10.2.117.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 636,
+            "to_port": 636,
+            "source": "10.2.117.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 3306,
+            "to_port": 3306,
+            "source": "10.2.117.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 443,
+            "to_port": 443,
+            "source": "10.2.117.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 1,
+            "to_port": 1024,
+            "source": "10.3.57.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-019",
+      "context": {
+        "protected_cidr": "172.16.94.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit tcp 10.2.5.0 0.0.0.255 172.16.94.0 0.0.0.255 eq 80",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit udp 10.2.5.0 0.0.0.127 172.16.94.0 0.0.0.255 eq 53",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.2.5.0 0.0.0.255 172.16.94.0 0.0.0.255 eq 636",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.2.5.0 0.0.0.255 172.16.94.0 0.0.0.255 eq 22",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit tcp 10.2.5.0 0.0.0.255 172.16.94.0 0.0.0.255 eq 3389",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit udp 10.2.5.0 0.0.0.255 172.16.94.0 0.0.0.255 eq 161",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 11,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 12,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 13,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 14,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 6
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.94.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 161,
+                  "ToPort": 161,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.5.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.5.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 22,
+                  "ToPort": 22,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.5.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 636,
+                  "ToPort": 636,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.5.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 53,
+                  "ToPort": 53,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.5.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3389,
+                  "ToPort": 3389,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.2.5.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "udp",
+            "from_port": 161,
+            "to_port": 161,
+            "source": "10.2.5.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.2.5.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "source": "10.2.5.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 636,
+            "to_port": 636,
+            "source": "10.2.5.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "udp",
+            "from_port": 53,
+            "to_port": 53,
+            "source": "10.2.5.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 3389,
+            "to_port": 3389,
+            "source": "10.2.5.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-020",
+      "context": {
+        "protected_cidr": "172.16.70.0/24",
+        "acl_interface": "GigabitEthernet0/1",
+        "acl_direction": "in"
+      },
+      "cisco": {
+        "filename": "cisco.cfg",
+        "lines": [
+          {
+            "n": 1,
+            "text": "hostname edge-router",
+            "rule": null
+          },
+          {
+            "n": 2,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 3,
+            "text": "ip access-list extended HYBRID-BOUNDARY",
+            "rule": null
+          },
+          {
+            "n": 4,
+            "text": " permit udp 10.1.32.0 0.0.0.255 172.16.70.0 0.0.0.255 eq 53",
+            "rule": "R1"
+          },
+          {
+            "n": 5,
+            "text": " permit tcp 10.1.32.0 0.0.0.255 172.16.70.0 0.0.0.255 eq 8443",
+            "rule": "R2"
+          },
+          {
+            "n": 6,
+            "text": " permit tcp 10.1.32.0 0.0.0.255 172.16.70.0 0.0.0.255 eq 22",
+            "rule": "R3"
+          },
+          {
+            "n": 7,
+            "text": " permit tcp 10.1.32.0 0.0.0.255 172.16.70.0 0.0.0.255 eq 25",
+            "rule": "R4"
+          },
+          {
+            "n": 8,
+            "text": " permit tcp 10.1.32.0 0.0.0.255 172.16.70.0 0.0.0.255 eq 80",
+            "rule": "R5"
+          },
+          {
+            "n": 9,
+            "text": " permit udp 10.1.32.0 0.0.0.255 172.16.70.0 0.0.0.255 eq 161",
+            "rule": "R6"
+          },
+          {
+            "n": 10,
+            "text": " permit udp 10.1.32.0 0.0.0.255 172.16.70.0 0.0.0.255 eq 123",
+            "rule": "R7"
+          },
+          {
+            "n": 11,
+            "text": " permit tcp 10.1.32.0 0.0.0.255 172.16.70.0 0.0.0.255 eq 993",
+            "rule": "R8"
+          },
+          {
+            "n": 12,
+            "text": " permit tcp 10.1.32.0 0.0.0.255 172.16.70.0 0.0.0.255 eq 3306",
+            "rule": "R9"
+          },
+          {
+            "n": 13,
+            "text": " deny tcp any 172.16.70.0 0.0.0.255 eq 23",
+            "rule": "R10"
+          },
+          {
+            "n": 14,
+            "text": "!",
+            "rule": null
+          },
+          {
+            "n": 15,
+            "text": "interface GigabitEthernet0/1",
+            "rule": null
+          },
+          {
+            "n": 16,
+            "text": " description hybrid-cloud boundary uplink",
+            "rule": null
+          },
+          {
+            "n": 17,
+            "text": " ip access-group HYBRID-BOUNDARY in",
+            "rule": null
+          },
+          {
+            "n": 18,
+            "text": "!",
+            "rule": null
+          }
+        ],
+        "rule_count": 10
+      },
+      "aws": {
+        "filename": "aws_export.json",
+        "export": {
+          "SecurityGroups": [
+            {
+              "GroupId": "sg-REDACTED",
+              "GroupName": "boundary-sg",
+              "Description": "Ingress filter for workloads in 172.16.70.0/24",
+              "OwnerId": "REDACTED",
+              "VpcId": "vpc-REDACTED",
+              "IpPermissions": [
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 161,
+                  "ToPort": 161,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.32.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 80,
+                  "ToPort": 80,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.32.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 993,
+                  "ToPort": 993,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.32.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 22,
+                  "ToPort": 22,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.32.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 25,
+                  "ToPort": 25,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.32.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 8443,
+                  "ToPort": 8443,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.32.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 53,
+                  "ToPort": 53,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.32.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "tcp",
+                  "FromPort": 3306,
+                  "ToPort": 3306,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.32.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                },
+                {
+                  "IpProtocol": "udp",
+                  "FromPort": 123,
+                  "ToPort": 123,
+                  "IpRanges": [
+                    {
+                      "CidrIp": "10.1.32.0/24"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ],
+              "IpPermissionsEgress": [
+                {
+                  "IpProtocol": "-1",
+                  "IpRanges": [
+                    {
+                      "CidrIp": "0.0.0.0/0"
+                    }
+                  ],
+                  "Ipv6Ranges": [],
+                  "PrefixListIds": [],
+                  "UserIdGroupPairs": []
+                }
+              ]
+            }
+          ]
+        },
+        "ingress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "udp",
+            "from_port": 161,
+            "to_port": 161,
+            "source": "10.1.32.0/24"
+          },
+          {
+            "ref": "S2",
+            "protocol": "tcp",
+            "from_port": 80,
+            "to_port": 80,
+            "source": "10.1.32.0/24"
+          },
+          {
+            "ref": "S3",
+            "protocol": "tcp",
+            "from_port": 993,
+            "to_port": 993,
+            "source": "10.1.32.0/24"
+          },
+          {
+            "ref": "S4",
+            "protocol": "tcp",
+            "from_port": 22,
+            "to_port": 22,
+            "source": "10.1.32.0/24"
+          },
+          {
+            "ref": "S5",
+            "protocol": "tcp",
+            "from_port": 25,
+            "to_port": 25,
+            "source": "10.1.32.0/24"
+          },
+          {
+            "ref": "S6",
+            "protocol": "tcp",
+            "from_port": 8443,
+            "to_port": 8443,
+            "source": "10.1.32.0/24"
+          },
+          {
+            "ref": "S7",
+            "protocol": "udp",
+            "from_port": 53,
+            "to_port": 53,
+            "source": "10.1.32.0/24"
+          },
+          {
+            "ref": "S8",
+            "protocol": "tcp",
+            "from_port": 3306,
+            "to_port": 3306,
+            "source": "10.1.32.0/24"
+          },
+          {
+            "ref": "S9",
+            "protocol": "udp",
+            "from_port": 123,
+            "to_port": 123,
+            "source": "10.1.32.0/24"
+          }
+        ],
+        "egress_rules": [
+          {
+            "ref": "S1",
+            "protocol": "-1",
+            "from_port": null,
+            "to_port": null,
+            "source": "0.0.0.0/0"
+          }
+        ]
+      }
+    }
+  ]
+}

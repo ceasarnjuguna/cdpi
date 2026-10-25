@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Sign in · CDPI Policy Review</title>
+    <link rel="stylesheet" href="/login/login.css" />
+  </head>
+  <body>
+    <main class="card" aria-labelledby="title">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <h1 id="title">Policy Review</h1>
+      <p class="lead">Independent reviewer workspace for an MSc research study.</p>
+      <form id="form" novalidate>
+        <label for="code">Your access code</label>
+        <p class="hint" id="code-hint">Enter the code the researcher sent you. Spaces and hyphens don’t matter.</p>
+        <input id="code" name="code" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-hint status" required />
+        <label class="show"><input type="checkbox" id="show" /> Show code</label>
+        <button type="submit" id="submit">Continue</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="small">This site has no tracking or analytics. Your answers stay in your browser until you choose to submit them.</p>
+    </main>
+    <script type="module" src="/login/login.js"></script>
+  </body>
+</html>

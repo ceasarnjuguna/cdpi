@@ -24,3 +24,30 @@ CLAUDE.md
 results/emitted/
 results/rq4_emitted/
 results/benchmarks.csv
+
+# JavaScript dependencies, build products and caches
+node_modules/
+dist/
+.vite/
+.vitest/
+coverage/
+
+# Credentials and participant records stay outside version control
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.backup
+research_tools/independent_labelling/researcher/private/
+research_tools/independent_labelling/researcher/evidence/
+research_tools/independent_labelling/researcher/analysis_output/
+*-FINAL-*.json
+*-FINAL-*.csv
+*-DRAFT-*.json
+
+# Fresh benchmark runs are evidence, not source assets
+benchmarks/rq2/runs/
+benchmarks/rq2/.test-output/
