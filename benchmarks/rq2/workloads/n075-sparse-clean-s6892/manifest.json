@@ -1,0 +1,21 @@
+{
+  "aws_peer_entries": 75,
+  "aws_permission_entries": 75,
+  "cisco_explicit_entries": 75,
+  "control": "clean",
+  "density": "sparse",
+  "density_construction": "distinct source /24s and singleton ports",
+  "expected_categories": [],
+  "expected_cloud_cpm_rules": 77,
+  "expected_onprem_cpm_rules": 76,
+  "input_sha256": {
+    "aws_export.json": "50ab6a992dba3ea3d731da99ce73f3acb1528f78a9242b3db22d58510483e836",
+    "cisco.cfg": "076d1cde619189482253cd40c9eae2349fe0a4c3af021493a39ced398e64c19f"
+  },
+  "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+  "scenario": "clean",
+  "seed": 6892,
+  "size_per_domain": 75,
+  "unique_acl_entries": 75,
+  "unique_aws_entries": 75
+}

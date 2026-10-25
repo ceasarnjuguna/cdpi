@@ -1,0 +1,399 @@
+{
+  "checkpoint_executed": false,
+  "executions_planned": 352,
+  "version": "2.1-c1",
+  "workloads": [
+    {
+      "aws_peer_entries": 50,
+      "aws_permission_entries": 50,
+      "cisco_explicit_entries": 50,
+      "control": "clean",
+      "density": "sparse",
+      "density_construction": "distinct source /24s and singleton ports",
+      "expected_categories": [],
+      "expected_cloud_cpm_rules": 52,
+      "expected_onprem_cpm_rules": 51,
+      "id": "n050-sparse-clean-s6892",
+      "input_sha256": {
+        "aws_export.json": "c4501ff105d948181bfee2f0b50c68b48a34118ed68b7e6bd89d869bd236f326",
+        "cisco.cfg": "897d62539374bf4cf8d8d0d662d66902122c5f8aaa171b4e7195fee8caa61958"
+      },
+      "path": "workloads/n050-sparse-clean-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "clean",
+      "seed": 6892,
+      "size_per_domain": 50,
+      "unique_acl_entries": 50,
+      "unique_aws_entries": 50
+    },
+    {
+      "aws_peer_entries": 50,
+      "aws_permission_entries": 50,
+      "cisco_explicit_entries": 50,
+      "control": "boundary",
+      "density": "sparse",
+      "density_construction": "distinct source /24s and singleton ports",
+      "expected_categories": [
+        "B"
+      ],
+      "expected_cloud_cpm_rules": 52,
+      "expected_onprem_cpm_rules": 51,
+      "id": "n050-sparse-boundary-s6892",
+      "input_sha256": {
+        "aws_export.json": "c4501ff105d948181bfee2f0b50c68b48a34118ed68b7e6bd89d869bd236f326",
+        "cisco.cfg": "afed3bdecaa1336e3bb99b2bbe8b8c540dbbda1081698554380a9004c5b3dac2"
+      },
+      "path": "workloads/n050-sparse-boundary-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "boundary",
+      "seed": 6892,
+      "size_per_domain": 50,
+      "unique_acl_entries": 50,
+      "unique_aws_entries": 50
+    },
+    {
+      "aws_peer_entries": 50,
+      "aws_permission_entries": 50,
+      "cisco_explicit_entries": 50,
+      "control": "shadow",
+      "density": "sparse",
+      "density_construction": "distinct source /24s and singleton ports",
+      "expected_categories": [
+        "C"
+      ],
+      "expected_cloud_cpm_rules": 52,
+      "expected_onprem_cpm_rules": 51,
+      "id": "n050-sparse-shadow-s6892",
+      "input_sha256": {
+        "aws_export.json": "41d6f18ce3ab9c3c242dfba15605e2043eb8544d0d4b7a23d20001ab65ade175",
+        "cisco.cfg": "5d2f81522e6148039083afaa6684abdaf0b2cdd68bb0439f1fd108495d1cbe7b"
+      },
+      "path": "workloads/n050-sparse-shadow-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "shadow",
+      "seed": 6892,
+      "size_per_domain": 50,
+      "unique_acl_entries": 50,
+      "unique_aws_entries": 50
+    },
+    {
+      "aws_peer_entries": 50,
+      "aws_permission_entries": 50,
+      "cisco_explicit_entries": 50,
+      "control": "drift",
+      "density": "sparse",
+      "density_construction": "distinct source /24s and singleton ports",
+      "expected_categories": [
+        "D"
+      ],
+      "expected_cloud_cpm_rules": 52,
+      "expected_onprem_cpm_rules": 51,
+      "id": "n050-sparse-drift-s6892",
+      "input_sha256": {
+        "aws_export.json": "4f72046762de637774b0146fdeac4ebc154089f40ae259315f112a275fd1fb26",
+        "cisco.cfg": "897d62539374bf4cf8d8d0d662d66902122c5f8aaa171b4e7195fee8caa61958"
+      },
+      "path": "workloads/n050-sparse-drift-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "drift",
+      "seed": 6892,
+      "size_per_domain": 50,
+      "unique_acl_entries": 50,
+      "unique_aws_entries": 50
+    },
+    {
+      "aws_peer_entries": 50,
+      "aws_permission_entries": 50,
+      "cisco_explicit_entries": 50,
+      "control": "clean",
+      "density": "dense",
+      "density_construction": "same source /24, shifted overlapping intervals with a reachable right tail",
+      "expected_categories": [],
+      "expected_cloud_cpm_rules": 52,
+      "expected_onprem_cpm_rules": 51,
+      "id": "n050-dense-clean-s6892",
+      "input_sha256": {
+        "aws_export.json": "791f577f7e2c0ea3d99223cf733c8f129ad27274e787a47f0315937918bb52d5",
+        "cisco.cfg": "a68a65054a02fa89e7d67dd41fd33377899b963b6a6e77d611745595003815c0"
+      },
+      "path": "workloads/n050-dense-clean-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "clean",
+      "seed": 6892,
+      "size_per_domain": 50,
+      "unique_acl_entries": 50,
+      "unique_aws_entries": 50
+    },
+    {
+      "aws_peer_entries": 50,
+      "aws_permission_entries": 50,
+      "cisco_explicit_entries": 50,
+      "control": "boundary",
+      "density": "dense",
+      "density_construction": "same source /24, shifted overlapping intervals with a reachable right tail",
+      "expected_categories": [
+        "B"
+      ],
+      "expected_cloud_cpm_rules": 52,
+      "expected_onprem_cpm_rules": 51,
+      "id": "n050-dense-boundary-s6892",
+      "input_sha256": {
+        "aws_export.json": "791f577f7e2c0ea3d99223cf733c8f129ad27274e787a47f0315937918bb52d5",
+        "cisco.cfg": "e6da472a844e8e342813d8812fae228d0f1def22c15b0d69cc8dc74906f6fb7d"
+      },
+      "path": "workloads/n050-dense-boundary-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "boundary",
+      "seed": 6892,
+      "size_per_domain": 50,
+      "unique_acl_entries": 50,
+      "unique_aws_entries": 50
+    },
+    {
+      "aws_peer_entries": 50,
+      "aws_permission_entries": 50,
+      "cisco_explicit_entries": 50,
+      "control": "shadow",
+      "density": "dense",
+      "density_construction": "same source /24, shifted overlapping intervals with a reachable right tail",
+      "expected_categories": [
+        "C"
+      ],
+      "expected_cloud_cpm_rules": 52,
+      "expected_onprem_cpm_rules": 51,
+      "id": "n050-dense-shadow-s6892",
+      "input_sha256": {
+        "aws_export.json": "9269fcff0e6ebdee07390b8acda83def54d0bf86771c531634563dba21808552",
+        "cisco.cfg": "79ab060de09efae78cc7fd55dd56f8d171102c22a365dd5357653bf099f47f2c"
+      },
+      "path": "workloads/n050-dense-shadow-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "shadow",
+      "seed": 6892,
+      "size_per_domain": 50,
+      "unique_acl_entries": 50,
+      "unique_aws_entries": 50
+    },
+    {
+      "aws_peer_entries": 50,
+      "aws_permission_entries": 50,
+      "cisco_explicit_entries": 50,
+      "control": "drift",
+      "density": "dense",
+      "density_construction": "same source /24, shifted overlapping intervals with a reachable right tail",
+      "expected_categories": [
+        "D"
+      ],
+      "expected_cloud_cpm_rules": 52,
+      "expected_onprem_cpm_rules": 51,
+      "id": "n050-dense-drift-s6892",
+      "input_sha256": {
+        "aws_export.json": "5760a279f9f2341f214394fbf13597749850bc1966808541012b6ae3be562508",
+        "cisco.cfg": "a68a65054a02fa89e7d67dd41fd33377899b963b6a6e77d611745595003815c0"
+      },
+      "path": "workloads/n050-dense-drift-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "drift",
+      "seed": 6892,
+      "size_per_domain": 50,
+      "unique_acl_entries": 50,
+      "unique_aws_entries": 50
+    },
+    {
+      "aws_peer_entries": 100,
+      "aws_permission_entries": 100,
+      "cisco_explicit_entries": 100,
+      "control": "clean",
+      "density": "sparse",
+      "density_construction": "distinct source /24s and singleton ports",
+      "expected_categories": [],
+      "expected_cloud_cpm_rules": 102,
+      "expected_onprem_cpm_rules": 101,
+      "id": "n100-sparse-clean-s6892",
+      "input_sha256": {
+        "aws_export.json": "34779432088be2f6cd3f11de6aef3d42624e48ca8a3edd68b29ecac93b911e0f",
+        "cisco.cfg": "be935f60cdf7bb350b8676b27bb5d242df40521f5ee90a53f8be9510be9a1e3e"
+      },
+      "path": "workloads/n100-sparse-clean-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "clean",
+      "seed": 6892,
+      "size_per_domain": 100,
+      "unique_acl_entries": 100,
+      "unique_aws_entries": 100
+    },
+    {
+      "aws_peer_entries": 100,
+      "aws_permission_entries": 100,
+      "cisco_explicit_entries": 100,
+      "control": "boundary",
+      "density": "sparse",
+      "density_construction": "distinct source /24s and singleton ports",
+      "expected_categories": [
+        "B"
+      ],
+      "expected_cloud_cpm_rules": 102,
+      "expected_onprem_cpm_rules": 101,
+      "id": "n100-sparse-boundary-s6892",
+      "input_sha256": {
+        "aws_export.json": "34779432088be2f6cd3f11de6aef3d42624e48ca8a3edd68b29ecac93b911e0f",
+        "cisco.cfg": "9a2b60f4562e391040a4ce666b9a59fd4351c06a11d621caed0709e754f1a56e"
+      },
+      "path": "workloads/n100-sparse-boundary-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "boundary",
+      "seed": 6892,
+      "size_per_domain": 100,
+      "unique_acl_entries": 100,
+      "unique_aws_entries": 100
+    },
+    {
+      "aws_peer_entries": 100,
+      "aws_permission_entries": 100,
+      "cisco_explicit_entries": 100,
+      "control": "shadow",
+      "density": "sparse",
+      "density_construction": "distinct source /24s and singleton ports",
+      "expected_categories": [
+        "C"
+      ],
+      "expected_cloud_cpm_rules": 102,
+      "expected_onprem_cpm_rules": 101,
+      "id": "n100-sparse-shadow-s6892",
+      "input_sha256": {
+        "aws_export.json": "2ed73d81d4510344ed3d6b013805faa5d8b1f4457a62feecbbd2b66882d7d0bb",
+        "cisco.cfg": "c0419946ff8967803a6e7d60ef1e136d60fcc3dd960d34d1aaafe30e74f9db0e"
+      },
+      "path": "workloads/n100-sparse-shadow-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "shadow",
+      "seed": 6892,
+      "size_per_domain": 100,
+      "unique_acl_entries": 100,
+      "unique_aws_entries": 100
+    },
+    {
+      "aws_peer_entries": 100,
+      "aws_permission_entries": 100,
+      "cisco_explicit_entries": 100,
+      "control": "drift",
+      "density": "sparse",
+      "density_construction": "distinct source /24s and singleton ports",
+      "expected_categories": [
+        "D"
+      ],
+      "expected_cloud_cpm_rules": 102,
+      "expected_onprem_cpm_rules": 101,
+      "id": "n100-sparse-drift-s6892",
+      "input_sha256": {
+        "aws_export.json": "593bbd95792688d2dd7926155f8638e21cfde5c455e7f5871df7fe2e7cf2de46",
+        "cisco.cfg": "be935f60cdf7bb350b8676b27bb5d242df40521f5ee90a53f8be9510be9a1e3e"
+      },
+      "path": "workloads/n100-sparse-drift-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "drift",
+      "seed": 6892,
+      "size_per_domain": 100,
+      "unique_acl_entries": 100,
+      "unique_aws_entries": 100
+    },
+    {
+      "aws_peer_entries": 100,
+      "aws_permission_entries": 100,
+      "cisco_explicit_entries": 100,
+      "control": "clean",
+      "density": "dense",
+      "density_construction": "same source /24, shifted overlapping intervals with a reachable right tail",
+      "expected_categories": [],
+      "expected_cloud_cpm_rules": 102,
+      "expected_onprem_cpm_rules": 101,
+      "id": "n100-dense-clean-s6892",
+      "input_sha256": {
+        "aws_export.json": "6aec64ccdd624281a203221313188cc1e9ae12fd001d8034fdf6923a7f54d436",
+        "cisco.cfg": "9029e997cd5fa46e1192a20796eccbf1844ff28ad6dc7f2e5419d91eb6103134"
+      },
+      "path": "workloads/n100-dense-clean-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "clean",
+      "seed": 6892,
+      "size_per_domain": 100,
+      "unique_acl_entries": 100,
+      "unique_aws_entries": 100
+    },
+    {
+      "aws_peer_entries": 100,
+      "aws_permission_entries": 100,
+      "cisco_explicit_entries": 100,
+      "control": "boundary",
+      "density": "dense",
+      "density_construction": "same source /24, shifted overlapping intervals with a reachable right tail",
+      "expected_categories": [
+        "B"
+      ],
+      "expected_cloud_cpm_rules": 102,
+      "expected_onprem_cpm_rules": 101,
+      "id": "n100-dense-boundary-s6892",
+      "input_sha256": {
+        "aws_export.json": "6aec64ccdd624281a203221313188cc1e9ae12fd001d8034fdf6923a7f54d436",
+        "cisco.cfg": "6e0ac4a810b075601aa0e7309d2f884c166a7df8726630f489b99a7d720d716c"
+      },
+      "path": "workloads/n100-dense-boundary-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "boundary",
+      "seed": 6892,
+      "size_per_domain": 100,
+      "unique_acl_entries": 100,
+      "unique_aws_entries": 100
+    },
+    {
+      "aws_peer_entries": 100,
+      "aws_permission_entries": 100,
+      "cisco_explicit_entries": 100,
+      "control": "shadow",
+      "density": "dense",
+      "density_construction": "same source /24, shifted overlapping intervals with a reachable right tail",
+      "expected_categories": [
+        "C"
+      ],
+      "expected_cloud_cpm_rules": 102,
+      "expected_onprem_cpm_rules": 101,
+      "id": "n100-dense-shadow-s6892",
+      "input_sha256": {
+        "aws_export.json": "29ed7061338822144b3a47d720efad3133200243c4dd5e503ccd5c68e9a35e55",
+        "cisco.cfg": "05f97fa6398780b45439e893f76f5484ba38364fe299d131b2a2a381c0e533d0"
+      },
+      "path": "workloads/n100-dense-shadow-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "shadow",
+      "seed": 6892,
+      "size_per_domain": 100,
+      "unique_acl_entries": 100,
+      "unique_aws_entries": 100
+    },
+    {
+      "aws_peer_entries": 100,
+      "aws_permission_entries": 100,
+      "cisco_explicit_entries": 100,
+      "control": "drift",
+      "density": "dense",
+      "density_construction": "same source /24, shifted overlapping intervals with a reachable right tail",
+      "expected_categories": [
+        "D"
+      ],
+      "expected_cloud_cpm_rules": 102,
+      "expected_onprem_cpm_rules": 101,
+      "id": "n100-dense-drift-s6892",
+      "input_sha256": {
+        "aws_export.json": "cd3092c053f435cad5882bfedcb39212607f8033308708f35f0b7168128bfc5a",
+        "cisco.cfg": "9029e997cd5fa46e1192a20796eccbf1844ff28ad6dc7f2e5419d91eb6103134"
+      },
+      "path": "workloads/n100-dense-drift-s6892",
+      "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+      "scenario": "drift",
+      "seed": 6892,
+      "size_per_domain": 100,
+      "unique_acl_entries": 100,
+      "unique_aws_entries": 100
+    }
+  ]
+}

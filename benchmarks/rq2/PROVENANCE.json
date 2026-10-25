@@ -1,0 +1,29 @@
+{
+  "accepted_core_commit": "b310a2548d90157210fafd2f79aaefcf51c18910",
+  "accepted_source_files": 55,
+  "curation": [
+    "Only the 96 primary workload directories copied; native bytes unchanged.",
+    "All 2112 raw records retained as deterministic gzip JSONL, including full solver traces, findings and timing values.",
+    "Only absolute local path metadata replaced with ${BENCHMARK}, ${FROZEN_CORE}, ${REPOSITORY}; original per-record byte hashes retained.",
+    "Execution disabled in campaign.py and publication protocols. Numeric settings and summary logic unchanged.",
+    "core.py repository locator made relative.",
+    "No new performance executions. Protected archive unchanged."
+  ],
+  "original_benchmark_inventory_sha256": "ea29f35c40d72813dbf9b48dd95befc24ae3900f6574bbafdf3ffabd10309325",
+  "original_benchmark_source_sha256": {
+    "bench.py": "4c9ab9152e6ec607a6e23536598e409175a62c911182dd83cc372bf2048b35f0",
+    "benchmark-tests/conftest.py": "8659c4f6af34a32f61ecc29774fd873cf628e7e0828ce9ff04773418357a6cc6",
+    "benchmark-tests/test_benchmark.py": "ac3f0bc438415bf68c36719675494829faa5bc6873e7f24487d4d302cd836c36",
+    "benchmark-tests/test_c1_summary.py": "16caca2672986f563637304e0f49e356b8706ff7e7ed57d095337d73ada5161c",
+    "benchmark-tests/test_checkpoint_preparation.py": "cf382598a3b53f83a652663a5efde4d7227a5b64caf9a6a3ca38e171d221d771",
+    "benchmark-tests/test_v2_contract.py": "9fd6a138e5b508b44c80d4ad2444c4953fce1a41b6c115d8bf1db4a592e73d75",
+    "campaign.py": "a72a06274bd357ec5056041ba0b5a4eb4f32c7b34f8ccfb1464eba54dc76c337",
+    "checkpoint.py": "aba4dbd763dc00678540b0a7919f4d143ccb99e85926ffb22e2378768700a8e5",
+    "core.py": "e281e89898fe5e893eb55e1e91dfe777e92ea711f2cf95c3f330d3c33921b6d8",
+    "workloads.py": "a06bb043b1ec12d80340b1bffb06385ad918390a19cadafa753a31fd5c96a0b1"
+  },
+  "original_core_source_inventory_sha256": "886867ffd9b51bf20e251d30a2d35f7d08bbb43a9d4879f47e377de89f919e4b",
+  "original_source_fingerprint_sha256": "9dce3f333a3158f92ed98a74ec18fbbb8221a70e0af8f9987f51d7f56fb258fb",
+  "protected_archive": "rq2-primary-20261024T182804Z-6332cff0",
+  "protected_archive_inventory_sha256": "a5a7b1377ac12800f43195008b3c38103288c801a79b6073290c939e74de5b31"
+}

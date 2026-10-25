@@ -1,0 +1,23 @@
+{
+  "aws_peer_entries": 75,
+  "aws_permission_entries": 75,
+  "cisco_explicit_entries": 75,
+  "control": "drift",
+  "density": "dense",
+  "density_construction": "same source /24, shifted overlapping intervals with a reachable right tail",
+  "expected_categories": [
+    "D"
+  ],
+  "expected_cloud_cpm_rules": 77,
+  "expected_onprem_cpm_rules": 76,
+  "input_sha256": {
+    "aws_export.json": "a859bdd5aa5ac73db256a2b64b49df8b8076fa6646372390026539bdc46affc6",
+    "cisco.cfg": "0687b4d17b632bc4745ed12a481e5e6a8f2ed0689baf96a6b6a5a4a195970e6b"
+  },
+  "protocol_scope": "TCP ingress; one IPv4 peer per AWS permission; no egress permits",
+  "scenario": "drift",
+  "seed": 6892,
+  "size_per_domain": 75,
+  "unique_acl_entries": 75,
+  "unique_aws_entries": 75
+}

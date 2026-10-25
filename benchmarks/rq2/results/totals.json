@@ -1,0 +1,65 @@
+{
+  "architecture_combined_objective_counts": {
+    "smt_only": {
+      "True": 96
+    },
+    "two_pass": {
+      "True": 96
+    }
+  },
+  "architecture_own_objective_counts": {
+    "smt_only": {
+      "True": 96
+    },
+    "two_pass": {
+      "True": 96
+    }
+  },
+  "architecture_status_counts": {
+    "smt_only": {
+      "ok": 1056
+    },
+    "two_pass": {
+      "ok": 1056
+    }
+  },
+  "censored_records": 0,
+  "comparison_count": 1056,
+  "comparison_outcomes": {
+    "True": 1056
+  },
+  "conclusive_comparisons": 1056,
+  "missing_records": 0,
+  "non_success_records": 0,
+  "phase_counts": {
+    "timed": 1920,
+    "warmup": 192
+  },
+  "planned_records": 2112,
+  "raw_records_unchanged_by_regeneration": true,
+  "raw_summary_reproduced": true,
+  "records": 2112,
+  "solver_totals_all_phases": {
+    "sat": 224730,
+    "unknown": 0,
+    "unsat": 458304
+  },
+  "timed_solver_totals": {
+    "smt_only": {
+      "sat": 117330,
+      "unknown": 0,
+      "unsat": 302670
+    },
+    "two_pass": {
+      "sat": 86970,
+      "unknown": 0,
+      "unsat": 113970
+    }
+  },
+  "two_pass_timed_under_threshold": 960,
+  "undecided_queries": 0,
+  "witness_error_count": 0,
+  "workload_equivalence_counts": {
+    "True": 96
+  }
+}

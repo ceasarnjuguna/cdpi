@@ -1,0 +1,898 @@
+[
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.516876927907829,
+      1.5306660684066538
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 25,
+    "scenario": "clean",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.024976895496365614,
+      0.02600049998727627
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.016466000000946224,
+      0.016986396003630944
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      3.58409808975526,
+      3.611124361987998
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 25,
+    "scenario": "boundary",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.08106135397974867,
+      0.08467812550952658
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.022459937012172304,
+      0.023626062509720214
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.853557948779769,
+      1.8850329487734272
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 25,
+    "scenario": "shadow",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.03306170848372858,
+      0.034163313001045026
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.017625229491386563,
+      0.018431208489346318
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.4655985406233578,
+      1.5039227250772536
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 25,
+    "scenario": "drift",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.025658957994892262,
+      0.026419062502100132
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.017061353995813988,
+      0.018026125006144866
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      0.9508471628432829,
+      0.9668475598027043
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 25,
+    "scenario": "clean",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 3,
+    "smt_only_wall_median_range": [
+      0.040807666489854455,
+      0.041933062486350536
+    ],
+    "two_pass_faster_cases": 0,
+    "two_pass_wall_median_range": [
+      0.042917167011182755,
+      0.043462000001454726
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.1267076202225381,
+      1.1336906480550477
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 25,
+    "scenario": "boundary",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.12621679199219216,
+      0.1273323125060415
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.11169722949853167,
+      0.11244202050147578
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.1066443183028338,
+      1.123917115993994
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 25,
+    "scenario": "shadow",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.048489145512576215,
+      0.049060124991228804
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.04330543700780254,
+      0.04433233350573573
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      0.9583025312959322,
+      0.9622271633938517
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 25,
+    "scenario": "drift",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 3,
+    "smt_only_wall_median_range": [
+      0.04173783349688165,
+      0.041860770506900735
+    ],
+    "two_pass_faster_cases": 0,
+    "two_pass_wall_median_range": [
+      0.04338104148337152,
+      0.04368220800824929
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.546568588136066,
+      1.5547491781304805
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 50,
+    "scenario": "clean",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.055842667003162205,
+      0.0559843329974683
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.03598075000627432,
+      0.03619906250969507
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      6.414294984366398,
+      6.514283115520293
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 50,
+    "scenario": "boundary",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.3262335829931544,
+      0.3392751244973624
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.05054458350059576,
+      0.05208172848506365
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      2.04368618095605,
+      2.0675281016343994
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 50,
+    "scenario": "shadow",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.07871324999723583,
+      0.08020029199542478
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.03807118748954963,
+      0.03924295850447379
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.5244940703283323,
+      1.5329294963309785
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 50,
+    "scenario": "drift",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.05679731249983888,
+      0.05694118748942856
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.03713143699860666,
+      0.037350875019910745
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      0.9387847836030776,
+      0.9395389428575903
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 50,
+    "scenario": "clean",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 3,
+    "smt_only_wall_median_range": [
+      0.16185918750124983,
+      0.16228525000042282
+    ],
+    "two_pass_faster_cases": 0,
+    "two_pass_wall_median_range": [
+      0.17238835350144655,
+      0.17272860399680212
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.0847897698814906,
+      1.097528345554404
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 50,
+    "scenario": "boundary",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.7104332495073322,
+      0.749436666505062
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.652616166495136,
+      0.6828403745021205
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.0430290582895991,
+      1.0431396780681534
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 50,
+    "scenario": "shadow",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.17856527099502273,
+      0.1883647084905533
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.17119875000207685,
+      0.18057477100228425
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      0.9392007909168382,
+      0.9428734776115548
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 50,
+    "scenario": "drift",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 3,
+    "smt_only_wall_median_range": [
+      0.1630514794960618,
+      0.1637647914903937
+    ],
+    "two_pass_faster_cases": 0,
+    "two_pass_wall_median_range": [
+      0.1734548959939275,
+      0.17394670899375342
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.5298806754389533,
+      1.5360183190186854
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 75,
+    "scenario": "clean",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.09654979150218423,
+      0.0970804584940197
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.06285718751314562,
+      0.063456229006988
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      9.26706946554883,
+      9.407544312307756
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 75,
+    "scenario": "boundary",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.8310507079877425,
+      0.8418489994946867
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.08913908299291506,
+      0.08967783300613519
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      2.1419975776276896,
+      2.160384909833263
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 75,
+    "scenario": "shadow",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.1402963334985543,
+      0.1440521250042366
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.06549789549899288,
+      0.06667891649703961
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.5117965428421292,
+      1.5213662846905662
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 75,
+    "scenario": "drift",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.09776760400563944,
+      0.09850652050226927
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.06433524999010842,
+      0.06515858299098909
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      0.7579577467085833,
+      0.7614013437414173
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 75,
+    "scenario": "clean",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 3,
+    "smt_only_wall_median_range": [
+      0.09791310400760267,
+      0.09825002051366027
+    ],
+    "two_pass_faster_cases": 0,
+    "two_pass_wall_median_range": [
+      0.12859591700544115,
+      0.1296246669953689
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.0998362800719055,
+      1.1011856426933821
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 75,
+    "scenario": "boundary",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      1.6702232084790012,
+      1.674558271013666
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      1.5167498954979237,
+      1.522326187507133
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.0242468023433018,
+      1.0290766408495824
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 75,
+    "scenario": "shadow",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.13458477050880902,
+      0.13484006249927916
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.13103014600346796,
+      0.1313987704925239
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      0.7507342848738634,
+      0.7634624392900281
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 75,
+    "scenario": "drift",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 3,
+    "smt_only_wall_median_range": [
+      0.09926272901066113,
+      0.10136156249791384
+    ],
+    "two_pass_faster_cases": 0,
+    "two_pass_wall_median_range": [
+      0.1307881249958882,
+      0.13501656250446104
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.5152264325982927,
+      1.5286464333827126
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 100,
+    "scenario": "clean",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.1492049170046812,
+      0.15222554150386713
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.09829787499620579,
+      0.09958191651094239
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      12.322752697234343,
+      12.350432675795554
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 100,
+    "scenario": "boundary",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      1.7246517295134254,
+      1.7328462709992891
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.1396430210006656,
+      0.14049722900381312
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      2.162831271349087,
+      2.1857919075040435
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 100,
+    "scenario": "shadow",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.22174927100422792,
+      0.2288432290079072
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.1014503120095469,
+      0.1058072499872651
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.5031691735962232,
+      1.5277315292067544
+    ],
+    "density": "sparse",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 100,
+    "scenario": "drift",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      0.15096554149931762,
+      0.15345168800558895
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      0.1002943750063423,
+      0.10049299949605484
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      0.6860621554037075,
+      0.6937544833710615
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 100,
+    "scenario": "clean",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 3,
+    "smt_only_wall_median_range": [
+      0.15133574999345,
+      0.16026752100151498
+    ],
+    "two_pass_faster_cases": 0,
+    "two_pass_wall_median_range": [
+      0.2194603539974196,
+      0.2336049580044346
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      1.1166873919757387,
+      1.1193268538352457
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 100,
+    "scenario": "boundary",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 0,
+    "smt_only_wall_median_range": [
+      2.804542499492527,
+      2.912487499997951
+    ],
+    "two_pass_faster_cases": 3,
+    "two_pass_wall_median_range": [
+      2.51002497850277,
+      2.6081493539968506
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      0.9469357102797831,
+      0.9475872064759406
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 100,
+    "scenario": "shadow",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 3,
+    "smt_only_wall_median_range": [
+      0.20962885448534507,
+      0.21072802049457096
+    ],
+    "two_pass_faster_cases": 0,
+    "two_pass_wall_median_range": [
+      0.22122381249209866,
+      0.22250481249648146
+    ]
+  },
+  {
+    "baseline_to_two_pass_wall_median_ratio_range": [
+      0.6936445093400314,
+      0.6979177617713207
+    ],
+    "density": "dense",
+    "equivalence_counts": {
+      "True": 3
+    },
+    "planned_seeds": 3,
+    "rules_per_domain": 100,
+    "scenario": "drift",
+    "seeds": [
+      6892,
+      19019,
+      42005
+    ],
+    "smt_only_faster_cases": 3,
+    "smt_only_wall_median_range": [
+      0.1531413749908097,
+      0.1537272919958923
+    ],
+    "two_pass_faster_cases": 0,
+    "two_pass_wall_median_range": [
+      0.22026562500104774,
+      0.22084774999530055
+    ]
+  }
+]

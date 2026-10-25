@@ -1,0 +1,120 @@
+{
+  "all_successful_signatures_stable": true,
+  "five_second_architecture_objective_met": true,
+  "highest_ratio_case": {
+    "baseline_to_two_pass_verification_median_ratio": 12.685944990053725,
+    "baseline_to_two_pass_wall_median_ratio": 12.350432675795554,
+    "density": "sparse",
+    "equivalence": true,
+    "finding_categories": {
+      "B": 25
+    },
+    "rules_per_domain": 100,
+    "scenario": "boundary",
+    "seed": 42005,
+    "smt_only_all_phase_status_counts": {
+      "ok": 11
+    },
+    "smt_only_combined_objective": true,
+    "smt_only_own_objective": true,
+    "smt_only_queries": 2700.0,
+    "smt_only_smt_median_seconds": 1.7189503539993893,
+    "smt_only_verification_max": 1.728100665990496,
+    "smt_only_verification_median": 1.7205727915134048,
+    "smt_only_verification_min": 1.7035299589915667,
+    "smt_only_wall_max": 1.732227790984325,
+    "smt_only_wall_median": 1.7246517295134254,
+    "smt_only_wall_min": 1.707573791994946,
+    "two_pass_all_phase_status_counts": {
+      "ok": 11
+    },
+    "two_pass_combined_objective": true,
+    "two_pass_graph_median_seconds": 0.003756688005523756,
+    "two_pass_own_objective": true,
+    "two_pass_queries": 150.0,
+    "two_pass_smt_median_seconds": 0.1315867499943124,
+    "two_pass_verification_max": 0.13649258299847133,
+    "two_pass_verification_median": 0.13562827151326928,
+    "two_pass_verification_min": 0.13513958398834802,
+    "two_pass_wall_max": 0.1405218750005588,
+    "two_pass_wall_median": 0.1396430210006656,
+    "two_pass_wall_min": 0.1392070000001695,
+    "workload": "n100-sparse-boundary-s42005"
+  },
+  "lowest_ratio_case": {
+    "baseline_to_two_pass_verification_median_ratio": 0.6806954721740407,
+    "baseline_to_two_pass_wall_median_ratio": 0.6860621554037075,
+    "density": "dense",
+    "equivalence": true,
+    "finding_categories": {},
+    "rules_per_domain": 100,
+    "scenario": "clean",
+    "seed": 6892,
+    "smt_only_all_phase_status_counts": {
+      "ok": 11
+    },
+    "smt_only_combined_objective": true,
+    "smt_only_own_objective": true,
+    "smt_only_queries": 200.0,
+    "smt_only_smt_median_seconds": 0.15547366651298944,
+    "smt_only_verification_max": 0.16607758298050612,
+    "smt_only_verification_median": 0.15592143799585756,
+    "smt_only_verification_min": 0.15373537500272505,
+    "smt_only_wall_max": 0.17077404199517332,
+    "smt_only_wall_median": 0.16026752100151498,
+    "smt_only_wall_min": 0.15793133300030604,
+    "two_pass_all_phase_status_counts": {
+      "ok": 11
+    },
+    "two_pass_combined_objective": true,
+    "two_pass_graph_median_seconds": 0.0728797920019133,
+    "two_pass_own_objective": true,
+    "two_pass_queries": 199.0,
+    "two_pass_smt_median_seconds": 0.15569785398838576,
+    "two_pass_verification_max": 0.24085237499093637,
+    "two_pass_verification_median": 0.22906195849645883,
+    "two_pass_verification_min": 0.22668691698345356,
+    "two_pass_wall_max": 0.24518924998119473,
+    "two_pass_wall_median": 0.2336049580044346,
+    "two_pass_wall_min": 0.2308774999983143,
+    "workload": "n100-dense-clean-s6892"
+  },
+  "maximum_process_elapsed_seconds": 3.3983074169955216,
+  "planned_latency_groups": 192,
+  "semantic_mismatch_comparisons": 0,
+  "smt_only_faster_cases": 27,
+  "tied_cases": 0,
+  "timed_comparisons": 960,
+  "timed_extrema": {
+    "smt_only": {
+      "architecture": "smt_only",
+      "censored": "False",
+      "phase": "timed",
+      "process_elapsed_seconds": 3.3471931670210324,
+      "size_per_domain": 100,
+      "status": "ok",
+      "verification_seconds": 2.9147412920137867,
+      "wall_seconds": 2.9188779589894693,
+      "workload": "n100-dense-boundary-s6892"
+    },
+    "two_pass": {
+      "architecture": "two_pass",
+      "censored": "False",
+      "phase": "timed",
+      "process_elapsed_seconds": 3.0571700419823173,
+      "size_per_domain": 100,
+      "status": "ok",
+      "verification_seconds": 2.6325452089949977,
+      "wall_seconds": 2.6368026249983814,
+      "workload": "n100-dense-boundary-s6892"
+    }
+  },
+  "two_pass_faster_cases": 69,
+  "two_pass_recorded_timed_runs": 960,
+  "two_pass_required_timed_runs": 960,
+  "two_pass_valid_under_threshold_runs": 960,
+  "unavailable_comparisons": 0,
+  "unqualified_comparison_cases": 0,
+  "valid_latency_groups": 192,
+  "warmup_comparisons": 96
+}

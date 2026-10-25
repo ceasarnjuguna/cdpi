@@ -1,0 +1,51 @@
+{
+  "campaign_deadline_seconds": 14400,
+  "censoring": "Keep every timeout/error/missing planned run. If any primary latency is unobserved, planned-sample median/min/max are unavailable. Completed-only median is labelled diagnostic. No imputation of process deadline as exact verification latency.",
+  "densities": [
+    "sparse",
+    "dense"
+  ],
+  "execution_authorised": false,
+  "exploratory_sizes": [],
+  "functional_smoke_size": 10,
+  "objective": "Every timed run strictly <5.0 s at <=100 written rules independently per domain, conclusive, error-free, valid witnesses and equivalent full finding identities",
+  "order": "Workloads shuffled with random.Random(51019); architecture AB/BA alternates by shuffled workload index and repetition. All measurements serial.",
+  "order_seed": 51019,
+  "primary_latency": "core.execute wall_seconds: native disk reads + JSON/Cisco parsing + verification, including one fresh shared encoding context",
+  "primary_sizes": [
+    50,
+    100
+  ],
+  "process_boundary": "Separate process per workload, architecture, warmup or timed repetition; imports/startup/post-processing are outside primary wall_seconds but inside the hard process deadline.",
+  "process_deadline_seconds": 120,
+  "profile": "bounded-checkpoint",
+  "remaining_decisions": [
+    "Accept or amend proposed 10 repeats, three seeds, 120s execution deadline and four-hour overall cap before execution.",
+    "Decide whether to authorise exploratory 150/200-rule cases; they are excluded from the primary objective.",
+    "Authorise a bounded 50/100 checkpoint before authorising the complete primary plan. No checkpoint is executed during preparation.",
+    "Confirm RQ3 category-specific target interpretation separately from complete policy consistency."
+  ],
+  "scenarios": [
+    "clean",
+    "boundary",
+    "shadow",
+    "drift"
+  ],
+  "secondary_latency": "verification_seconds; graph/enumeration/SMT and solver-check diagnostics separately",
+  "seeds": [
+    6892
+  ],
+  "source_identity": "Git HEAD + dirty working-tree file SHA-256 snapshot; no commit or tag performed",
+  "statistics": "Raw values, median/min/max by size/density/scenario/seed/architecture; no p95 inference or pooled speed-up.",
+  "status": "Publication copy: execution disabled; historical protocol retained in results/execution-plan.json.",
+  "summary_semantics": {
+    "architecture_agreement": "True only for complete comparable agreement; False for demonstrated semantic mismatch; None if equivalence is not established.",
+    "architecture_objective_met": "Architecture-specific completion, correctness and strict timing objective, independent of the other architecture.",
+    "objective_met": "Combined qualification: False for own failed requirements or demonstrated mismatch, True only when own requirements and agreement hold, otherwise None.",
+    "performance_met": "Timing-only threshold; None if latency unavailable or objective inapplicable.",
+    "verification_conclusive": "True for conclusive verification, False for observed UNKNOWN, None when verification result is unavailable."
+  },
+  "timed_runs_per_architecture": 10,
+  "version": "2.1-c1",
+  "warmups_per_architecture": 1
+}

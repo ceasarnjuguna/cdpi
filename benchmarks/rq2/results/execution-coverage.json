@@ -1,0 +1,130 @@
+[
+  {
+    "architecture": "two_pass",
+    "maximum_verification_seconds": 0.11521841699141078,
+    "maximum_wall_seconds": 0.11683300000731833,
+    "missing_timed_runs": 0,
+    "observed_primary_latencies": 240,
+    "planned_timed_runs": 240,
+    "planned_workloads": 24,
+    "recorded_timed_runs": 240,
+    "rules_per_domain": 25,
+    "status_counts": {
+      "ok": 240
+    },
+    "timed_at_or_above_five_seconds": 0,
+    "timed_below_five_seconds": 240
+  },
+  {
+    "architecture": "smt_only",
+    "maximum_verification_seconds": 0.12643558299168944,
+    "maximum_wall_seconds": 0.12834641698282212,
+    "missing_timed_runs": 0,
+    "observed_primary_latencies": 240,
+    "planned_timed_runs": 240,
+    "planned_workloads": 24,
+    "recorded_timed_runs": 240,
+    "rules_per_domain": 25,
+    "status_counts": {
+      "ok": 240
+    },
+    "timed_at_or_above_five_seconds": 0,
+    "timed_below_five_seconds": 240
+  },
+  {
+    "architecture": "two_pass",
+    "maximum_verification_seconds": 0.7115924169775099,
+    "maximum_wall_seconds": 0.7139849999803118,
+    "missing_timed_runs": 0,
+    "observed_primary_latencies": 240,
+    "planned_timed_runs": 240,
+    "planned_workloads": 24,
+    "recorded_timed_runs": 240,
+    "rules_per_domain": 50,
+    "status_counts": {
+      "ok": 240
+    },
+    "timed_at_or_above_five_seconds": 0,
+    "timed_below_five_seconds": 240
+  },
+  {
+    "architecture": "smt_only",
+    "maximum_verification_seconds": 0.7767740830022376,
+    "maximum_wall_seconds": 0.7794866249896586,
+    "missing_timed_runs": 0,
+    "observed_primary_latencies": 240,
+    "planned_timed_runs": 240,
+    "planned_workloads": 24,
+    "recorded_timed_runs": 240,
+    "rules_per_domain": 50,
+    "status_counts": {
+      "ok": 240
+    },
+    "timed_at_or_above_five_seconds": 0,
+    "timed_below_five_seconds": 240
+  },
+  {
+    "architecture": "two_pass",
+    "maximum_verification_seconds": 1.5533580420014914,
+    "maximum_wall_seconds": 1.556583875004435,
+    "missing_timed_runs": 0,
+    "observed_primary_latencies": 240,
+    "planned_timed_runs": 240,
+    "planned_workloads": 24,
+    "recorded_timed_runs": 240,
+    "rules_per_domain": 75,
+    "status_counts": {
+      "ok": 240
+    },
+    "timed_at_or_above_five_seconds": 0,
+    "timed_below_five_seconds": 240
+  },
+  {
+    "architecture": "smt_only",
+    "maximum_verification_seconds": 1.7213242079888005,
+    "maximum_wall_seconds": 1.7245131249947008,
+    "missing_timed_runs": 0,
+    "observed_primary_latencies": 240,
+    "planned_timed_runs": 240,
+    "planned_workloads": 24,
+    "recorded_timed_runs": 240,
+    "rules_per_domain": 75,
+    "status_counts": {
+      "ok": 240
+    },
+    "timed_at_or_above_five_seconds": 0,
+    "timed_below_five_seconds": 240
+  },
+  {
+    "architecture": "two_pass",
+    "maximum_verification_seconds": 2.6325452089949977,
+    "maximum_wall_seconds": 2.6368026249983814,
+    "missing_timed_runs": 0,
+    "observed_primary_latencies": 240,
+    "planned_timed_runs": 240,
+    "planned_workloads": 24,
+    "recorded_timed_runs": 240,
+    "rules_per_domain": 100,
+    "status_counts": {
+      "ok": 240
+    },
+    "timed_at_or_above_five_seconds": 0,
+    "timed_below_five_seconds": 240
+  },
+  {
+    "architecture": "smt_only",
+    "maximum_verification_seconds": 2.9147412920137867,
+    "maximum_wall_seconds": 2.9188779589894693,
+    "missing_timed_runs": 0,
+    "observed_primary_latencies": 240,
+    "planned_timed_runs": 240,
+    "planned_workloads": 24,
+    "recorded_timed_runs": 240,
+    "rules_per_domain": 100,
+    "status_counts": {
+      "ok": 240
+    },
+    "timed_at_or_above_five_seconds": 0,
+    "timed_below_five_seconds": 240
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "accepted_source_fingerprint_sha256": "9dce3f333a3158f92ed98a74ec18fbbb8221a70e0af8f9987f51d7f56fb258fb",
+  "dependencies": {
+    "PyYAML": "6.0.3",
+    "Pygments": "2.21.0",
+    "attrs": "26.1.0",
+    "boto3": "1.43.114",
+    "botocore": "1.43.114",
+    "ciscoconfparse2": "0.9.18",
+    "dnspython": "2.8.0",
+    "hier-config": "2.3.1",
+    "hypothesis": "6.152.7",
+    "iniconfig": "2.3.1",
+    "jmespath": "1.1.0",
+    "libpass": "1.9.3",
+    "loguru": "0.7.3",
+    "macaddress": "2.0.2",
+    "markdown-it-py": "4.2.0",
+    "mdurl": "0.1.2",
+    "networkx": "3.7",
+    "packaging": "26.3",
+    "pip": "26.2.1",
+    "pluggy": "1.6.0",
+    "pyparsing": "3.3.2",
+    "pytest": "9.1.1",
+    "python-dateutil": "2.9.0.post0",
+    "rich": "15.0.0",
+    "s3transfer": "0.19.2",
+    "six": "1.17.0",
+    "sortedcontainers": "2.4.0",
+    "toml": "0.10.2",
+    "traitlets": "5.15.0",
+    "typeguard": "4.5.2",
+    "types-PyYAML": "6.0.12.20260906",
+    "typing_extensions": "4.16.0",
+    "urllib3": "2.8.0",
+    "z3-solver": "4.16.0.0"
+  },
+  "executable": "${REPOSITORY}/.venv/bin/python",
+  "exploratory_authorised": false,
+  "hardware": [
+    {
+      "chip_type": "Apple M5",
+      "machine_model": "Mac17,3",
+      "machine_name": "MacBook Air",
+      "number_processors": "proc 10:4:0:6",
+      "physical_memory": "16 GB"
+    }
+  ],
+  "inherited_process_limits": {
+    "RLIMIT_AS": [
+      9223372036854775807,
+      9223372036854775807
+    ],
+    "RLIMIT_CPU": [
+      9223372036854775807,
+      9223372036854775807
+    ],
+    "RLIMIT_NOFILE": [
+      1048575,
+      9223372036854775807
+    ]
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "primary_campaign_authorised": true,
+  "python": "3.13.16 (v3.13.16:cbc944f4bc5, Sep 30 2026, 16:01:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "pythonpath": "${FROZEN_CORE}/src:${BENCHMARK}",
+  "source_root": "${FROZEN_CORE}",
+  "utc": "2026-10-24T18:28:04.180210+00:00"
+}

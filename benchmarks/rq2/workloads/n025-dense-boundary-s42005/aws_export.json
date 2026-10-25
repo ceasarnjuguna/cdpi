@@ -1,0 +1,261 @@
+{
+  "SecurityGroups": [
+    {
+      "GroupId": "sg-rq2-synthetic",
+      "GroupName": "rq2-synthetic",
+      "IpPermissions": [
+        {
+          "FromPort": 5411,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5447
+        },
+        {
+          "FromPort": 5414,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5450
+        },
+        {
+          "FromPort": 5417,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5453
+        },
+        {
+          "FromPort": 5420,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5456
+        },
+        {
+          "FromPort": 5423,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5459
+        },
+        {
+          "FromPort": 5426,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5462
+        },
+        {
+          "FromPort": 5429,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5465
+        },
+        {
+          "FromPort": 5432,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5468
+        },
+        {
+          "FromPort": 5435,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5471
+        },
+        {
+          "FromPort": 5438,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5474
+        },
+        {
+          "FromPort": 5441,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5477
+        },
+        {
+          "FromPort": 5444,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5480
+        },
+        {
+          "FromPort": 5447,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5483
+        },
+        {
+          "FromPort": 5450,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5486
+        },
+        {
+          "FromPort": 5453,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5489
+        },
+        {
+          "FromPort": 5456,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5492
+        },
+        {
+          "FromPort": 5459,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5495
+        },
+        {
+          "FromPort": 5462,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5498
+        },
+        {
+          "FromPort": 5465,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5501
+        },
+        {
+          "FromPort": 5468,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5504
+        },
+        {
+          "FromPort": 5471,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5507
+        },
+        {
+          "FromPort": 5474,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5510
+        },
+        {
+          "FromPort": 5477,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5513
+        },
+        {
+          "FromPort": 5480,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5516
+        },
+        {
+          "FromPort": 5483,
+          "IpProtocol": "tcp",
+          "IpRanges": [
+            {
+              "CidrIp": "10.118.0.0/24"
+            }
+          ],
+          "ToPort": 5519
+        }
+      ],
+      "IpPermissionsEgress": []
+    }
+  ]
+}
