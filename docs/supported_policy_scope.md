@@ -16,7 +16,8 @@ retain the existing ingress assumption. Remarks and terminal `log` or
 `log-input` are non-filtering annotations, not logging-fidelity guarantees.
 Multiple equality ports, source ports, `neq`, state/TCP-flag qualifiers,
 ICMP type/code predicates, time ranges, object groups, standard and IPv6
-ACLs are explicitly unsupported. Unknown trailing tokens are never dropped.
+ACLs are explicitly unsupported. VRF-aware ACL application and routing are
+not modelled. Unknown trailing tokens are never dropped.
 Orphaned/unindented filtering entries and empty or remark-only ACLs are
 rejected. Deliberate non-empty deny-only ACLs retain their implicit deny.
 An empty applied ACL is not equivalent to such a deny-only ACL; see
@@ -39,7 +40,9 @@ undecided. `verification_status` explicitly distinguishes `conflict`,
 `conflict_free` and `inconclusive`. `verified_conflict_free` establishes
 conclusive absence within the checked scope; a result can have both
 confirmed findings and UNKNOWN.
-These guarantees remain within the graph/SMT scope and estate assumptions.
+These guarantees remain within the graph/SMT scope and estate assumptions:
+results are exact for the supported construct subset, but no formal
+soundness proof of the encoding was established.
 Only cloud permits with a same-direction on-prem policy are compared.
 `uncompared_cloud_permits` counts the others and `comparison_scope` is
 `partial` when that count is nonzero. `verified_conflict_free` retains its
@@ -58,7 +61,9 @@ The B/D synthesis runners retain unsupported repairs in their attempt
 denominator and distinguish eligible findings, attempts and inconclusive
 original evaluations. RQ4 manual-fix judgement also rejects undecided
 post-repair verification. A category-specific success remains a target
-result, not proof that every policy direction is consistent.
+result, not proof that every policy direction is consistent. Target
+elimination, strict success and full-pair conflict-freedom are defined in
+[Accepted results](results-summary.md#terms-used-throughout).
 
 Legacy B/D repair returns `unsupported` with a reason when its chosen edit
 would narrow all-traffic or ICMP ports, which the CPM cannot represent.

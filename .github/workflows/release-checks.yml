@@ -1,0 +1,53 @@
+# Read-only checks for documentation and evidence changes.
+# Runs no evaluation, needs no secrets or cloud credentials, and excludes the
+# tests that regenerate or partition a corpus or exercise AWS realisation.
+name: Release checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # history is needed to compare recorded files with b310a25
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Pre-publication scan
+        run: python -B tools/release_check.py
+
+      - name: Recorded evidence, frozen core and RQ1-RQ4 figures
+        run: python -B tools/verify_recorded_evidence.py
+
+      - name: RQ2 package and workloads
+        run: python -B benchmarks/rq2/reproduce.py verify
+
+      - name: Install recorded dependency versions
+        run: python -m pip install -r benchmarks/rq2/requirements-frozen.txt
+
+      - name: Routine tests (synthetic fixtures and development pairs only)
+        env:
+          PYTHONPATH: src
+        run: >-
+          python -B -m pytest tests -q -p no:cacheprovider
+          --ignore=tests/test_o1_corpus.py
+          --ignore=tests/test_o1_partition.py
+          --ignore=tests/test_o1_realise.py
+
+      - name: Offline demonstration
+        run: python -B demo.py

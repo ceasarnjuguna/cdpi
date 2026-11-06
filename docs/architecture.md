@@ -31,13 +31,30 @@ visible even when another query confirms a finding. An empty finding list
 establishes absence only when the relevant queries are conclusive, with
 coverage reported separately.
 
+Each repair changes one domain. B and D repairs tighten the AWS Security
+Group only: Z3 Optimize chooses among removing or narrowing the offending
+permissions under lexicographic soft constraints, and never widens a permit
+or edits the ACL. C repairs change the Cisco ACL only: a deterministic
+reorder or removal, accepted with a certificate that the effective permit
+set does not grow. No repair edits both domains at once.
+
 Original RQ3 starts each repair from the original pair. Shadow repair can
 expose an existing B disagreement while shrinking the effective permit set.
-Its category-specific success therefore differs from a repaired pair with
-no findings. The experimental precise-repair module has a separate contract
-and is excluded from the original 77 attempts.
+Its category-specific success (target eliminated) therefore differs from
+strict success and from a repaired pair with no findings; see
+[Accepted results](results-summary.md#terms-used-throughout). The
+experimental precise-repair module has a separate contract and is excluded
+from the original 77 attempts.
+
+Emitters re-parse full-policy artefacts (the complete SG export and the
+replacement ACL) and check CPM round-trip fidelity. The AWS
+revoke/authorise deltas are generated without that internal round trip.
+Neither check is a deployment test on Cisco or AWS.
 
 This diagram was checked against `parsers`, `graph_pass`, `smt_pass`,
-`synth_pass`, `shadow_pass`, `reverify` and `emitters` for this release.
-The older `architecture.png` is retained as a historical asset; this diagram
-is the current account.
+`synth_pass`, `shadow_pass`, `reverify` and `emitters`; apart from the
+optional precise-repair exports, those modules are identical at `b310a25`
+and on `main`. The
+older `architecture.png` is retained as a historical asset: it shows MaxSMT
+repair for every category and a round trip for AWS deltas, neither of which
+matches the evaluated code. This page is the current account.

@@ -1,5 +1,13 @@
 # Independent technical-review instrument
 
+> **Status (November 2026).** The submission deadline and withdrawal
+> cutoff described below have passed. This repository holds the instrument
+> only; it contains no responses and cannot show their final
+> administrative status. The agreement figures are those reported in the
+> dissertation and are supplementary technical validation. Sections that
+> describe open windows record the state when the instrument was packaged
+> on 25 October 2026.
+
 This is the separate application used for the supplementary reviewer
 assessment. It is not an extension of `scripts/label_corpus.py`. The
 instrument records observations, relevant rule references, primary and
