@@ -1,0 +1,117 @@
+{
+  "comparison_scope": {
+    "partial": 90
+  },
+  "findings_by_category": {
+    "B": 33,
+    "C": 32,
+    "D": 22
+  },
+  "findings_total": 87,
+  "frozen_cdpi_module": "/Users/admin/Documents/CDPI-Research-Evidence/dev-reproduction-20261105T090120Z-31b4c38d/workspace/src/cdpi/__init__.py",
+  "historical_pairs_csv_vs_reproduced_shared_field_differences": [],
+  "historical_summary_vs_reproduced_differences": [],
+  "identity_B": {
+    "added": [],
+    "historical": 33,
+    "missing": [],
+    "reproduced": 33
+  },
+  "identity_C_all_32": {
+    "added": [],
+    "historical_comprehensive014": 32,
+    "missing": [],
+    "reproduced": 32
+  },
+  "identity_C_primary_vs_synth_c_csv": {
+    "historical": 22,
+    "missing": []
+  },
+  "identity_D": {
+    "added": [],
+    "historical": 22,
+    "missing": [],
+    "reproduced": 22
+  },
+  "labelled": {
+    "A": 23,
+    "B": 23,
+    "C": 22,
+    "D": 22
+  },
+  "material_discrepancy": false,
+  "metrics": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tn": 23,
+    "tp": 67
+  },
+  "outcomes": {
+    "TN": 23,
+    "TP": 67
+  },
+  "pairs": 90,
+  "reproduced_csv_vs_driver_rescoring_differences": [],
+  "reproduced_summary_rows_added_since_july": [
+    "pairs_partially_compared",
+    "pairs_unscored_inconclusive",
+    "pairs_verification_inconclusive"
+  ],
+  "secondary_C_detected_not_attempted": [
+    [
+      "B02",
+      "HYBRID-B02:3:permit tcp 10.2.149.0 0.0.0.255 172.16.72.0 0.0.0.255 eq 3389"
+    ],
+    [
+      "B03",
+      "HYBRID-B03:8:permit tcp 10.1.187.0 0.0.0.255 172.16.51.0 0.0.0.255 eq 3389"
+    ],
+    [
+      "B09",
+      "HYBRID-B09:4:permit tcp 10.2.76.0 0.0.0.255 172.16.162.0 0.0.0.255 eq 3389"
+    ],
+    [
+      "B10",
+      "HYBRID-B10:6:permit tcp 10.0.6.0 0.0.0.255 172.16.6.0 0.0.0.255 eq 3389"
+    ],
+    [
+      "B11",
+      "HYBRID-B11:1:permit tcp 10.1.228.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 22"
+    ],
+    [
+      "B12",
+      "HYBRID-B12:4:permit tcp 10.2.67.0 0.0.0.255 172.16.158.0 0.0.0.255 eq 22"
+    ],
+    [
+      "B14",
+      "HYBRID-B14:8:permit tcp 10.1.35.0 0.0.0.255 172.16.179.0 0.0.0.255 eq 3306"
+    ],
+    [
+      "B17",
+      "HYBRID-B17:3:permit tcp 10.0.155.0 0.0.0.255 172.16.55.0 0.0.0.255 eq 22"
+    ],
+    [
+      "B20",
+      "HYBRID-B20:3:permit tcp 10.2.180.0 0.0.0.255 172.16.150.0 0.0.0.255 eq 22"
+    ],
+    [
+      "B21",
+      "HYBRID-B21:7:permit tcp 10.2.102.0 0.0.0.255 172.16.222.0 0.0.0.255 eq 3306"
+    ]
+  ],
+  "secondary_C_matches_comprehensive014": true,
+  "solver_results_total": {
+    "sat": 67,
+    "unsat": 743
+  },
+  "uncompared_cloud_permits_total": 90,
+  "undecided_total": 0,
+  "verification_status": {
+    "conflict": 67,
+    "conflict_free": 23
+  },
+  "z3": "Z3 4.16.0.0"
+}

@@ -1,5 +1,14 @@
 # Manual repair reference card (O4 baseline experiment)
 
+> **Historical instrument.** This card is reproduced as it was used in the
+> July 2026 RQ4 manual experiment and is not a current procedure. Its
+> "resolved" rule below did not count a revealed cross-domain conflict as a
+> failure. The accepted RQ4 results also report the strict no-new-finding
+> criterion, under which 3/10 manual fixes succeed; see
+> [Accepted results](results-summary.md#rq4-manual-and-automated-effort).
+> Its AWS CLI templates are syntax examples only; the experiment recorded
+> fixes as files, and its tooling makes no AWS calls.
+
 The legal, security-preserving repair moves per conflict category, with
 the exact syntax the tool itself emits. The manual-baseline operator may
 use ONLY these moves; anything that widens reachable traffic is out of

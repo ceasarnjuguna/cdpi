@@ -1,0 +1,3066 @@
+[
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B01",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 5
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-00dfbb93db84a1463/ingress[1]: 0.0.0.0/0",
+      "HYBRID-B01:0:deny tcp any 172.16.146.0 0.0.0.255 eq 5432"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B02",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B02:0:deny tcp any 172.16.72.0 0.0.0.255 eq 3389",
+          "HYBRID-B02:3:permit tcp 10.2.149.0 0.0.0.255 172.16.72.0 0.0.0.255 eq 3389"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0fa4bc1bf87ee9259/ingress[6]: 10.2.149.0/24",
+      "HYBRID-B02:0:deny tcp any 172.16.72.0 0.0.0.255 eq 3389"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 1,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B02",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B02:0:deny tcp any 172.16.72.0 0.0.0.255 eq 3389",
+          "HYBRID-B02:3:permit tcp 10.2.149.0 0.0.0.255 172.16.72.0 0.0.0.255 eq 3389"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0fa4bc1bf87ee9259/ingress[7]: 0.0.0.0/0",
+      "HYBRID-B02:0:deny tcp any 172.16.72.0 0.0.0.255 eq 3389"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B03",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B03:0:deny tcp any 172.16.51.0 0.0.0.255 eq 3389",
+          "HYBRID-B03:8:permit tcp 10.1.187.0 0.0.0.255 172.16.51.0 0.0.0.255 eq 3389"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-066aa7f7f60becab4/ingress[8]: 10.1.187.0/24",
+      "HYBRID-B03:0:deny tcp any 172.16.51.0 0.0.0.255 eq 3389"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 1,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B03",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B03:0:deny tcp any 172.16.51.0 0.0.0.255 eq 3389",
+          "HYBRID-B03:8:permit tcp 10.1.187.0 0.0.0.255 172.16.51.0 0.0.0.255 eq 3389"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-066aa7f7f60becab4/ingress[9]: 0.0.0.0/0",
+      "HYBRID-B03:0:deny tcp any 172.16.51.0 0.0.0.255 eq 3389"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B05",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 8
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-04d9878ced7597948/ingress[7]: 0.0.0.0/0",
+      "HYBRID-B05:0:deny tcp any 172.16.120.0 0.0.0.255 eq 3306"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B06",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 5
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-02b0698fe97f67e8c/ingress[3]: 0.0.0.0/0",
+      "HYBRID-B06:0:deny tcp any 172.16.140.0 0.0.0.255 eq 3306"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B07",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 8
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0181ed6283b35f707/ingress[1]: 0.0.0.0/0",
+      "HYBRID-B07:0:deny tcp any 172.16.119.0 0.0.0.255 eq 5432"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B08",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 5
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0c2dc9c951e6a0c85/ingress[0]: 0.0.0.0/0",
+      "HYBRID-B08:0:deny tcp any 172.16.54.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B09",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B09:0:deny tcp any 172.16.162.0 0.0.0.255 eq 3389",
+          "HYBRID-B09:4:permit tcp 10.2.76.0 0.0.0.255 172.16.162.0 0.0.0.255 eq 3389"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-08f880d866e5511d4/ingress[5]: 10.2.76.0/24",
+      "HYBRID-B09:0:deny tcp any 172.16.162.0 0.0.0.255 eq 3389"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 1,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B09",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B09:0:deny tcp any 172.16.162.0 0.0.0.255 eq 3389",
+          "HYBRID-B09:4:permit tcp 10.2.76.0 0.0.0.255 172.16.162.0 0.0.0.255 eq 3389"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-08f880d866e5511d4/ingress[6]: 0.0.0.0/0",
+      "HYBRID-B09:0:deny tcp any 172.16.162.0 0.0.0.255 eq 3389"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B10",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B10:0:deny tcp any 172.16.6.0 0.0.0.255 eq 3389",
+          "HYBRID-B10:6:permit tcp 10.0.6.0 0.0.0.255 172.16.6.0 0.0.0.255 eq 3389"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0915b8a35fdf174ff/ingress[5]: 10.0.6.0/24",
+      "HYBRID-B10:0:deny tcp any 172.16.6.0 0.0.0.255 eq 3389"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 1,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B10",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B10:0:deny tcp any 172.16.6.0 0.0.0.255 eq 3389",
+          "HYBRID-B10:6:permit tcp 10.0.6.0 0.0.0.255 172.16.6.0 0.0.0.255 eq 3389"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0915b8a35fdf174ff/ingress[6]: 0.0.0.0/0",
+      "HYBRID-B10:0:deny tcp any 172.16.6.0 0.0.0.255 eq 3389"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B11",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B11:0:deny tcp any 172.16.87.0 0.0.0.255 eq 22",
+          "HYBRID-B11:1:permit tcp 10.1.228.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 22"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-045146dd5ead98107/ingress[4]: 10.1.228.0/24",
+      "HYBRID-B11:0:deny tcp any 172.16.87.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 1,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B11",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B11:0:deny tcp any 172.16.87.0 0.0.0.255 eq 22",
+          "HYBRID-B11:1:permit tcp 10.1.228.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 22"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-045146dd5ead98107/ingress[5]: 0.0.0.0/0",
+      "HYBRID-B11:0:deny tcp any 172.16.87.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B12",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B12:0:deny tcp any 172.16.158.0 0.0.0.255 eq 22",
+          "HYBRID-B12:4:permit tcp 10.2.67.0 0.0.0.255 172.16.158.0 0.0.0.255 eq 22"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 5
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-01973cbe90792e2c4/ingress[3]: 10.2.67.0/24",
+      "HYBRID-B12:0:deny tcp any 172.16.158.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 1,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B12",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B12:0:deny tcp any 172.16.158.0 0.0.0.255 eq 22",
+          "HYBRID-B12:4:permit tcp 10.2.67.0 0.0.0.255 172.16.158.0 0.0.0.255 eq 22"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 5
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-01973cbe90792e2c4/ingress[4]: 0.0.0.0/0",
+      "HYBRID-B12:0:deny tcp any 172.16.158.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B13",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 8
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-06dd590195353b69b/ingress[4]: 0.0.0.0/0",
+      "HYBRID-B13:0:deny tcp any 172.16.173.0 0.0.0.255 eq 23"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B14",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B14:0:deny tcp any 172.16.179.0 0.0.0.255 eq 3306",
+          "HYBRID-B14:8:permit tcp 10.1.35.0 0.0.0.255 172.16.179.0 0.0.0.255 eq 3306"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0e793701253f02b77/ingress[5]: 10.1.35.0/24",
+      "HYBRID-B14:0:deny tcp any 172.16.179.0 0.0.0.255 eq 3306"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 1,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B14",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B14:0:deny tcp any 172.16.179.0 0.0.0.255 eq 3306",
+          "HYBRID-B14:8:permit tcp 10.1.35.0 0.0.0.255 172.16.179.0 0.0.0.255 eq 3306"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0e793701253f02b77/ingress[6]: 0.0.0.0/0",
+      "HYBRID-B14:0:deny tcp any 172.16.179.0 0.0.0.255 eq 3306"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B15",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 7
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0ff7303e598f5698b/ingress[2]: 0.0.0.0/0",
+      "HYBRID-B15:0:deny tcp any 172.16.145.0 0.0.0.255 eq 23"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B16",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0f0e756dc2679866d/ingress[1]: 0.0.0.0/0",
+      "HYBRID-B16:0:deny tcp any 172.16.123.0 0.0.0.255 eq 5432"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B17",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B17:0:deny tcp any 172.16.55.0 0.0.0.255 eq 22",
+          "HYBRID-B17:3:permit tcp 10.0.155.0 0.0.0.255 172.16.55.0 0.0.0.255 eq 22"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-02473e73c83850a3e/ingress[3]: 10.0.155.0/24",
+      "HYBRID-B17:0:deny tcp any 172.16.55.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 1,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B17",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B17:0:deny tcp any 172.16.55.0 0.0.0.255 eq 22",
+          "HYBRID-B17:3:permit tcp 10.0.155.0 0.0.0.255 172.16.55.0 0.0.0.255 eq 22"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-02473e73c83850a3e/ingress[4]: 0.0.0.0/0",
+      "HYBRID-B17:0:deny tcp any 172.16.55.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B18",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 5
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0a51a02bf5d714be0/ingress[0]: 0.0.0.0/0",
+      "HYBRID-B18:0:deny tcp any 172.16.231.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B19",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 7
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-05e7f2ed372c688e7/ingress[5]: 0.0.0.0/0",
+      "HYBRID-B19:0:deny tcp any 172.16.155.0 0.0.0.255 eq 3389"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B20",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B20:0:deny tcp any 172.16.150.0 0.0.0.255 eq 22",
+          "HYBRID-B20:3:permit tcp 10.2.180.0 0.0.0.255 172.16.150.0 0.0.0.255 eq 22"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0a1ed885a76298514/ingress[3]: 10.2.180.0/24",
+      "HYBRID-B20:0:deny tcp any 172.16.150.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 1,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B20",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B20:0:deny tcp any 172.16.150.0 0.0.0.255 eq 22",
+          "HYBRID-B20:3:permit tcp 10.2.180.0 0.0.0.255 172.16.150.0 0.0.0.255 eq 22"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0a1ed885a76298514/ingress[4]: 0.0.0.0/0",
+      "HYBRID-B20:0:deny tcp any 172.16.150.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B21",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B21:0:deny tcp any 172.16.222.0 0.0.0.255 eq 3306",
+          "HYBRID-B21:7:permit tcp 10.2.102.0 0.0.0.255 172.16.222.0 0.0.0.255 eq 3306"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-000ff40f49f334d5d/ingress[7]: 10.2.102.0/24",
+      "HYBRID-B21:0:deny tcp any 172.16.222.0 0.0.0.255 eq 3306"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 1,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B21",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "C",
+        "rules": [
+          "HYBRID-B21:0:deny tcp any 172.16.222.0 0.0.0.255 eq 3306",
+          "HYBRID-B21:7:permit tcp 10.2.102.0 0.0.0.255 172.16.222.0 0.0.0.255 eq 3306"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-000ff40f49f334d5d/ingress[8]: 0.0.0.0/0",
+      "HYBRID-B21:0:deny tcp any 172.16.222.0 0.0.0.255 eq 3306"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B23",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 8
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-005b095c4a436d2ae/ingress[2]: 0.0.0.0/0",
+      "HYBRID-B23:0:deny tcp any 172.16.72.0 0.0.0.255 eq 5432"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B24",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-050b42b495271595b/ingress[4]: 0.0.0.0/0",
+      "HYBRID-B24:0:deny tcp any 172.16.178.0 0.0.0.255 eq 3306"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "B",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "B25",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0d8c1ed6681fc3d9e/ingress[2]: 0.0.0.0/0",
+      "HYBRID-B25:0:deny tcp any 172.16.225.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-07d9411321d382450/ingress[5]: 10.5.187.0/24",
+          "HYBRID-C01:6:deny tcp 10.5.187.0 0.0.0.255 172.16.253.0 0.0.0.255 eq 143"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C01:6:deny tcp 10.5.187.0 0.0.0.255 172.16.253.0 0.0.0.255 eq 143"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C01",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-07d9411321d382450/ingress[5]: 10.5.187.0/24",
+          "HYBRID-C01:6:deny tcp 10.5.187.0 0.0.0.255 172.16.253.0 0.0.0.255 eq 143"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C01:6:deny tcp 10.5.187.0 0.0.0.255 172.16.253.0 0.0.0.255 eq 143"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C01:0:permit tcp 10.5.187.0 0.0.0.255 172.16.253.0 0.0.0.255 range 1 1024",
+      "HYBRID-C01:6:deny tcp 10.5.187.0 0.0.0.255 172.16.253.0 0.0.0.255 eq 143"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-043781c7c3c288746/ingress[9]: 10.3.196.0/24",
+          "HYBRID-C02:10:deny tcp 10.3.196.0 0.0.0.255 172.16.159.0 0.0.0.255 eq 110"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C02:10:deny tcp 10.3.196.0 0.0.0.255 172.16.159.0 0.0.0.255 eq 110"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C02",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-043781c7c3c288746/ingress[9]: 10.3.196.0/24",
+          "HYBRID-C02:10:deny tcp 10.3.196.0 0.0.0.255 172.16.159.0 0.0.0.255 eq 110"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 10
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C02:10:deny tcp 10.3.196.0 0.0.0.255 172.16.159.0 0.0.0.255 eq 110"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C02:0:permit tcp 10.3.196.0 0.0.0.255 172.16.159.0 0.0.0.255 range 1 1024",
+      "HYBRID-C02:10:deny tcp 10.3.196.0 0.0.0.255 172.16.159.0 0.0.0.255 eq 110"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-0f4f2154b691f2b5a/ingress[8]: 10.4.204.0/24",
+          "HYBRID-C03:9:deny tcp 10.4.204.0 0.0.0.255 172.16.148.0 0.0.0.255 eq 389"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C03:9:deny tcp 10.4.204.0 0.0.0.255 172.16.148.0 0.0.0.255 eq 389"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C03",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-0f4f2154b691f2b5a/ingress[8]: 10.4.204.0/24",
+          "HYBRID-C03:9:deny tcp 10.4.204.0 0.0.0.255 172.16.148.0 0.0.0.255 eq 389"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C03:9:deny tcp 10.4.204.0 0.0.0.255 172.16.148.0 0.0.0.255 eq 389"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C03:0:permit tcp 10.4.204.0 0.0.0.255 172.16.148.0 0.0.0.255 range 1 1024",
+      "HYBRID-C03:9:deny tcp 10.4.204.0 0.0.0.255 172.16.148.0 0.0.0.255 eq 389"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-042004b24e78fea67/ingress[8]: 10.5.123.0/24",
+          "HYBRID-C04:9:deny tcp 10.5.123.0 0.0.0.255 172.16.66.0 0.0.0.255 eq 636"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C04:9:deny tcp 10.5.123.0 0.0.0.255 172.16.66.0 0.0.0.255 eq 636"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C04",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-042004b24e78fea67/ingress[8]: 10.5.123.0/24",
+          "HYBRID-C04:9:deny tcp 10.5.123.0 0.0.0.255 172.16.66.0 0.0.0.255 eq 636"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C04:9:deny tcp 10.5.123.0 0.0.0.255 172.16.66.0 0.0.0.255 eq 636"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C04:0:permit tcp 10.5.123.0 0.0.0.255 172.16.66.0 0.0.0.255 range 1 1024",
+      "HYBRID-C04:9:deny tcp 10.5.123.0 0.0.0.255 172.16.66.0 0.0.0.255 eq 636"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-0dc76e89ff617b297/ingress[8]: 10.5.42.0/24",
+          "HYBRID-C05:9:deny tcp 10.5.42.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 22"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C05:9:deny tcp 10.5.42.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 22"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C05",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-0dc76e89ff617b297/ingress[8]: 10.5.42.0/24",
+          "HYBRID-C05:9:deny tcp 10.5.42.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 22"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C05:9:deny tcp 10.5.42.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 22"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C05:0:permit tcp 10.5.42.0 0.0.0.255 172.16.131.0 0.0.0.255 range 1 1024",
+      "HYBRID-C05:9:deny tcp 10.5.42.0 0.0.0.255 172.16.131.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-0e567a818160d5a63/ingress[9]: 10.3.22.0/24",
+          "HYBRID-C06:10:deny tcp 10.3.22.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 23"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C06:10:deny tcp 10.3.22.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 23"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C06",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-0e567a818160d5a63/ingress[9]: 10.3.22.0/24",
+          "HYBRID-C06:10:deny tcp 10.3.22.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 23"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 10
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C06:10:deny tcp 10.3.22.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 23"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C06:0:permit tcp 10.3.22.0 0.0.0.255 172.16.87.0 0.0.0.255 range 1 1024",
+      "HYBRID-C06:10:deny tcp 10.3.22.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 23"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-011c41b3ec5fb6c2e/ingress[6]: 10.3.45.0/24",
+          "HYBRID-C07:7:deny tcp 10.3.45.0 0.0.0.255 172.16.251.0 0.0.0.255 eq 993"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C07:7:deny tcp 10.3.45.0 0.0.0.255 172.16.251.0 0.0.0.255 eq 993"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C07",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-011c41b3ec5fb6c2e/ingress[6]: 10.3.45.0/24",
+          "HYBRID-C07:7:deny tcp 10.3.45.0 0.0.0.255 172.16.251.0 0.0.0.255 eq 993"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 7
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C07:7:deny tcp 10.3.45.0 0.0.0.255 172.16.251.0 0.0.0.255 eq 993"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C07:0:permit tcp 10.3.45.0 0.0.0.255 172.16.251.0 0.0.0.255 range 1 1024",
+      "HYBRID-C07:7:deny tcp 10.3.45.0 0.0.0.255 172.16.251.0 0.0.0.255 eq 993"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-056a331dd06f4018d/ingress[8]: 10.4.167.0/24",
+          "HYBRID-C08:9:deny tcp 10.4.167.0 0.0.0.255 172.16.196.0 0.0.0.255 eq 110"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C08:9:deny tcp 10.4.167.0 0.0.0.255 172.16.196.0 0.0.0.255 eq 110"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C08",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-056a331dd06f4018d/ingress[8]: 10.4.167.0/24",
+          "HYBRID-C08:9:deny tcp 10.4.167.0 0.0.0.255 172.16.196.0 0.0.0.255 eq 110"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C08:9:deny tcp 10.4.167.0 0.0.0.255 172.16.196.0 0.0.0.255 eq 110"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C08:0:permit tcp 10.4.167.0 0.0.0.255 172.16.196.0 0.0.0.255 range 1 1024",
+      "HYBRID-C08:9:deny tcp 10.4.167.0 0.0.0.255 172.16.196.0 0.0.0.255 eq 110"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-0132fb1c800187756/ingress[7]: 10.5.221.0/24",
+          "HYBRID-C09:8:deny tcp 10.5.221.0 0.0.0.255 172.16.41.0 0.0.0.255 eq 22"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C09:8:deny tcp 10.5.221.0 0.0.0.255 172.16.41.0 0.0.0.255 eq 22"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C09",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-0132fb1c800187756/ingress[7]: 10.5.221.0/24",
+          "HYBRID-C09:8:deny tcp 10.5.221.0 0.0.0.255 172.16.41.0 0.0.0.255 eq 22"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 8
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C09:8:deny tcp 10.5.221.0 0.0.0.255 172.16.41.0 0.0.0.255 eq 22"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C09:0:permit tcp 10.5.221.0 0.0.0.255 172.16.41.0 0.0.0.255 range 1 1024",
+      "HYBRID-C09:8:deny tcp 10.5.221.0 0.0.0.255 172.16.41.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-0c3584973e38c5d67/ingress[5]: 10.3.57.0/24",
+          "HYBRID-C10:6:deny tcp 10.3.57.0 0.0.0.255 172.16.39.0 0.0.0.255 eq 80"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C10:6:deny tcp 10.3.57.0 0.0.0.255 172.16.39.0 0.0.0.255 eq 80"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C10",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-0c3584973e38c5d67/ingress[5]: 10.3.57.0/24",
+          "HYBRID-C10:6:deny tcp 10.3.57.0 0.0.0.255 172.16.39.0 0.0.0.255 eq 80"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C10:6:deny tcp 10.3.57.0 0.0.0.255 172.16.39.0 0.0.0.255 eq 80"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C10:0:permit tcp 10.3.57.0 0.0.0.255 172.16.39.0 0.0.0.255 range 1 1024",
+      "HYBRID-C10:6:deny tcp 10.3.57.0 0.0.0.255 172.16.39.0 0.0.0.255 eq 80"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-0ee4cf33e3b5fc854/ingress[8]: 10.5.16.0/24",
+          "HYBRID-C12:9:deny tcp 10.5.16.0 0.0.0.255 172.16.152.0 0.0.0.255 eq 636"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C12:9:deny tcp 10.5.16.0 0.0.0.255 172.16.152.0 0.0.0.255 eq 636"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C12",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-0ee4cf33e3b5fc854/ingress[8]: 10.5.16.0/24",
+          "HYBRID-C12:9:deny tcp 10.5.16.0 0.0.0.255 172.16.152.0 0.0.0.255 eq 636"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C12:9:deny tcp 10.5.16.0 0.0.0.255 172.16.152.0 0.0.0.255 eq 636"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C12:0:permit tcp 10.5.16.0 0.0.0.255 172.16.152.0 0.0.0.255 range 1 1024",
+      "HYBRID-C12:9:deny tcp 10.5.16.0 0.0.0.255 172.16.152.0 0.0.0.255 eq 636"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-055474aad34cac4ed/ingress[9]: 10.4.182.0/24",
+          "HYBRID-C13:10:deny tcp 10.4.182.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 389"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C13:10:deny tcp 10.4.182.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 389"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C13",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-055474aad34cac4ed/ingress[9]: 10.4.182.0/24",
+          "HYBRID-C13:10:deny tcp 10.4.182.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 389"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 10
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C13:10:deny tcp 10.4.182.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 389"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C13:0:permit tcp 10.4.182.0 0.0.0.255 172.16.132.0 0.0.0.255 range 1 1024",
+      "HYBRID-C13:10:deny tcp 10.4.182.0 0.0.0.255 172.16.132.0 0.0.0.255 eq 389"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-0348af84dd777765c/ingress[9]: 10.3.183.0/24",
+          "HYBRID-C14:10:deny tcp 10.3.183.0 0.0.0.255 172.16.144.0 0.0.0.255 eq 23"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C14:10:deny tcp 10.3.183.0 0.0.0.255 172.16.144.0 0.0.0.255 eq 23"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C14",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-0348af84dd777765c/ingress[9]: 10.3.183.0/24",
+          "HYBRID-C14:10:deny tcp 10.3.183.0 0.0.0.255 172.16.144.0 0.0.0.255 eq 23"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 10
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C14:10:deny tcp 10.3.183.0 0.0.0.255 172.16.144.0 0.0.0.255 eq 23"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C14:0:permit tcp 10.3.183.0 0.0.0.255 172.16.144.0 0.0.0.255 range 1 1024",
+      "HYBRID-C14:10:deny tcp 10.3.183.0 0.0.0.255 172.16.144.0 0.0.0.255 eq 23"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-039ace9adf977ab16/ingress[6]: 10.5.77.0/24",
+          "HYBRID-C16:7:deny tcp 10.5.77.0 0.0.0.255 172.16.114.0 0.0.0.255 eq 110"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C16:7:deny tcp 10.5.77.0 0.0.0.255 172.16.114.0 0.0.0.255 eq 110"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C16",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-039ace9adf977ab16/ingress[6]: 10.5.77.0/24",
+          "HYBRID-C16:7:deny tcp 10.5.77.0 0.0.0.255 172.16.114.0 0.0.0.255 eq 110"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 7
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C16:7:deny tcp 10.5.77.0 0.0.0.255 172.16.114.0 0.0.0.255 eq 110"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C16:0:permit tcp 10.5.77.0 0.0.0.255 172.16.114.0 0.0.0.255 range 1 1024",
+      "HYBRID-C16:7:deny tcp 10.5.77.0 0.0.0.255 172.16.114.0 0.0.0.255 eq 110"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-0c77c6e8eca7cc957/ingress[8]: 10.5.100.0/24",
+          "HYBRID-C17:9:deny tcp 10.5.100.0 0.0.0.255 172.16.216.0 0.0.0.255 eq 80"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C17:9:deny tcp 10.5.100.0 0.0.0.255 172.16.216.0 0.0.0.255 eq 80"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C17",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-0c77c6e8eca7cc957/ingress[8]: 10.5.100.0/24",
+          "HYBRID-C17:9:deny tcp 10.5.100.0 0.0.0.255 172.16.216.0 0.0.0.255 eq 80"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C17:9:deny tcp 10.5.100.0 0.0.0.255 172.16.216.0 0.0.0.255 eq 80"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C17:0:permit tcp 10.5.100.0 0.0.0.255 172.16.216.0 0.0.0.255 range 1 1024",
+      "HYBRID-C17:9:deny tcp 10.5.100.0 0.0.0.255 172.16.216.0 0.0.0.255 eq 80"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-0b74ddc498ecf412c/ingress[5]: 10.3.53.0/24",
+          "HYBRID-C18:6:deny tcp 10.3.53.0 0.0.0.255 172.16.158.0 0.0.0.255 eq 22"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C18:6:deny tcp 10.3.53.0 0.0.0.255 172.16.158.0 0.0.0.255 eq 22"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C18",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-0b74ddc498ecf412c/ingress[5]: 10.3.53.0/24",
+          "HYBRID-C18:6:deny tcp 10.3.53.0 0.0.0.255 172.16.158.0 0.0.0.255 eq 22"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C18:6:deny tcp 10.3.53.0 0.0.0.255 172.16.158.0 0.0.0.255 eq 22"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C18:0:permit tcp 10.3.53.0 0.0.0.255 172.16.158.0 0.0.0.255 range 1 1024",
+      "HYBRID-C18:6:deny tcp 10.3.53.0 0.0.0.255 172.16.158.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-054dbf5ea72c93945/ingress[7]: 10.4.64.0/24",
+          "HYBRID-C19:8:deny tcp 10.4.64.0 0.0.0.255 172.16.11.0 0.0.0.255 eq 143"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C19:8:deny tcp 10.4.64.0 0.0.0.255 172.16.11.0 0.0.0.255 eq 143"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C19",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-054dbf5ea72c93945/ingress[7]: 10.4.64.0/24",
+          "HYBRID-C19:8:deny tcp 10.4.64.0 0.0.0.255 172.16.11.0 0.0.0.255 eq 143"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 8
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C19:8:deny tcp 10.4.64.0 0.0.0.255 172.16.11.0 0.0.0.255 eq 143"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C19:0:permit tcp 10.4.64.0 0.0.0.255 172.16.11.0 0.0.0.255 range 1 1024",
+      "HYBRID-C19:8:deny tcp 10.4.64.0 0.0.0.255 172.16.11.0 0.0.0.255 eq 143"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-0c7005d14e1205661/ingress[5]: 10.3.45.0/24",
+          "HYBRID-C20:6:deny tcp 10.3.45.0 0.0.0.255 172.16.215.0 0.0.0.255 eq 23"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C20:6:deny tcp 10.3.45.0 0.0.0.255 172.16.215.0 0.0.0.255 eq 23"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C20",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-0c7005d14e1205661/ingress[5]: 10.3.45.0/24",
+          "HYBRID-C20:6:deny tcp 10.3.45.0 0.0.0.255 172.16.215.0 0.0.0.255 eq 23"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C20:6:deny tcp 10.3.45.0 0.0.0.255 172.16.215.0 0.0.0.255 eq 23"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C20:0:permit tcp 10.3.45.0 0.0.0.255 172.16.215.0 0.0.0.255 range 1 1024",
+      "HYBRID-C20:6:deny tcp 10.3.45.0 0.0.0.255 172.16.215.0 0.0.0.255 eq 23"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-03013fd29ea114e32/ingress[8]: 10.5.194.0/24",
+          "HYBRID-C21:9:deny tcp 10.5.194.0 0.0.0.255 172.16.173.0 0.0.0.255 eq 143"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C21:9:deny tcp 10.5.194.0 0.0.0.255 172.16.173.0 0.0.0.255 eq 143"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C21",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-03013fd29ea114e32/ingress[8]: 10.5.194.0/24",
+          "HYBRID-C21:9:deny tcp 10.5.194.0 0.0.0.255 172.16.173.0 0.0.0.255 eq 143"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C21:9:deny tcp 10.5.194.0 0.0.0.255 172.16.173.0 0.0.0.255 eq 143"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C21:0:permit tcp 10.5.194.0 0.0.0.255 172.16.173.0 0.0.0.255 range 1 1024",
+      "HYBRID-C21:9:deny tcp 10.5.194.0 0.0.0.255 172.16.173.0 0.0.0.255 eq 143"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-0d8b0a592293ba504/ingress[5]: 10.5.231.0/24",
+          "HYBRID-C22:6:deny tcp 10.5.231.0 0.0.0.255 172.16.83.0 0.0.0.255 eq 22"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C22:6:deny tcp 10.5.231.0 0.0.0.255 172.16.83.0 0.0.0.255 eq 22"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C22",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-0d8b0a592293ba504/ingress[5]: 10.5.231.0/24",
+          "HYBRID-C22:6:deny tcp 10.5.231.0 0.0.0.255 172.16.83.0 0.0.0.255 eq 22"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C22:6:deny tcp 10.5.231.0 0.0.0.255 172.16.83.0 0.0.0.255 eq 22"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C22:0:permit tcp 10.5.231.0 0.0.0.255 172.16.83.0 0.0.0.255 range 1 1024",
+      "HYBRID-C22:6:deny tcp 10.5.231.0 0.0.0.255 172.16.83.0 0.0.0.255 eq 22"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-04c14857d510bdad7/ingress[9]: 10.4.66.0/24",
+          "HYBRID-C24:10:deny tcp 10.4.66.0 0.0.0.255 172.16.111.0 0.0.0.255 eq 110"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C24:10:deny tcp 10.4.66.0 0.0.0.255 172.16.111.0 0.0.0.255 eq 110"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C24",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-04c14857d510bdad7/ingress[9]: 10.4.66.0/24",
+          "HYBRID-C24:10:deny tcp 10.4.66.0 0.0.0.255 172.16.111.0 0.0.0.255 eq 110"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 10
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C24:10:deny tcp 10.4.66.0 0.0.0.255 172.16.111.0 0.0.0.255 eq 110"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C24:0:permit tcp 10.4.66.0 0.0.0.255 172.16.111.0 0.0.0.255 range 1 1024",
+      "HYBRID-C24:10:deny tcp 10.4.66.0 0.0.0.255 172.16.111.0 0.0.0.255 eq 110"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "C",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": false,
+    "finding_index": 0,
+    "move": "reorder",
+    "new_finding_full_identities": [
+      [
+        "B",
+        [
+          "sg-09908b4a71997ba3a/ingress[7]: 10.3.151.0/24",
+          "HYBRID-C25:8:deny tcp 10.3.151.0 0.0.0.255 172.16.94.0 0.0.0.255 eq 110"
+        ]
+      ]
+    ],
+    "new_finding_keys": [
+      [
+        "B",
+        "HYBRID-C25:8:deny tcp 10.3.151.0 0.0.0.255 172.16.94.0 0.0.0.255 eq 110"
+      ]
+    ],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "C25",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [
+      {
+        "category": "B",
+        "rules": [
+          "sg-09908b4a71997ba3a/ingress[7]: 10.3.151.0/24",
+          "HYBRID-C25:8:deny tcp 10.3.151.0 0.0.0.255 172.16.94.0 0.0.0.255 eq 110"
+        ]
+      }
+    ],
+    "patched_verification_status": "conflict",
+    "post_repair_queries": {
+      "sat": 2,
+      "unsat": 8
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [
+      [
+        "B",
+        "HYBRID-C25:8:deny tcp 10.3.151.0 0.0.0.255 172.16.94.0 0.0.0.255 eq 110"
+      ]
+    ],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": false,
+    "target_rules": [
+      "HYBRID-C25:0:permit tcp 10.3.151.0 0.0.0.255 172.16.94.0 0.0.0.255 range 1 1024",
+      "HYBRID-C25:8:deny tcp 10.3.151.0 0.0.0.255 172.16.94.0 0.0.0.255 eq 110"
+    ],
+    "whole_pair_conflict_free_in_scope": false
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D01",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 7
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0f186fe15497aa664/ingress[0]: 10.1.164.0/24",
+      "HYBRID-D01: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D02",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 8
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0e73302f39359c650/ingress[4]: 10.2.156.0/24",
+      "HYBRID-D02: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D03",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 8
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-02fbe1b3ae7daac18/ingress[4]: 10.2.86.0/24",
+      "HYBRID-D03: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D04",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 8
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-045d1c1884b16f73a/ingress[7]: 10.0.78.0/24",
+      "HYBRID-D04: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D05",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 5
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-01ec45b45b6470bcf/ingress[2]: 10.0.6.0/24",
+      "HYBRID-D05: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D06",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 5
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0c28240bd4a224b1f/ingress[3]: 10.2.107.0/24",
+      "HYBRID-D06: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D09",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0b680f7f37045de1d/ingress[5]: 10.0.85.0/24",
+      "HYBRID-D09: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D10",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0eb884cd038481a6d/ingress[4]: 10.1.211.0/24",
+      "HYBRID-D10: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D11",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-083598034c2c0b382/ingress[7]: 10.0.55.0/24",
+      "HYBRID-D11: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D13",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 7
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-06939f9f408d17a04/ingress[6]: 10.1.200.0/24",
+      "HYBRID-D13: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D14",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 7
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0a944db96ce3f83c3/ingress[2]: 10.2.203.0/24",
+      "HYBRID-D14: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D15",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0593716d9a4cbbcac/ingress[0]: 10.0.45.0/24",
+      "HYBRID-D15: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D16",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 5
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0156b2902b146420d/ingress[1]: 10.2.154.0/24",
+      "HYBRID-D16: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D17",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0f6dfd449a9cc0d86/ingress[0]: 10.1.106.0/24",
+      "HYBRID-D17: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D18",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 8
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0e09621a13fc3977c/ingress[1]: 10.0.254.0/24",
+      "HYBRID-D18: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D19",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 5
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0ca660b83f930f35f/ingress[2]: 10.0.225.0/24",
+      "HYBRID-D19: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D20",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 9
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0e43b986955298509/ingress[2]: 10.2.109.0/24",
+      "HYBRID-D20: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D21",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 5
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-04ff68628bf6d68f1/ingress[4]: 10.2.22.0/24",
+      "HYBRID-D21: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D22",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-016b5eadc9edfe3eb/ingress[0]: 10.0.16.0/24",
+      "HYBRID-D22: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D23",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 7
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0991e6a8910f16607/ingress[4]: 10.1.247.0/24",
+      "HYBRID-D23: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D24",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-06eaa5186f63e9ae3/ingress[4]: 10.2.5.0/24",
+      "HYBRID-D24: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  },
+  {
+    "category": "D",
+    "condition1_valid_output": true,
+    "condition2_target_eliminated": true,
+    "condition3_no_new_findings": true,
+    "finding_index": 0,
+    "move": null,
+    "new_finding_full_identities": [],
+    "new_finding_keys": [],
+    "original_failure_tag": null,
+    "original_resolved_indicator": true,
+    "pair_id": "D25",
+    "patched_comparison_scope": "partial",
+    "patched_conclusive": true,
+    "patched_findings": [],
+    "patched_verification_status": "conflict_free",
+    "post_repair_queries": {
+      "unsat": 6
+    },
+    "repair_status": "synthesised",
+    "revealed_conflicts": [],
+    "runner_csv_emit_status": "emitted",
+    "runner_csv_resolved": "True",
+    "strict_three_condition_success": true,
+    "target_rules": [
+      "sg-0b20092342c57ec72/ingress[0]: 10.2.22.0/24",
+      "HYBRID-D25: implicit deny"
+    ],
+    "whole_pair_conflict_free_in_scope": true
+  }
+]

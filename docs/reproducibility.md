@@ -1,45 +1,89 @@
 # Reproducibility guide
 
-The release preserves accepted results rather than executing a new research
-campaign. Historical files under `results`, `manual_experiment` and the
-development corpus were checked against the pre-release inventory. The
-sealed partition was not opened or evaluated. Do not run corpus generation,
-partitioning, reconciliation or cloud realisation to reproduce an existing
-result: those operations can change research inputs or create live resources.
+This repository preserves accepted results; it does not run a new research
+campaign. There are three levels of reproduction, and only the first two
+are routine:
 
-## Functional validation
+1. **Check the records** (no evaluation): hashes, the frozen core and every
+   recomputable figure.
+2. **Run the software** on synthetic fixtures and the development pairs,
+   writing nothing into the repository.
+3. **Re-run an experiment**: a new, separately authorised study that writes
+   to fresh external locations and is reported as new evidence.
 
-Use the [setup commands](../README.md#setup-and-use), then run:
+The ten held-out pairs were evaluated once, on 5 November 2026, under
+protocol CDPI-HELDOUT-FINAL-1 version 1.1. That pass is complete and cannot
+be repeated, tuned against or used as development data.
+
+## 1. Check the recorded evidence
+
+From the repository root, with Python 3.13 and no third-party packages:
 
 ```sh
-PYTHONPATH=src python -B -m pytest tests -q
-python demo.py
-python scripts/evaluate.py --help
-python scripts/synth_spike_b.py --help
-python scripts/synth_spike_c.py --help
-python scripts/synth_spike_d.py --help
-python scripts/evaluate_o4.py --help
-python scripts/label_corpus.py --help
+python -B tools/verify_recorded_evidence.py
+python -B benchmarks/rq2/reproduce.py verify
+python -B benchmarks/rq2/reproduce.py summarise --out /tmp/cdpi-rq2-summary-new
 ```
 
-These checks do not need AWS credentials. AWS realisation tests use synthetic
-fixtures and mocks. The complete current suite includes the separate
-experimental precise-repair tests. The accepted core-only revision has 321
-tests; the current suite has 360. The release also validates the benchmark
-and the separate reviewer instrument as described in their READMEs.
+- `verify_recorded_evidence.py` checks the 568 files in
+  [`evidence/RECORDED-EVIDENCE-SHA256SUMS`](../evidence/RECORDED-EVIDENCE-SHA256SUMS),
+  confirms the curated reproduction files appear in their package manifest,
+  confirms the recorded files and the 55-file RQ2 source snapshot are
+  identical at `b310a25` (this needs Git history), and recomputes the
+  accepted RQ1–RQ4 development figures and intervals. It exits non-zero on
+  any difference. `--out` writes a receipt to a new directory outside the
+  repository.
+- `reproduce.py verify` checks the RQ2 package inventory and regenerates the
+  bytes of all 96 workloads. `summarise` rebuilds every RQ2 summary and
+  comparison from the 2,112 raw records and requires exact equality; its
+  output directory must not exist yet.
 
-## Development results
+None of these commands imports the verifier, runs a solver or reads the
+held-out partition. Held-out figures cannot be recomputed here because their
+labels and run records are restricted ([DATA_AVAILABILITY.md](../DATA_AVAILABILITY.md)).
 
-The committed RQ1 pair and summary CSVs, B/C/D synthesis CSVs and RQ4 records
-are the original evidence. RQ1 scoring is dominant-category pair scoring,
-with 87 reported findings across 90 pairs. RQ3 selects 77 findings by
-category-specific strata, not every finding produced by original
-verification. Ten secondary C findings on B pairs are excluded from that
-historical denominator. Original RQ3 never invokes `synth/precise.py`.
+## 2. Run the software
 
-For a separately authorised functional reproduction, use fresh external
-paths and the recorded development corpus. For example, these existing
-entry points redirect evaluation CSVs and synthesis emissions together:
+Install as in the [README](../README.md#install-and-run-the-offline-demo),
+then:
+
+```sh
+python -B demo.py
+PYTHONPATH=src python -B -m pytest tests -q -p no:cacheprovider \
+  --ignore=tests/test_o1_corpus.py \
+  --ignore=tests/test_o1_partition.py \
+  --ignore=tests/test_o1_realise.py
+python scripts/evaluate.py --help
+python scripts/evaluate_o4.py --help
+```
+
+The three excluded test files regenerate a corpus, partition one, or
+exercise the AWS realisation workflow with mocks. They operate in temporary
+directories, but they are excluded from routine runs so that no check
+touches corpus construction or cloud code. On 8 November 2026, in an
+isolated copy without the held-out partition and with the environment in
+`requirements-frozen.txt`, the remaining 323 tests passed (the full suite
+has 360), the 117 RQ2 benchmark tests passed (run as in the
+[benchmark guide](../benchmarks/rq2/README.md)), the reviewer utilities
+passed 53 tests with one skipped, and the reviewer application's 161 Node
+tests passed (Node 26.12, existing dependency install).
+
+The [README](../README.md#commands-that-change-recorded-evidence-or-use-the-cloud)
+lists the commands whose defaults overwrite recorded evidence or create
+cloud resources.
+
+## 3. Re-running an experiment
+
+A re-run is new evidence, not a reproduction of the recorded result. It
+needs separate authorisation, fresh output paths outside the repository,
+and full reporting of every outcome.
+
+**RQ1 and RQ3 (development only).** The 5 November 2026 reproduction ran
+these entry points on an isolated `git archive` of `b310a25` containing only
+`src`, `scripts`, `requirements.txt` and `corpus/dev`, with explicit
+external output paths. Its records are summarised in
+[`evidence/`](../evidence/README.md). A new run would follow the same
+pattern:
 
 ```sh
 python scripts/evaluate.py --out-dir /tmp/cdpi-rq1-new
@@ -48,69 +92,46 @@ python scripts/synth_spike_c.py --out-csv /tmp/cdpi-rq3-new/c.csv
 python scripts/synth_spike_d.py --out-csv /tmp/cdpi-rq3-new/d.csv
 ```
 
-Choose paths that do not already exist and preserve every outcome. The
-original evaluation also records diagnostic timing with an obsolete scaled
-budget; do not use it for the final RQ2 objective. Synthesis rows are
-independent attempts from original inputs. A category-specific resolved
-flag does not establish an empty repaired finding set. The historical
-proposal-threshold interpretation remains a researcher/supervisor decision.
-These reproduction commands were inspected, not executed for this release.
+The runner CSVs report target elimination (`resolved`). Strict success
+requires the three conditions defined in
+[Accepted results](results-summary.md#terms-used-throughout), computed from
+the original and repaired verdicts; the runners' console line "RQ3 target
+>= 80%: met" refers to target elimination and is superseded. `evaluate.py`
+also writes a timing CSV with an obsolete scaled budget and an F1 interval
+that is not reported; neither is an accepted result.
 
-RQ4 automated timing is not a rerun of the human task. A new manual study
-would need a separately approved protocol and fresh participants or task
-allocation. The committed manual records and their limitations remain the
-appropriate evidence for the reported ten-case comparison.
-
-## RQ2 source identity and summaries
-
-The primary source was frozen before it had a Git commit. This release's
-first commit, `b310a2548d90157210fafd2f79aaefcf51c18910`, recovers all 55
-recorded source hashes exactly. Optional precise repair is absent from that
-revision. Original source fingerprint SHA-256:
-
-```text
-9dce3f333a3158f92ed98a74ec18fbbb8221a70e0af8f9987f51d7f56fb258fb
-```
-
-The protected archive `rq2-primary-20261024T182804Z-6332cff0` remains outside
-Git in the research evidence store. Its 13,112-file inventory SHA-256 is:
-
-```text
-a5a7b1377ac12800f43195008b3c38103288c801a79b6073290c939e74de5b31
-```
-
-[`PROVENANCE.json`](../benchmarks/rq2/PROVENANCE.json) records source,
-benchmark and archive hashes. The publication package has its own
-`BENCHMARK-SHA256SUMS`; its hash is different because paths were normalised,
-execution disabled and evidence curated. That does not change measurements.
-Use `reproduce.py verify` and `reproduce.py summarise` from the
-[benchmark guide](../benchmarks/rq2/README.md) to check native input bytes and
-rebuild every summary/comparison from the compressed raw records. No solver
-or timing campaign is involved.
-
-A future performance replication must use an externally recovered frozen
-core. A selective archive avoids opening the sealed corpus:
+**RQ2.** A new timing run needs an external copy of the frozen core,
+recorded dependencies, verified workload hashes and reviewed execution
+gates; see the [benchmark guide](../benchmarks/rq2/README.md). Timings from
+another host are a new performance study. To extract the evaluated source
+without the held-out partition:
 
 ```sh
-mkdir /tmp/cdpi-core-replication-new
-git archive b310a2548d90157210fafd2f79aaefcf51c18910 src scripts tests docs spike README.md requirements.txt | tar -x -C /tmp/cdpi-core-replication-new
+mkdir /tmp/cdpi-core-new
+git archive b310a2548d90157210fafd2f79aaefcf51c18910 src scripts tests docs spike README.md requirements.txt | tar -x -C /tmp/cdpi-core-new
 ```
 
-Verify its files against the source map before importing it. A separately
-authorised benchmark copy can be placed at `benchmarks/rq2` beneath that
-root so its relative repository locator resolves correctly. Record the new
-environment, verify the package, and review execution gates before any new
-measurement. Do not present another host's timings as the original primary
-measurements. The primary design does not cover the exploratory 150/200-rule
-sizes or a full 10–200-rule campaign.
+**RQ4.** The automated timing is not a re-run of the human task. A new
+manual study would need its own approved protocol and participants.
 
-## Protected reviewer evidence
+## Source identity
 
-The [reviewer source](../research_tools/independent_labelling/README.md)
-supports instrument, build, auth and synthetic export validation. The real
-reviewer submissions, receipt history, access records, private case mapping,
-withdrawal records and private analysis outputs remain protected outside
-Git. Recomputing the 11/20 agreement and kappa requires authorised access
-to those inputs. No synthetic fixture is presented as a real response.
-The nine disagreements remain unadjudicated. Administrative completion
-must be checked after the recorded submission and withdrawal conditions.
+The evaluated core is commit `b310a2548d90157210fafd2f79aaefcf51c18910`.
+The RQ2 source was frozen before it was committed; that commit recovers all
+55 recorded source hashes exactly, with original source fingerprint
+`9dce3f333a3158f92ed98a74ec18fbbb8221a70e0af8f9987f51d7f56fb258fb`. The
+protected archive `rq2-primary-20261024T182804Z-6332cff0` has 13,112-file
+inventory SHA-256 `a5a7b1377ac12800f43195008b3c38103288c801a79b6073290c939e74de5b31`.
+[`PROVENANCE.json`](../benchmarks/rq2/PROVENANCE.json) records these. The
+publication package has its own `BENCHMARK-SHA256SUMS`, which differs
+because paths were normalised and execution disabled; measurements are
+unchanged. The optional precise-repair module is absent from `b310a25`.
+
+## External reviewer records
+
+The [reviewer instrument](../research_tools/independent_labelling/README.md)
+can be built and tested with synthetic data. The private expert
+classification responses and associated assessment records, the case
+mapping and any analysis outputs are retained outside the repository. The
+agreement figures reported in the dissertation (11/20, κ ≈ 0.40) can be
+recomputed only by an authorised person with those records.

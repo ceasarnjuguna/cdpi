@@ -15,5 +15,7 @@ RQ2 source excludes this component and its exports.
 
 The exact core-only Git revision is recorded in
 [`benchmarks/rq2/PROVENANCE.json`](../benchmarks/rq2/PROVENANCE.json).
-The optional module is preserved separately in release history and is not
-a production deployment recommendation.
+The module was added in commit `a83e059`, after the evaluated core
+`b310a25`, which does not contain it. It was not used in the held-out
+pass. It is preserved separately in release history and is not a
+production deployment recommendation.

@@ -1,0 +1,176 @@
+{
+  "attempts": {
+    "B": 33,
+    "C": 22,
+    "D": 22
+  },
+  "attempts_total": 77,
+  "c_moves": {
+    "reorder": 22
+  },
+  "c_repairs_with_new_B_decided_by_moved_deny": 22,
+  "condition1_valid_output": {
+    "B": 33,
+    "C": 22,
+    "D": 22
+  },
+  "condition2_target_eliminated": {
+    "B": 33,
+    "C": 22,
+    "D": 22
+  },
+  "condition3_no_new_findings": {
+    "B": 33,
+    "C": 0,
+    "D": 22
+  },
+  "historical_csv_vs_reproduced_differences_excluding_solver_seconds": {
+    "B": [],
+    "C": [],
+    "D": []
+  },
+  "key_vs_full_identity_new_findings_agree": true,
+  "material_discrepancy": false,
+  "original_resolved_indicator_true": {
+    "B": 33,
+    "C": 22,
+    "D": 22
+  },
+  "patched_comparison_scope": {
+    "partial": 77
+  },
+  "patched_conclusive": 77,
+  "post_repair_verification_queries_by_category": {
+    "B": {
+      "unsat": 250
+    },
+    "C": {
+      "sat": 44,
+      "unsat": 181
+    },
+    "D": {
+      "unsat": 151
+    }
+  },
+  "post_repair_verification_queries_total": {
+    "sat": 44,
+    "unsat": 582
+  },
+  "reproduced_csv_columns_added_since_july": {
+    "B": [
+      "eligible_finding",
+      "attempted",
+      "original_verification_status",
+      "original_undecided"
+    ],
+    "C": [],
+    "D": [
+      "eligible_finding",
+      "attempted",
+      "original_verification_status",
+      "original_undecided"
+    ]
+  },
+  "runner_csv_vs_driver_resolved_agree": true,
+  "secondary_C_count": 10,
+  "secondary_C_detected_not_attempted": [
+    {
+      "pair_id": "B02",
+      "rules": [
+        "HYBRID-B02:0:deny tcp any 172.16.72.0 0.0.0.255 eq 3389",
+        "HYBRID-B02:3:permit tcp 10.2.149.0 0.0.0.255 172.16.72.0 0.0.0.255 eq 3389"
+      ]
+    },
+    {
+      "pair_id": "B03",
+      "rules": [
+        "HYBRID-B03:0:deny tcp any 172.16.51.0 0.0.0.255 eq 3389",
+        "HYBRID-B03:8:permit tcp 10.1.187.0 0.0.0.255 172.16.51.0 0.0.0.255 eq 3389"
+      ]
+    },
+    {
+      "pair_id": "B09",
+      "rules": [
+        "HYBRID-B09:0:deny tcp any 172.16.162.0 0.0.0.255 eq 3389",
+        "HYBRID-B09:4:permit tcp 10.2.76.0 0.0.0.255 172.16.162.0 0.0.0.255 eq 3389"
+      ]
+    },
+    {
+      "pair_id": "B10",
+      "rules": [
+        "HYBRID-B10:0:deny tcp any 172.16.6.0 0.0.0.255 eq 3389",
+        "HYBRID-B10:6:permit tcp 10.0.6.0 0.0.0.255 172.16.6.0 0.0.0.255 eq 3389"
+      ]
+    },
+    {
+      "pair_id": "B11",
+      "rules": [
+        "HYBRID-B11:0:deny tcp any 172.16.87.0 0.0.0.255 eq 22",
+        "HYBRID-B11:1:permit tcp 10.1.228.0 0.0.0.255 172.16.87.0 0.0.0.255 eq 22"
+      ]
+    },
+    {
+      "pair_id": "B12",
+      "rules": [
+        "HYBRID-B12:0:deny tcp any 172.16.158.0 0.0.0.255 eq 22",
+        "HYBRID-B12:4:permit tcp 10.2.67.0 0.0.0.255 172.16.158.0 0.0.0.255 eq 22"
+      ]
+    },
+    {
+      "pair_id": "B14",
+      "rules": [
+        "HYBRID-B14:0:deny tcp any 172.16.179.0 0.0.0.255 eq 3306",
+        "HYBRID-B14:8:permit tcp 10.1.35.0 0.0.0.255 172.16.179.0 0.0.0.255 eq 3306"
+      ]
+    },
+    {
+      "pair_id": "B17",
+      "rules": [
+        "HYBRID-B17:0:deny tcp any 172.16.55.0 0.0.0.255 eq 22",
+        "HYBRID-B17:3:permit tcp 10.0.155.0 0.0.0.255 172.16.55.0 0.0.0.255 eq 22"
+      ]
+    },
+    {
+      "pair_id": "B20",
+      "rules": [
+        "HYBRID-B20:0:deny tcp any 172.16.150.0 0.0.0.255 eq 22",
+        "HYBRID-B20:3:permit tcp 10.2.180.0 0.0.0.255 172.16.150.0 0.0.0.255 eq 22"
+      ]
+    },
+    {
+      "pair_id": "B21",
+      "rules": [
+        "HYBRID-B21:0:deny tcp any 172.16.222.0 0.0.0.255 eq 3306",
+        "HYBRID-B21:7:permit tcp 10.2.102.0 0.0.0.255 172.16.222.0 0.0.0.255 eq 3306"
+      ]
+    }
+  ],
+  "solver_results_by_stage": {
+    "original_verification/verification": {
+      "sat": 67,
+      "unsat": 582
+    },
+    "post_repair_verification/verification": {
+      "sat": 44,
+      "unsat": 582
+    },
+    "synthesis/optimiser": {
+      "sat": 55
+    },
+    "synthesis/security_certificate": {
+      "unsat": 22
+    }
+  },
+  "strict_three_condition_success": {
+    "B": 33,
+    "C": 0,
+    "D": 22
+  },
+  "strict_three_condition_total": 55,
+  "whole_pair_conflict_free_in_scope": {
+    "B": 13,
+    "C": 0,
+    "D": 22
+  },
+  "whole_pair_conflict_free_total": 35
+}

@@ -1,0 +1,18 @@
+{
+  "excluded_self_referential_files": [
+    "MANIFEST-VERIFICATION.json",
+    "SHA256SUMS"
+  ],
+  "files_listed": 754,
+  "frozen_commit": "b310a2548d90157210fafd2f79aaefcf51c18910",
+  "heldout_accessed": false,
+  "manifest_sha256": "dcf4619180fc3a94ed24890e89f36b1625eaffdd517c30b33ef633ca203f51d0",
+  "mismatches_on_reread": [],
+  "package": "/Users/admin/Documents/CDPI-Research-Evidence/dev-reproduction-20261105T090120Z-31b4c38d",
+  "report_sha256": "f843fdbbd3e1b60c4cfd0132d21c000765bd1fa637d56e5c168b283795db000d",
+  "repository_head_after": "a83e0593282917fea6b997aa6654fabf4de08924",
+  "repository_status_clean_after": true,
+  "symlinks": [],
+  "utc": "2026-11-05T09:08:57.749396+00:00",
+  "verified": true
+}
