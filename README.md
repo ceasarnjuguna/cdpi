@@ -2,7 +2,7 @@
 
 CDPI is the research artefact for the MSc Information Security project
 report *Automated Network Policy Verification and Synthesis for Hybrid-Cloud
-Environments: A Cross-Domain Integration Tool* (Ceasar Njuguna,
+Environments: A Cross-Domain Integration Tool* (Ceasar Njuguna Ngunu,
 United States International University–Africa, 2026).
 
 It compares Cisco extended access control lists (ACLs) with AWS Security
@@ -187,7 +187,7 @@ Cite the dissertation and, for the software, the evaluated commit. Metadata
 is in [`CITATION.cff`](CITATION.cff); GitHub shows it under "Cite this
 repository".
 
-> Njuguna, C. (2026). *Automated network policy verification and synthesis
+> Ngunu, C. N. (2026). *Automated network policy verification and synthesis
 > for hybrid-cloud environments: A cross-domain integration tool* [Master's
 > project report, United States International University–Africa]. Software:
 > https://github.com/ceasarnjuguna/cdpi, commit b310a2548d90157210fafd2f79aaefcf51c18910.
