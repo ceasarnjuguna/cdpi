@@ -43,7 +43,10 @@ chooses to deposit a copy.
 `corpus/heldout/` (ten pairs, 40 files) and `corpus/partition.json` have
 been tracked since 10 June 2026 and are in the history of every branch. An
 earlier working-notes file (`CLAUDE.md`, removed from tracking in `eb3a4cd`)
-also remains in history. Making this repository public would publish both.
+also remains in history. A pattern scan of every committed file version on
+8 November 2026 found no credentials, access tokens or unmasked AWS account
+IDs. The working notes and the README up to `b310a25` contain the author's
+student number. Making this repository public would publish all of these.
 
 | Option | Effect | Assessment |
 |---|---|---|
@@ -87,4 +90,3 @@ application's Node tests are not part of the workflow.
 2. Whether to release the held-out protocol, which names third parties.
 3. Licence choice, after checking the university policy.
 4. Whether to create the two tags and a GitHub Release.
-5. Confirm the author name in [`CITATION.cff`](../CITATION.cff) (given names "Ceasar Njuguna", family name "Ngunu").

@@ -60,11 +60,13 @@ python scripts/evaluate_o4.py --help
 The three excluded test files regenerate a corpus, partition one, or
 exercise the AWS realisation workflow with mocks. They operate in temporary
 directories, but they are excluded from routine runs so that no check
-touches corpus construction or cloud code. On 6 November 2026, in an
-isolated copy without the held-out partition, the remaining 323 tests
-passed (the full suite has 360), the 117 RQ2 benchmark tests passed, and
-the reviewer utilities passed 53 tests with one skipped. The reviewer
-application's Node tests were not re-run for this update.
+touches corpus construction or cloud code. On 8 November 2026, in an
+isolated copy without the held-out partition and with the environment in
+`requirements-frozen.txt`, the remaining 323 tests passed (the full suite
+has 360), the 117 RQ2 benchmark tests passed (run as in the
+[benchmark guide](../benchmarks/rq2/README.md)), the reviewer utilities
+passed 53 tests with one skipped, and the reviewer application's 161 Node
+tests passed (Node 26.12, existing dependency install).
 
 The [README](../README.md#commands-that-change-recorded-evidence-or-use-the-cloud)
 lists the commands whose defaults overwrite recorded evidence or create
@@ -128,8 +130,8 @@ unchanged. The optional precise-repair module is absent from `b310a25`.
 ## External reviewer records
 
 The [reviewer instrument](../research_tools/independent_labelling/README.md)
-can be built and tested with synthetic data. The real submissions, receipts,
-access records, case mapping, withdrawal records and analysis outputs are
-restricted. The agreement figures reported in the dissertation (11/20,
-κ ≈ 0.40) can be recomputed only by an authorised person with those
-records.
+can be built and tested with synthetic data. The private expert
+classification responses and associated assessment records, the case
+mapping and any analysis outputs are retained outside the repository. The
+agreement figures reported in the dissertation (11/20, κ ≈ 0.40) can be
+recomputed only by an authorised person with those records.

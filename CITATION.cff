@@ -5,8 +5,8 @@ message: >-
 title: "CDPI: Cross-Domain Policy Integration"
 type: software
 authors:
-  - given-names: Ceasar Njuguna
-    family-names: Ngunu
+  - given-names: Ceasar
+    family-names: Njuguna
 repository-code: "https://github.com/ceasarnjuguna/cdpi"
 commit: b310a2548d90157210fafd2f79aaefcf51c18910
 abstract: >-
@@ -27,8 +27,8 @@ preferred-citation:
     Automated Network Policy Verification and Synthesis for Hybrid-Cloud
     Environments: A Cross-Domain Integration Tool
   authors:
-    - given-names: Ceasar Njuguna
-      family-names: Ngunu
+    - given-names: Ceasar
+      family-names: Njuguna
   year: 2026
   thesis-type: "Master's project report (MSc Information Security)"
   institution:
